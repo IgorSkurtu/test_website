@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year 7 Maths Trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, clear teacher; calm enough to study for an hour.
+   IDEA: a squared-paper maths exercise book marked in blue and red pen.
+   PICTURE: the questions themselves, with graph-paper SVG diagrams drawn large.
+   COLOUR and TYPE: white squared paper, blue ink, red teacher's pen, green ticks; Nunito + Caveat for marks.
+   LAYOUT: one continuous column; topic bands; examples then tasks easy to hard; final result at the end. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f9fc,#12151a);--paper:light-dark(#ffffff,#1a1e25);--ink:light-dark(#18202c,#e6ebf2);
+--soft:light-dark(#5b6676,#9aa6b6);--line:light-dark(#dfe6ef,#2a313c);--sq:light-dark(#e9eff7,#1d232b);
+--pen:light-dark(#1f5fbf,#79aaf2);--penbg:light-dark(#eaf1fc,#1a2a43);--red:light-dark(#d1342f,#ff7b72);--redbg:light-dark(#fdecea,#3a1d1d);
+--ok:light-dark(#1f8a4c,#5fd193);--okbg:light-dark(#e6f6ec,#173324);--hint:light-dark(#fff6d9,#2f2a17);--hintb:light-dark(#e9c95c,#7a6a2a);
+--gl:light-dark(#d7e1ee,#2c3542);--ax:light-dark(#2b3442,#c8d0dc);--shade:light-dark(#7fb0ea,#3f6fae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;
+background-image:linear-gradient(var(--sq) 1px,transparent 1px),linear-gradient(90deg,var(--sq) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,14px)}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 12px;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(26px,4.5vw,36px);line-height:1.1;margin:0;text-wrap:balance;font-weight:800}
+h3{font-size:20px;margin:0 0 8px;font-weight:800}
+.hero{padding:40px 0 20px}
+.lead{font-size:18px;color:var(--soft);max-width:62ch;margin:0 0 18px}
+.how{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:6px 24px;font-size:16px}
+.how b{color:var(--pen)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding-block:10px}
+.meter{flex:1;height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.bar b{white-space:nowrap;font-size:15px}
+.topic{margin:56px 0 0}
+.thead{border-left:6px solid var(--pen);padding:4px 0 4px 16px;margin-bottom:18px}
+.thead small{display:block;color:var(--pen);font-weight:800;font-size:15px}
+.thead p{margin:6px 0 0;color:var(--soft)}
+.ex{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:0 0 14px}
+.ex h3{color:var(--pen)}
+.ex .step{padding-left:14px;border-left:2px dashed var(--line);margin:8px 0}
+.rule{background:var(--penbg);border-radius:10px;padding:10px 14px;margin:10px 0}
+.task{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:22px 0;position:relative;transition:border-color .3s}
+.task.solved{border-color:var(--ok);box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 30%,transparent)}
+.tnum{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.tnum b{font-size:19px;font-weight:800}
+.lvl{color:var(--hintb);letter-spacing:2px;font-size:15px}
+.tag{font-size:14px;color:var(--soft)}
+.done{display:none;font-family:Caveat,cursive;color:var(--ok);font-size:28px;position:absolute;right:18px;top:8px;transform:rotate(-6deg)}
+.task.solved .done{display:block}
+.parts{display:grid;gap:10px;margin:14px 0}
+.part{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.part .pl{flex:0 1 auto}
+input[type=text],select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:8.5em}
+input.w{width:11em}input.xs{width:4.2em}
+select{width:auto;max-width:100%}
+input:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--pen) 45%,transparent);outline-offset:1px;border-color:var(--pen)}
+input.good,select.good{border-color:var(--ok);background:var(--okbg)}
+input.bad,select.bad{border-color:var(--red);background:var(--redbg)}
+.mk{font-weight:800;width:1.2em}.mk.good{color:var(--ok)}.mk.bad{color:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+button{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--pen);background:transparent;color:var(--pen);cursor:pointer}
+button.main{background:var(--pen);color:var(--paper)}
+button:hover{filter:brightness(1.08)}
+.fb{margin-top:10px;font-weight:700;min-height:1.6em}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--red)}
+.fb small{display:block;font-weight:600}
+.att{color:var(--soft);font-size:14px;font-weight:600}
+.hint,.sol{display:none;margin-top:12px;border-radius:12px;padding:12px 16px}
+.hint{background:var(--hint);border:1px dashed var(--hintb)}
+.sol{background:var(--penbg)}
+.hint.on,.sol.on{display:block}
+.sol ol,.sol ul,.ex ul{margin:6px 0;padding-left:22px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.12;margin:0 .12em}
+.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 .18em}
+.fig{margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+svg.pl{width:100%;height:auto;display:block}
+svg text{font-family:Nunito,sans-serif;fill:var(--ink)}
+.gl{stroke:var(--gl);stroke-width:1}.ax{stroke:var(--ax);stroke-width:1.6}
+.tk{font-size:11px;fill:var(--soft)}
+.p1{stroke:var(--pen);fill:var(--pen)}.p2{stroke:var(--red);fill:var(--red)}.p3{stroke:var(--ok);fill:var(--ok)}
+.ln{fill:none;stroke-width:2.4}
+.lab{font-weight:800;font-size:14px}
+table.tv{border-collapse:collapse;margin:8px 0;font-size:16px}
+table.tv td,table.tv th{border:1.5px solid var(--line);padding:6px 10px;text-align:center}
+table.tv th{background:var(--penbg)}
+table.tv input{width:4.4em}
+.data{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:460px;margin:10px 0;font-weight:800;text-align:center}
+.data span{border:1px solid var(--line);border-radius:6px;padding:4px 0;background:var(--bg)}
+.final{margin:64px 0 80px;background:var(--paper);border:2px solid var(--pen);border-radius:18px;padding:24px}
+.res{margin-top:18px}
+.row{display:grid;grid-template-columns:minmax(0,15em) 1fr 4.5em;gap:10px;align-items:center;margin:8px 0;font-size:16px}
+.row .m{height:12px;border-radius:8px;background:var(--line);overflow:hidden}.row .m i{display:block;height:100%;background:var(--ok)}
+.row span:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.big{font-family:Caveat,cursive;font-size:clamp(40px,8vw,60px);line-height:1;color:var(--red)}
+.todo a{color:var(--pen);font-weight:700;margin-right:10px;white-space:nowrap}
+.note{color:var(--soft);font-size:14px}
+@media(max-width:600px){.row{grid-template-columns:1fr 3.5em}.row .m{grid-column:1/-1;order:3}.task,.ex{padding:16px}input[type=text]{width:7em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><b id="cnt">Solved 0 / 30</b><div class="meter"><i id="mtr"></i></div></div></div>
+<div class="wrap">
+<header class="hero">
+<h1>Year 7 Maths: Term One test trainer</h1>
+<p class="lead">30 questions on the six revision-list topics, taken from the hardest exercises in STP Maths 7 (the exercise number is shown where a question is copied from the book). Each topic starts with worked examples, then the questions go from easier to harder. No calculator — just like the real test.</p>
+<div class="how">
+<div><b>Fractions:</b> type 3/8. Mixed numbers: 2 1/3 (space between).</div>
+<div><b>Negatives:</b> type -5. Decimals: 0.375</div>
+<div><b>Algebra:</b> 3x - 5y + 7. Powers: x^2 or x².</div>
+<div><b>Equations of lines:</b> x = 4, y = -1</div>
+<div><b>Check</b> as many times as you like. Try the <b>Hint</b> before the <b>Solution</b>!</div>
+<div>Your answers are kept in this browser if you close the page.</div>
+</div>
+</header>
+<main id="app"></main>
+<section class="final" id="final">
+<h2>Ready? Check your overall result</h2>
+<p class="note">This checks every question on the page again and shows which topics need more practice.</p>
+<div class="btns"><button class="main" id="checkAll">Check my overall result</button><button id="reset">Clear all answers</button></div>
+<div class="res" id="res"></div>
+</section>
+</div>
+<script>
+{
+/* ---------- helpers ---------- */
+const fx=s=>s.replace(/\{(-?[0-9a-z²]+)\/([0-9a-z²]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
+let cid=0;
+function plane(o){
+  const ux=o.ux||o.u||28,uy=o.uy||o.u||28,L=o.pl||30,R=o.pr||20,T=o.pt||22,B=o.pb||26;
+  const W=(o.x1-o.x0)*ux+L+R,H=(o.y1-o.y0)*uy+T+B;
+  const X=x=>+(L+(x-o.x0)*ux).toFixed(1),Y=y=>+(T+(o.y1-y)*uy).toFixed(1);
+  const id='c'+(++cid);
+  const gx=o.gx||1,gy=o.gy||1,lx=o.lx||gx,ly=o.ly||gy;
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="pl" style="max-width:${o.max||W}px" role="img" aria-label="${o.aria||'coordinate grid'}"><defs><clipPath id="${id}"><rect x="${X(o.x0)}" y="${Y(o.y1)}" width="${X(o.x1)-X(o.x0)}" height="${Y(o.y0)-Y(o.y1)}"/></clipPath></defs>`;
+  for(let x=o.x0;x<=o.x1+1e-9;x+=gx)s+=`<line class="gl" x1="${X(x)}" y1="${Y(o.y0)}" x2="${X(x)}" y2="${Y(o.y1)}"/>`;
+  for(let y=o.y0;y<=o.y1+1e-9;y+=gy)s+=`<line class="gl" x1="${X(o.x0)}" y1="${Y(y)}" x2="${X(o.x1)}" y2="${Y(y)}"/>`;
+  const ay=(o.y0<=0&&o.y1>=0)?0:o.y0,ax=(o.x0<=0&&o.x1>=0)?0:o.x0;
+  s+=`<line class="ax" x1="${X(o.x0)}" y1="${Y(ay)}" x2="${X(o.x1)+8}" y2="${Y(ay)}"/><line class="ax" x1="${X(ax)}" y1="${Y(o.y0)}" x2="${X(ax)}" y2="${Y(o.y1)-8}"/>`;
+  s+=`<path d="M${X(o.x1)+8},${Y(ay)} l-7,-4 v8z" class="p0" style="fill:var(--ax)"/><path d="M${X(ax)},${Y(o.y1)-8} l-4,7 h8z" style="fill:var(--ax)"/>`;
+  for(let x=o.x0;x<=o.x1+1e-9;x+=lx){const v=+x.toFixed(4);if(v===ax)continue;s+=`<text class="tk" x="${X(v)}" y="${Y(ay)+15}" text-anchor="middle">${String(v).replace('-','−')}</text>`}
+  for(let y=o.y0;y<=o.y1+1e-9;y+=ly){const v=+y.toFixed(4);if(v===ay)continue;s+=`<text class="tk" x="${X(ax)-6}" y="${Y(v)+4}" text-anchor="end">${String(v).replace('-','−')}</text>`}
+  s+=`<text class="tk" x="${X(ax)-6}" y="${Y(ay)+15}" text-anchor="end">0</text>`;
+  s+=`<text class="lab" x="${X(o.x1)+2}" y="${Y(ay)-8}" text-anchor="end">${o.xt||'x'}</text><text class="lab" x="${X(ax)+8}" y="${Y(o.y1)-2}">${o.yt||'y'}</text>`;
+  if(o.draw)s+=o.draw(X,Y,id);
+  return s+'</svg>';
+}
+const P=(X,Y,x,y,l,c='p1',dx=7,dy=-7)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" class="${c}"/>`+(l?`<text class="lab" x="${X(x)+dx}" y="${Y(y)+dy}" style="fill:var(--${c=='p2'?'red':c=='p3'?'ok':'pen'})">${l}</text>`:'');
+const LN=(X,Y,id,x1,y1,x2,y2,c='p1',dash='')=>`<line clip-path="url(#${id})" class="ln ${c}" x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" ${dash?'stroke-dasharray="6 5"':''}/>`;
+function lineThrough(X,Y,id,m,c,x0,x1,cls){return LN(X,Y,id,x0-1,m*(x0-1)+c,x1+1,m*(x1+1)+c,cls)}
+function tally(n,sc=1){let s='',x=6;const g=Math.floor(n/5),r=n%5;
+  for(let i=0;i<g;i++){for(let k=0;k<4;k++)s+=`<line x1="${x+k*9}" y1="6" x2="${x+k*9}" y2="40" stroke="currentColor" stroke-width="2.6"/>`;s+=`<line x1="${x-5}" y1="34" x2="${x+32}" y2="12" stroke="currentColor" stroke-width="2.6"/>`;x+=52}
+  for(let k=0;k<r;k++)s+=`<line x1="${x+k*9}" y1="6" x2="${x+k*9}" y2="40" stroke="currentColor" stroke-width="2.6"/>`;
+  const w=x+r*9+8;return `<svg viewBox="0 0 ${w} 46" style="width:${w*sc}px;height:${46*sc}px;color:var(--ink)" role="img" aria-label="tally">${s}</svg>`}
+function cone(x,y,frac,uid){const c=`k${uid}`;return `<defs><clipPath id="${c}"><rect x="${x-14}" y="${y-30}" width="${28*frac}" height="62"/></clipPath></defs><g clip-path="url(#${c})"><circle cx="${x}" cy="${y-12}" r="12" fill="#f3a6c0" stroke="#b5527a" stroke-width="1.5"/><path d="M${x-12},${y-6} L${x},${y+28} L${x+12},${y-6}Z" fill="#e6b25e" stroke="#9a6a22" stroke-width="1.5"/></g>`}
+function picto(rows,key){let s='',y=40,u=0;const W=430,H=rows.length*62+20;
+  rows.forEach(r=>{s+=`<text class="lab" x="8" y="${y+8}">${r[0]}</text><line class="gl" x1="0" y1="${y+34}" x2="${W}" y2="${y+34}"/>`;
+    let n=r[1],x=118;while(n>0){const f=Math.min(1,n);s+=cone(x,y,f,++cid*10+(++u));x+=40;n-=1}
+    if(r[1]===null)s+=`<text class="tk" x="118" y="${y+8}">?</text>`;y+=62});
+  return `<svg viewBox="0 0 ${W} ${H}" class="pl" style="max-width:${W}px" role="img" aria-label="pictogram">${s}</svg>`}
+function barChart(cats,vals,o){const L=44,B=48,T=16,uw=o.bw||64,H=o.h||250,W=L+cats.length*uw+16,top=o.max,sc=(H-T-B)/top;
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="pl" style="max-width:${W}px" role="img" aria-label="bar chart">`;
+  for(let v=0;v<=top;v+=o.g){const y=H-B-v*sc;s+=`<line class="gl" x1="${L}" y1="${y}" x2="${W-8}" y2="${y}"/>`;if(v%o.l===0)s+=`<text class="tk" x="${L-6}" y="${y+4}" text-anchor="end">${v}</text>`}
+  cats.forEach((c,i)=>{const x=L+i*uw+uw*.18,w=uw*.64,h=vals[i]*sc;s+=`<rect x="${x}" y="${H-B-h}" width="${w}" height="${h}" fill="var(--shade)" stroke="var(--pen)" stroke-width="1.5"/><text class="tk" style="font-size:12px;fill:var(--ink)" x="${x+w/2}" y="${H-B+16}" text-anchor="middle">${c}</text>`});
+  s+=`<line class="ax" x1="${L}" y1="${H-B}" x2="${W-8}" y2="${H-B}"/><line class="ax" x1="${L}" y1="${H-B}" x2="${L}" y2="${T-6}"/>`;
+  s+=`<text class="lab" x="${L+(W-L)/2}" y="${H-8}" text-anchor="middle">${o.xt}</text><text class="lab" transform="translate(13 ${(H-B)/2+20}) rotate(-90)" text-anchor="middle">${o.yt}</text>`;
+  return s+'</svg>'}
+
+/* ---------- content ---------- */
+const N=(a)=>({t:'num',a}),Fr=(n,d,form,need)=>({t:'frac',a:[n,d],form,need}),E=(a,o={})=>({t:'expr',a,simp:true,...o}),Q=(...a)=>({t:'eq',a}),S=(o,a)=>({t:'sel',o,a}),Pt=(x,y)=>({t:'pt',a:[x,y]});
+
+const fruit=(()=>{const arr=[...'AAAAAAAA','BBBBBBBBBBB','OOOOOO','GGGGG'].join('').split('');let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;for(let i=arr.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr})();
+
+const TOPICS=[
+{name:'Whole numbers & basics',sub:'BIDMAS and rounding (Exercises 1a–g, 2a–i)',
+ex:`
+<div class="ex"><h3>Example 1 — BIDMAS: the order of operations</h3>
+<div class="rule"><b>B</b>rackets → <b>I</b>ndices (powers) → <b>D</b>ivision and <b>M</b>ultiplication (left to right) → <b>A</b>ddition and <b>S</b>ubtraction (left to right)</div>
+<p>Work out 20 − 12 ÷ 4 × 2</p>
+<div class="step">No brackets, no powers. Division and multiplication first, <b>from left to right</b>: 12 ÷ 4 = 3, then 3 × 2 = 6.</div>
+<div class="step">Now the subtraction: 20 − 6 = <b>14</b>.</div>
+<p class="note">Common mistake: doing 4 × 2 first. D and M have the same rank — go left to right.</p></div>
+<div class="ex"><h3>Example 2 — brackets and powers</h3>
+<p>Work out 2 + 3 × (8 − 5)²</p>
+<div class="step">Brackets: 8 − 5 = 3. &nbsp; Indices: 3² = 9.</div>
+<div class="step">Multiplication: 3 × 9 = 27. &nbsp; Addition: 2 + 27 = <b>29</b>.</div></div>
+<div class="ex"><h3>Example 3 — rounding</h3>
+<p>Round 7 486 to the nearest 10, 100 and 1000.</p>
+<div class="step">Look at the digit <b>to the right</b> of the place you round to. 5 or more → round up; 4 or less → round down.</div>
+<div class="step">Nearest 10: units digit is 6 → <b>7 490</b>. &nbsp; Nearest 100: tens digit 8 → <b>7 500</b>. &nbsp; Nearest 1000: hundreds digit 4 → <b>7 000</b>.</div>
+<div class="step">Careful with 9s: 3 996 to the nearest 10 is <b>4 000</b> (399.6 tens become 400 tens).</div></div>
+<div class="ex"><h3>Example 4 — what could the number have been?</h3>
+<p>The crowd at a concert was 2 500, correct to the nearest hundred. What are the smallest and largest possible crowds?</p>
+<div class="step">Numbers that round to 2 500 lie half a hundred either side: from 2 450 up to just below 2 550.</div>
+<div class="step">Smallest whole number: <b>2 450</b>. Largest whole number: <b>2 549</b> (2 550 would round to 2 600).</div></div>
+<div class="ex"><h3>Example 5 — division with a remainder in a story</h3>
+<p>150 pupils go on a trip. A minibus holds 16 pupils.</p>
+<div class="step">150 ÷ 16 = 9 remainder 6 (because 9 × 16 = 144).</div>
+<div class="step">How many minibuses are <b>needed</b>? The 6 left over still need a seat → <b>round up</b> to 10.</div>
+<div class="step">How many minibuses can be <b>completely filled</b>? → <b>round down</b> to 9.</div>
+<p class="note">Always ask: does the answer make sense in real life?</p></div>`,
+tasks:[
+{lv:1,title:'Order of operations',q:`Work out, without a calculator:`,
+parts:[{l:'a) 18 − 6 ÷ 3 × 2 =',f:N(14)},{l:'b) (4 + 8) ÷ (7 − 3) + 2 × 5 =',f:N(13)},{l:'c) 5 + 2 × 3² − 4 =',f:N(19)}],
+hint:`Brackets first, then powers, then ÷ and × from left to right, then + and −. In (c), 3² means 3 × 3.`,
+sol:`<ol><li>6 ÷ 3 = 2, 2 × 2 = 4, 18 − 4 = <b>14</b>.</li><li>(12) ÷ (4) = 3, 2 × 5 = 10, 3 + 10 = <b>13</b>.</li><li>3² = 9, 2 × 9 = 18, 5 + 18 − 4 = <b>19</b>.</li></ol>`},
+{lv:2,title:'Where do the brackets go?',q:`Choose where to put <b>one pair of brackets</b> so that each statement is true.`,
+parts:[{l:'a) 2 + 3 × 6 − 4 = 26',f:S(['choose…','(2 + 3) × 6 − 4','2 + 3 × (6 − 4)','(2 + 3 × 6) − 4','2 + (3 × 6 − 4)'],'(2 + 3) × 6 − 4')},
+{l:'b) 24 ÷ 6 − 2 + 1 = 7',f:S(['choose…','(24 ÷ 6 − 2) + 1','24 ÷ (6 − 2) + 1','24 ÷ 6 − (2 + 1)','24 ÷ (6 − 2 + 1)'],'24 ÷ (6 − 2) + 1')}],
+hint:`Work out every option. Without brackets (a) is 2 + 18 − 4 = 16 — far too small, so the brackets must make a bigger number get multiplied.`,
+sol:`<ul><li>(a) (2 + 3) × 6 − 4 = 5 × 6 − 4 = 30 − 4 = <b>26</b> ✓. The others give 8, 16 and 16.</li><li>(b) 24 ÷ (6 − 2) + 1 = 24 ÷ 4 + 1 = 6 + 1 = <b>7</b> ✓. The others give 3, 1 and 4.8.</li></ul>`},
+{lv:2,title:'Rounding',q:`Round <b>45 649</b>:`,
+parts:[{l:'a) to the nearest 10',f:N(45650)},{l:'b) to the nearest 100',f:N(45600)},{l:'c) to the nearest 1000',f:N(46000)},{l:'d) Round 2 995 to the nearest 10',f:N(3000)}],
+hint:`Look only at the digit just to the right of the place you are rounding to. 5 or more: round up.`,
+sol:`<ol><li>Units digit 9 → round up: <b>45 650</b>.</li><li>Tens digit 4 → round down: <b>45 600</b> (not 45 700 — don't round twice!).</li><li>Hundreds digit 6 → round up: <b>46 000</b>.</li><li>Units digit 5 → round up: 2 99<u>5</u> → 299 tens + 1 ten = 300 tens = <b>3 000</b>.</li></ol>`},
+{lv:3,title:'Smallest and largest; rough answers',q:`The number of people at a football match was <b>3 400</b>, correct to the nearest hundred.`,
+parts:[{l:'a) the smallest possible number of people',f:N(3350)},{l:'b) the largest possible number of people',f:N(3449)},{l:'c) (Ex 1g, Q44) Without working it out exactly, which answer to 682 + 798 − 56 might be correct?',f:S(['choose…','A  2784','B  424','C  1424','D  882'],'C  1424')}],
+hint:`(a, b) Which numbers round to 3 400? Halfway down is 3 350, halfway up is 3 450 — but does 3 450 round to 3 400? (c) Round to tens: 680 + 800 − 60 ≈ ?`,
+sol:`<ol><li>3 350 rounds up to 3 400, so the smallest is <b>3 350</b>.</li><li>3 450 would round up to 3 500, so the largest whole number is <b>3 449</b>.</li><li>680 + 800 − 60 = 1 420, so the answer must be close to 1 420 → <b>C 1424</b>. (Exact: 1 480 − 56 = 1 424.)</li></ol>`},
+{lv:3,title:'Problems from Exercise 2i',q:`The hardest problems at the end of Exercise 2i.`,
+parts:[{l:'a) (Q41) A mountaineer starts at a point 150 m above sea level. He climbs 200 m, then descends 50 m, then climbs another 300 m. How far is he now above sea level?',f:N(600),s:'m'},
+{l:'b) (Q44) An oak tree was planted in the year Lord Swell was born. He died in 1940, aged 80. How old was the oak tree in 2014?',f:N(154),s:'years'},
+{l:'c) (Q46) Four married couples went to a party. Everyone shook hands with everyone else, except each husband with his own wife. How many handshakes were there?',f:N(24)}],
+hint:`(a) Use + for climbing and − for going down. (b) First find the year he was born. (c) 8 people. Each person shakes hands with 6 others (not themselves, not their partner). But every handshake is counted twice!`,
+sol:`<ol><li>150 + 200 − 50 + 300 = <b>600 m</b>.</li><li>Born 1940 − 80 = 1860. In 2014 the tree is 2014 − 1860 = <b>154</b> years old.</li><li>8 people × 6 handshakes = 48, but each handshake involves two people, so 48 ÷ 2 = <b>24</b>. (Another way: all pairs of 8 people = 28, minus the 4 couples = 24.)</li></ol>`}
+]},
+
+{name:'Fractions, decimals and percentages',sub:'Exercises 6a–m, 7a–e, 7g–h, 8a–b, 8f–g',
+ex:`
+<div class="ex"><h3>Example 1 — fraction of a shape, simplest form</h3>
+<div class="fig">${(()=>{let s='<svg viewBox="0 0 182 112" style="width:182px" role="img" aria-label="rectangle with 12 of 20 squares shaded">';for(let r=0;r<4;r++)for(let c=0;c<5;c++){const sh=(r*5+c)<12;s+=`<rect x="${6+c*34}" y="${6+r*25}" width="34" height="25" fill="${sh?'var(--shade)':'transparent'}" stroke="var(--ax)" stroke-width="1.3"/>`}return s+'</svg>'})()}</div>
+<div class="step">12 of the 20 equal parts are shaded: {12/20}.</div>
+<div class="step">Simplify: divide top and bottom by their highest common factor 4 → <b>{3/5}</b>.</div>
+<div class="rule">Simplest form = you can't divide top and bottom by the same number any more.</div></div>
+<div class="ex"><h3>Example 2 — mixed numbers ↔ improper fractions</h3>
+<div class="step">3{2/5} = {3×5+2/5}… i.e. (3 × 5 + 2) fifths = <b>{17/5}</b>.</div>
+<div class="step">{23/4}: 23 ÷ 4 = 5 remainder 3 → <b>5{3/4}</b>.</div>
+<div class="step">Equivalent fractions: {3/4} = {?/20}. 4 × 5 = 20, so 3 × 5 = <b>15</b>.</div></div>
+<div class="ex"><h3>Example 3 — adding and subtracting mixed numbers</h3>
+<p>2{3/4} + 1{2/3}</p>
+<div class="step">Add the wholes: 2 + 1 = 3. Common denominator 12: {3/4} + {2/3} = {9/12} + {8/12} = {17/12} = 1{5/12}.</div>
+<div class="step">Total: 3 + 1{5/12} = <b>4{5/12}</b>.</div>
+<p>4{1/6} − 1{3/4}</p>
+<div class="step">In twelfths: 4{2/12} − 1{9/12}. We can't take 9 from 2, so borrow 1 whole: 4{2/12} = 3{14/12}.</div>
+<div class="step">3{14/12} − 1{9/12} = <b>2{5/12}</b>.</div></div>
+<div class="ex"><h3>Example 4 — fractions ↔ decimals</h3>
+<div class="step">{3/8} = 3 ÷ 8. Short division: 3.000 ÷ 8 = <b>0.375</b>.</div>
+<div class="step">{7/20}: make the bottom 100 → {35/100} = <b>0.35</b>.</div>
+<div class="step">0.45 = {45/100} = <b>{9/20}</b> (÷5). &nbsp; 0.025 = {25/1000} = <b>{1/40}</b> (÷25).</div>
+<div class="step">× 10, 100, 1000 moves digits left; ÷ moves them right: 0.37 × 100 = 37, 4.2 ÷ 1000 = 0.0042.</div></div>
+<div class="ex"><h3>Example 5 — percentages and fractions of amounts</h3>
+<div class="step">15% of 80: 10% = 8, 5% = 4, so 15% = <b>12</b>.</div>
+<div class="step">{3/5} of 45: 45 ÷ 5 = 9 (one fifth), × 3 = <b>27</b>.</div>
+<div class="step">18 out of 24 as a percentage: {18/24} = {3/4} = <b>75%</b>.</div>
+<div class="rule">To compare fractions, decimals and percentages, change them all to decimals.</div></div>`,
+tasks:[
+{lv:1,title:'Fractions of shapes',q:`<div class="fig" id="f6"></div>`,
+parts:[{l:'a) What fraction of the rectangle is shaded? (simplest form)',f:Fr(3,8,null,'frac')},{l:'b) What fraction is not shaded?',f:Fr(5,8,null,'frac')},{l:'c) What percentage of the rectangle is shaded?',f:N(37.5),s:'%'},{l:'d) The hexagon is split into 6 equal triangles. What fraction is shaded? (simplest form)',f:Fr(2,3,null,'frac')}],
+hint:`Count the small squares: how many altogether, how many shaded? Then divide top and bottom by the same number. For (c): {1/8} = 12.5%.`,
+sol:`<ol><li>24 squares, 9 shaded: {9/24} = <b>{3/8}</b> (÷3).</li><li>1 − {3/8} = <b>{5/8}</b>.</li><li>{1/8} = 12.5%, so {3/8} = <b>37.5%</b>.</li><li>4 of 6 triangles: {4/6} = <b>{2/3}</b>.</li></ol>`,
+init:el=>{let s='<svg viewBox="0 0 220 150" style="width:220px" role="img" aria-label="6 by 4 rectangle with 9 squares shaded">';const sh=[0,1,2,6,7,12,15,22,23];for(let r=0;r<4;r++)for(let c=0;c<6;c++){s+=`<rect x="${6+c*34}" y="${6+r*34}" width="34" height="34" fill="${sh.includes(r*6+c)?'var(--shade)':'transparent'}" stroke="var(--ax)" stroke-width="1.3"/>`}s+='</svg>';
+let h='<svg viewBox="0 0 160 150" style="width:160px" role="img" aria-label="hexagon with 4 of 6 triangles shaded">';const cx=80,cy=75,R=68;for(let i=0;i<6;i++){const a1=Math.PI/3*i,a2=Math.PI/3*(i+1);h+=`<path d="M${cx},${cy} L${(cx+R*Math.cos(a1)).toFixed(1)},${(cy+R*Math.sin(a1)).toFixed(1)} L${(cx+R*Math.cos(a2)).toFixed(1)},${(cy+R*Math.sin(a2)).toFixed(1)}Z" fill="${[0,1,3,4].includes(i)?'var(--shade)':'transparent'}" stroke="var(--ax)" stroke-width="1.3"/>`}h+='</svg>';el.querySelector('#f6').innerHTML=s+h}},
+{lv:1,title:'Mixed numbers and equivalent fractions',q:``,
+parts:[{l:'a) Write 3{5/8} as an improper fraction',f:Fr(29,8,'improper')},{l:'b) Write {47/6} as a mixed number',f:Fr(47,6,'mixed')},{l:'c) {4/9} = {?/45}. The missing number is',f:N(20)},{l:'d) {35/56} = {5/?}. The missing number is',f:N(8)}],
+hint:`(a) wholes × bottom + top. (b) How many 6s go into 47, and what is left? (c) 9 → 45 is × 5. (d) 35 → 5 is ÷ 7.`,
+sol:`<ol><li>3 × 8 + 5 = 29 → <b>{29/8}</b>.</li><li>47 ÷ 6 = 7 r 5 → <b>7{5/6}</b>.</li><li>9 × 5 = 45, so 4 × 5 = <b>20</b>.</li><li>35 ÷ 7 = 5, so 56 ÷ 7 = <b>8</b>.</li></ol>`},
+{lv:2,title:'Decimals and fractions',q:`No calculator! Give fractions in their lowest terms.`,
+parts:[{l:'a) {7/8} as a decimal',f:N(0.875)},{l:'b) {3/25} as a decimal',f:N(0.12)},{l:'c) 0.375 as a fraction',f:Fr(3,8,null,'frac')},{l:'d) 0.025 as a fraction',f:Fr(1,40,null,'frac')},{l:'e) (Ex 8b, Q36) Multiply 2.7 by 100 and then divide the result by 1000.',f:N(0.27)},{l:'f) (Ex 8b, Q41) 100 cars, each 4.245 m long, are parked nose to tail in a line. How far is it from the front of the first car to the back of the last one?',f:N(424.5),s:'m'}],
+hint:`(a) 7 ÷ 8 by short division, or {7/8} = 1 − {1/8} and {1/8} = 0.125. (b) Make the bottom 100. (c) 0.375 = {375/1000}. (e) × 100 moves digits 2 places left, ÷ 1000 moves them 3 places right. (f) × 100.`,
+sol:`<ol><li>{1/8} = 0.125, so {7/8} = 7 × 0.125 = <b>0.875</b>.</li><li>{3/25} = {12/100} = <b>0.12</b>.</li><li>{375/1000}: ÷125 → <b>{3/8}</b>.</li><li>{25/1000}: ÷25 → <b>{1/40}</b>.</li><li>2.7 × 100 = 270; 270 ÷ 1000 = <b>0.27</b>.</li><li>4.245 × 100 = <b>424.5 m</b>.</li></ol>`},
+{lv:2,title:'Percentages and fractions of quantities',q:``,
+parts:[{l:'a) 35% of 260 =',f:N(91)},{l:'b) {3/8} of 96 =',f:N(36)},{l:'c) 12.5% of 64 =',f:N(8)},{l:'d) Write 45 out of 60 as a percentage',f:N(75),s:'%'}],
+hint:`(a) 10% of 260 = 26; 35% = 10% + 10% + 10% + 5%. (c) 12.5% = {1/8}. (d) Simplify {45/60} first.`,
+sol:`<ol><li>10% = 26, 30% = 78, 5% = 13 → 78 + 13 = <b>91</b>.</li><li>96 ÷ 8 = 12, × 3 = <b>36</b>.</li><li>12.5% = {1/8}; 64 ÷ 8 = <b>8</b>.</li><li>{45/60} = {3/4} = <b>75%</b>.</li></ol>`},
+{lv:3,title:'Put them in order',q:`Write these numbers in order, <b>smallest first</b>: &nbsp; 0.65, &nbsp;{5/8}, &nbsp;62%, &nbsp;{2/3}, &nbsp;0.6`,
+parts:['1st (smallest)','2nd','3rd','4th','5th (largest)'].map((l,i)=>({l,f:S(['choose…','0.65','5/8','62%','2/3','0.6'],['0.6','62%','5/8','0.65','2/3'][i])})),
+hint:`Change everything to decimals with 3 decimal places: {5/8} = 0.625, 62% = 0.62, {2/3} = 0.666…`,
+sol:`0.6 = 0.600, 62% = 0.620, {5/8} = 0.625, 0.65 = 0.650, {2/3} = 0.667. Order: <b>0.6, 62%, {5/8}, 0.65, {2/3}</b>.`},
+{lv:3,title:'Mixed number calculations',q:`Give answers as mixed numbers in their simplest form.`,
+parts:[{l:'a) 2{1/3} + 1{3/4} =',f:Fr(49,12,'mixed')},{l:'b) 5{2/9} − 2{5/6} =',f:Fr(43,18,'mixed')},{l:'c) Which is greater: the difference between 4{1/2} and 2{3/5}, or the sum of {1/3} and 1{1/4}?',f:S(['choose…','the difference','the sum'],'the difference')},{l:'d) … and by how much?',f:Fr(19,60)}],
+hint:`(a) twelfths. (b) eighteenths — you will need to borrow 1 whole. (c) The difference is 4{1/2} − 2{3/5}; the sum is {1/3} + 1{1/4}. Then subtract the smaller from the larger (sixtieths).`,
+sol:`<ol><li>3 + {4/12} + {9/12} = 3 + {13/12} = <b>4{1/12}</b>.</li><li>5{4/18} − 2{15/18} → 4{22/18} − 2{15/18} = <b>2{7/18}</b>.</li><li>Difference: 4{5/10} − 2{6/10} = 3{15/10} − 2{6/10} = 1{9/10}. Sum: {4/12} + 1{3/12} = 1{7/12}. 1{9/10} is bigger → <b>the difference</b>.</li><li>1{54/60} − 1{35/60} = <b>{19/60}</b>.</li></ol>`},
+{lv:3,title:'How do pupils get to school? (problem)',q:`There are 120 pupils in Year 7. {2/5} of them walk to school, 30% come by bus and 0.15 of them cycle. The rest come by car.`,
+parts:[{l:'a) How many walk?',f:N(48)},{l:'b) How many come by bus?',f:N(36)},{l:'c) How many cycle?',f:N(18)},{l:'d) How many come by car?',f:N(18)},{l:'e) What percentage come by car?',f:N(15),s:'%'},{l:'f) What fraction come by bus or car? (simplest form)',f:Fr(9,20,null,'frac')}],
+hint:`0.15 = 15%. Find each group from 120, then subtract from 120. For (f): (bus + car) out of 120, then simplify.`,
+sol:`<ol><li>120 ÷ 5 × 2 = <b>48</b>.</li><li>10% = 12, 30% = <b>36</b>.</li><li>15% = 12 + 6 = <b>18</b>.</li><li>120 − 48 − 36 − 18 = <b>18</b>.</li><li>{18/120} = {15/100} = <b>15%</b>.</li><li>{36+18/120} = {54/120} = <b>{9/20}</b> (÷6).</li></ol>`}
+]},
+
+{name:'Negative numbers',sub:'Exercises 17h–l',
+ex:`
+<div class="ex"><h3>Example 1 — the number line and temperatures</h3>
+<div class="fig">${plane({x0:-8,x1:8,y0:0,y1:0.001,ux:28,uy:1,pt:24,pb:30,xt:'',yt:'',aria:'number line',draw:(X,Y)=>`<path d="M${X(-5)},${Y(0)-6} C${X(-3)},${Y(0)-34} ${X(-1)},${Y(0)-34} ${X(3)},${Y(0)-6}" fill="none" class="ln p2"/><text class="lab" x="${X(-1)}" y="${Y(0)-30}" text-anchor="middle" style="fill:var(--red)">+8</text>`}).replace(/<line class="ax" x1="[^"]+" y1="[^"]+" x2="[^"]+" y2="[^"]+"\/><path[^>]+\/><path[^>]+\/>/,m=>m)}</div>
+<div class="step">From −5, going up 8 steps reaches <b>3</b>: −5 + 8 = 3.</div>
+<div class="step">Rising temperature → move right (add). Falling → move left (subtract). −8 °C is <b>colder</b> than −5 °C because it is further left.</div></div>
+<div class="ex"><h3>Example 2 — adding and subtracting negatives</h3>
+<div class="rule">When two signs meet: <b>same signs → +</b> &nbsp; (− − → +, &nbsp;+ + → +) &nbsp;&nbsp; <b>different signs → −</b> &nbsp; (+ − → −, &nbsp;− + → −)</div>
+<div class="step">3 + (−4) = 3 − 4 = <b>−1</b></div>
+<div class="step">−3 − (−5) = −3 + 5 = <b>2</b></div>
+<div class="step">2 + (−1) − (−4) = 2 − 1 + 4 = <b>5</b></div></div>
+<div class="ex"><h3>Example 3 — multiplying and dividing</h3>
+<div class="rule">Same signs → answer positive. &nbsp; Different signs → answer negative.</div>
+<div class="step">5 × (−6) = <b>−30</b> &nbsp;&nbsp; (−3) × (−7) = <b>21</b> &nbsp;&nbsp; (−28) ÷ 4 = <b>−7</b> &nbsp;&nbsp; (−36) ÷ (−9) = <b>4</b></div>
+<div class="step">Three negatives: (−2) × (−3) × (−5) = 6 × (−5) = <b>−30</b>. Count the minus signs: odd number → negative.</div>
+<div class="step">(−4)² = (−4) × (−4) = <b>16</b>.</div></div>
+<div class="ex"><h3>Example 4 — substituting negative numbers</h3>
+<p>If a = −2 and b = 5, find 3a − b and a² + ab.</p>
+<div class="step">Always put negative numbers in brackets: 3 × (−2) − 5 = −6 − 5 = <b>−11</b>.</div>
+<div class="step">(−2)² + (−2) × 5 = 4 + (−10) = <b>−6</b>.</div></div>`,
+tasks:[
+{lv:1,title:'Temperatures',q:`<div class="fig" id="f13"></div>`,
+parts:[{l:'a) What temperature does the thermometer show?',f:N(-4),s:'°C'},{l:'b) The temperature then rises by 9 °C. What is it now?',f:N(5),s:'°C'},{l:'c) At midnight it was −7 °C and at noon 6 °C. By how many degrees did it rise?',f:N(13)},{l:'d) Which is colder?',f:S(['choose…','−8 °C','−5 °C'],'−8 °C')}],
+hint:`Each small mark is 1 degree. (c) Count from −7 up to 0 (7 steps), then from 0 up to 6.`,
+sol:`<ol><li>The liquid stops 4 marks below 0: <b>−4 °C</b>.</li><li>−4 + 9 = <b>5 °C</b>.</li><li>7 + 6 = <b>13</b> degrees.</li><li><b>−8 °C</b> is further below zero.</li></ol>`,
+init:el=>{const top=24,s=12;let g=`<svg viewBox="0 0 150 300" style="width:150px" role="img" aria-label="thermometer"><rect x="50" y="${top-8}" width="22" height="${20*s+20}" rx="11" fill="var(--paper)" stroke="var(--ax)" stroke-width="1.6"/><circle cx="61" cy="${top+20*s+26}" r="18" fill="var(--red)" stroke="var(--ax)" stroke-width="1.6"/>`;
+const Yv=v=>top+(10-v)*s;g+=`<rect x="56" y="${Yv(-4)}" width="10" height="${top+20*s+16-Yv(-4)}" fill="var(--red)"/>`;
+for(let v=-10;v<=10;v++){const y=Yv(v);g+=`<line x1="72" y1="${y}" x2="${v%5===0?88:80}" y2="${y}" stroke="var(--ax)" stroke-width="1.2"/>`;if(v%2===0)g+=`<text class="tk" style="font-size:12px" x="${94}" y="${y+4}">${String(v).replace('-','−')}</text>`}
+g+=`<text class="lab" x="92" y="12">°C</text></svg>`;el.querySelector('#f13').innerHTML=g}},
+{lv:2,title:'Adding and subtracting',q:`Work out, without a calculator:`,
+parts:[{l:'a) 5 + (−1) − (−8) =',f:N(12)},{l:'b) −2 − (−2) + (−4) =',f:N(-4)},{l:'c) 9 + (−12) − (−4) =',f:N(1)},{l:'d) (−1) + (−1) + (−1) − (−5) =',f:N(2)}],
+hint:`First remove the brackets using the sign rule: + (− → −, and − (− → +. Then work from left to right.`,
+sol:`<ol><li>5 − 1 + 8 = <b>12</b>.</li><li>−2 + 2 − 4 = <b>−4</b>.</li><li>9 − 12 + 4 = <b>1</b>.</li><li>−1 − 1 − 1 + 5 = <b>2</b>.</li></ol>`},
+{lv:2,title:'Multiplying and dividing',q:``,
+parts:[{l:'a) (−6) × (−4) =',f:N(24)},{l:'b) (−45) ÷ 9 =',f:N(-5)},{l:'c) (−2) × (−3) × (−5) =',f:N(-30)},{l:'d) (−36) ÷ (−4) =',f:N(9)},{l:'e) (−12) ÷ 3 × (−2) =',f:N(8)}],
+hint:`Do the numbers without signs first, then decide the sign: same signs +, different signs −. In (e) go left to right.`,
+sol:`<ol><li><b>24</b> (same signs).</li><li><b>−5</b> (different signs).</li><li>6 × (−5) = <b>−30</b>.</li><li><b>9</b>.</li><li>(−12) ÷ 3 = −4, then (−4) × (−2) = <b>8</b>.</li></ol>`},
+{lv:3,title:'BIDMAS and substitution with negatives',q:`In (b)–(d): <b>a = −3, &nbsp;b = 4, &nbsp;c = −2</b>.`,
+parts:[{l:'a) −3 × (5 − 8) − (−12) ÷ 4 =',f:N(12)},{l:'b) a² − bc =',f:N(17)},{l:'c) (a + b) × c =',f:N(-2)},{l:'d) ac − b =',f:N(2)}],
+hint:`(a) Bracket first: 5 − 8 = −3. Then the × and ÷, then the −. (b) a² = (−3)² — a negative squared is positive. Put every negative number in brackets when you substitute.`,
+sol:`<ol><li>−3 × (−3) = 9; (−12) ÷ 4 = −3; 9 − (−3) = 9 + 3 = <b>12</b>.</li><li>(−3)² − 4 × (−2) = 9 − (−8) = 9 + 8 = <b>17</b>.</li><li>(−3 + 4) × (−2) = 1 × (−2) = <b>−2</b>.</li><li>(−3) × (−2) − 4 = 6 − 4 = <b>2</b>.</li></ol>`}
+]},
+
+{name:'Algebra 1',sub:'Simplify, expand, solve (Exercises 21a–h, 21j)',
+ex:`
+<div class="ex"><h3>Example 1 — collecting like terms</h3>
+<p>Simplify 4a + 3b − a + 5 − 7b</p>
+<div class="step">Like terms have exactly the same letters. a-terms: 4a − a = 3a. b-terms: 3b − 7b = −4b. Number: 5.</div>
+<div class="step">Answer: <b>3a − 4b + 5</b>. The sign in front of a term belongs to it.</div></div>
+<div class="ex"><h3>Example 2 — multiplying and dividing terms</h3>
+<div class="step">2x × 5y = 2 × 5 × x × y = <b>10xy</b>. &nbsp; 3a × 4a = 12 × a × a = <b>12a²</b>.</div>
+<div class="step">20pq ÷ 5q = {20pq/5q} = <b>4p</b> (20 ÷ 5 = 4, and the q cancels).</div></div>
+<div class="ex"><h3>Example 3 — expanding brackets</h3>
+<div class="step">Multiply <b>everything</b> inside by the number outside: 4(3x − 2) = <b>12x − 8</b>.</div>
+<div class="step">Careful with a minus outside: −2(x − 5) = −2x <b>+</b> 10, because (−2) × (−5) = +10.</div>
+<div class="step">Expand and simplify 5(2x + 1) − 3(x − 4) = 10x + 5 − 3x + 12 = <b>7x + 17</b>.</div></div>
+<div class="ex"><h3>Example 4 — solving equations (the balance method)</h3>
+<p>Solve 5x + 3 = 2x + 15</p>
+<div class="step">Take 2x from both sides: 3x + 3 = 15.</div>
+<div class="step">Take 3 from both sides: 3x = 12. &nbsp; Divide both sides by 3: <b>x = 4</b>.</div>
+<div class="step">Check: 5 × 4 + 3 = 23 and 2 × 4 + 15 = 23 ✓</div>
+<p>Solve 2(x + 4) = 7 − x</p>
+<div class="step">Expand: 2x + 8 = 7 − x. Add x: 3x + 8 = 7. Take 8: 3x = −1. Divide: <b>x = −{1/3}</b>.</div>
+<p class="note">Answers can be negative or fractions — that's fine!</p></div>
+<div class="ex"><h3>Example 5 — forming an equation</h3>
+<p>The sides of a rectangle are x cm and (x + 4) cm. Its perimeter is 32 cm. Find x.</p>
+<div class="step">Perimeter = x + (x + 4) + x + (x + 4) = 4x + 8.</div>
+<div class="step">4x + 8 = 32 → 4x = 24 → <b>x = 6</b>. The rectangle is 6 cm by 10 cm.</div></div>`,
+tasks:[
+{lv:1,title:'Simplify',q:`Simplify each expression as far as possible.`,
+parts:[{l:'a) 5x + 3y − 2x + 7 − 8y =',f:E('3x-5y+7'),w:1},{l:'b) 4p × 3p =',f:E('12p^2'),w:1},{l:'c) 18ab ÷ 6b =',f:E('3a'),w:1},{l:'d) 2a² + 3a − a² − 5a =',f:E('a^2-2a'),w:1}],
+hint:`Group the terms with the same letters (and the same power!). a² and a are <b>not</b> like terms.`,
+sol:`<ol><li>(5x − 2x) + (3y − 8y) + 7 = <b>3x − 5y + 7</b>.</li><li>4 × 3 = 12, p × p = p² → <b>12p²</b>.</li><li>18 ÷ 6 = 3, b cancels → <b>3a</b>.</li><li>(2a² − a²) + (3a − 5a) = <b>a² − 2a</b>.</li></ol>`},
+{lv:2,title:'Expand the brackets',q:`Expand and simplify.`,
+parts:[{l:'a) 4(3x − 2) =',f:E('12x-8'),w:1},{l:'b) 3(2x − 5) − 2(x − 4) =',f:E('4x-7'),w:1},{l:'c) 5(a + 2b) − 3(2a − b) =',f:E('-a+13b'),w:1}],
+hint:`In (b), −2 multiplies <b>both</b> x and −4: −2 × (−4) = +8. In (c), −3 × (−b) = +3b.`,
+sol:`<ol><li><b>12x − 8</b>.</li><li>6x − 15 − 2x + 8 = <b>4x − 7</b>.</li><li>5a + 10b − 6a + 3b = <b>−a + 13b</b> (or 13b − a).</li></ol>`},
+{lv:2,title:'Solve the equations',q:`Find x. All lengths in the triangle are in cm.<div class="fig" id="f21"></div>`,
+parts:[{l:'a) 7x − 4 = 3x + 20 &nbsp; x =',f:N(6)},{l:'b) 12 − 3x = 2x − 8 &nbsp; x =',f:N(4)},{l:'c) The perimeter of the triangle above is 44 cm. Find x. &nbsp; x =',f:N(7)},{l:'d) How long is its longest side?',f:N(21),s:'cm'}],
+hint:`Get the x-terms on the side where there are more of them. In (b) add 3x to both sides. In (c) add the three sides: (x + 3) + (2x − 1) + 3x = 44.`,
+sol:`<ol><li>−3x: 4x − 4 = 20; +4: 4x = 24; ÷4: <b>x = 6</b>.</li><li>+3x: 12 = 5x − 8; +8: 20 = 5x; <b>x = 4</b>.</li><li>x + 3 + 2x − 1 + 3x = 6x + 2 = 44 → 6x = 42 → <b>x = 7</b>.</li><li>Sides 10, 13, 21 → <b>21 cm</b>. Check: 10 + 13 + 21 = 44 ✓</li></ol>`,
+init:el=>{el.querySelector('#f21').innerHTML=`<svg viewBox="0 0 300 190" style="width:300px" role="img" aria-label="triangle with sides x+3, 2x−1 and 3x"><path d="M30,160 L270,160 L110,30Z" fill="var(--penbg)" stroke="var(--pen)" stroke-width="2.5"/><text class="lab" x="150" y="182" text-anchor="middle">3x</text><text class="lab" x="46" y="92" text-anchor="middle">x + 3</text><text class="lab" x="214" y="88" text-anchor="middle">2x − 1</text></svg>`}},
+{lv:3,title:'Equations with brackets',q:`Find x. Answers may be negative or fractions.`,
+parts:[{l:'a) 5(x − 3) = 2(x + 6) &nbsp; x =',f:N(9)},{l:'b) 3 − 2(x − 4) = 5x − 10 &nbsp; x =',f:N(3)},{l:'c) 4(x + 2) = 7 − 2x &nbsp; x =',f:Fr(-1,6)}],
+hint:`Expand first. In (b): −2(x − 4) = −2x + 8, so the left side is 11 − 2x. In (c) the answer is a fraction.`,
+sol:`<ol><li>5x − 15 = 2x + 12 → 3x = 27 → <b>x = 9</b>.</li><li>3 − 2x + 8 = 5x − 10 → 11 − 2x = 5x − 10 → 21 = 7x → <b>x = 3</b>.</li><li>4x + 8 = 7 − 2x → 6x = −1 → <b>x = −{1/6}</b>.</li></ol>`},
+{lv:3,title:'Word problems (Exercise 21j)',q:`Let the unknown be x, form an equation and solve it.`,
+parts:[{l:'a) (Q65) Divide 45 into two parts so that if 4 is subtracted from the larger number, the result is 7 more than the smaller number. The larger part is',f:N(28)},
+{l:'b) (Q68) In three years’ time I shall be three times as old as I was three years ago. How old am I?',f:N(6)},
+{l:'c) (Q66) Four brothers play cricket. Jack scored 15 more runs than Toby. Dylan scored 5 times as many as Toby and 16 more than Pete. In total they scored 107 runs. How many did Toby score?',f:N(9)},
+{l:'d) … and how many did Pete score?',f:N(29)}],
+hint:`(a) Smaller = x, larger = 45 − x. Then (45 − x) − 4 = x + 7. (b) Age now = x: x + 3 = 3(x − 3). (c) Toby = x, Jack = x + 15, Dylan = 5x, Pete = 5x − 16.`,
+sol:`<ol><li>(45 − x) − 4 = x + 7 → 41 − x = x + 7 → 34 = 2x → x = 17. Parts 17 and <b>28</b>. Check: 28 − 4 = 24 = 17 + 7 ✓</li><li>x + 3 = 3(x − 3) → x + 3 = 3x − 9 → 12 = 2x → <b>x = 6</b>. Check: in 3 years 9, 3 years ago 3, and 9 = 3 × 3 ✓</li><li>x + (x + 15) + 5x + (5x − 16) = 107 → 12x − 1 = 107 → 12x = 108 → <b>x = 9</b>.</li><li>Pete = 5 × 9 − 16 = <b>29</b>. (Jack 24, Dylan 45; 9 + 24 + 45 + 29 = 107 ✓)</li></ol>`}
+]},
+
+{name:'Coordinates & straight-line graphs',sub:'Exercises 16a, 16d, 16e, 18b–c',
+ex:`
+<div class="ex"><h3>Example 1 — coordinates in all four quadrants</h3>
+<div class="fig">${plane({x0:-5,x1:5,y0:-4,y1:4,u:26,max:300,aria:'points P, Q, R, S',draw:(X,Y)=>P(X,Y,3,2,'P(3, 2)','p1',-20,-9)+P(X,Y,-4,1,'Q(−4, 1)','p1',-8,-9)+P(X,Y,-2,-3,'R(−2, −3)','p1',-20,18)+P(X,Y,4,-2,'S(4, −2)','p1',-30,18)})}</div>
+<div class="step">(x, y): first go <b>across</b> (x), then <b>up or down</b> (y). “Along the corridor, then up the stairs.”</div>
+<div class="step">A point on the y-axis has x = 0, e.g. (0, −4). A point on the x-axis has y = 0.</div></div>
+<div class="ex"><h3>Example 2 — vertical and horizontal lines</h3>
+<div class="fig">${plane({x0:-5,x1:5,y0:-5,y1:4,u:26,max:300,aria:'lines x=2 and y=−3',draw:(X,Y,id)=>LN(X,Y,id,2,-6,2,6,'p1')+LN(X,Y,id,-6,-3,6,-3,'p2')+`<text class="lab" x="${X(2)+6}" y="${Y(3.4)}" style="fill:var(--pen)">x = 2</text><text class="lab" x="${X(-4.8)}" y="${Y(-3)-7}" style="fill:var(--red)">y = −3</text>`})}</div>
+<div class="step">Every point on the blue line has <b>x = 2</b>: (2, −1), (2, 0), (2, 3)… So its equation is x = 2 — a <b>vertical</b> line.</div>
+<div class="step">Every point on the red line has <b>y = −3</b> — a <b>horizontal</b> line. The x-axis is y = 0, the y-axis is x = 0.</div></div>
+<div class="ex"><h3>Example 3 — midpoint and the missing corner</h3>
+<div class="step">Midpoint of A(−2, 1) and B(4, 5): average the x’s and the y’s: ({−2+4/2}, {1+5/2}) = <b>(1, 3)</b>.</div>
+<div class="step">Square ABCD with A(1, 1), B(4, 1), C(4, 4): to get from B to C you go 0 across, 3 up. D must be the same step from A: D = <b>(1, 4)</b>. In general D = A + C − B.</div></div>
+<div class="ex"><h3>Example 4 — table of values, gradient and intercept</h3>
+<p>Draw y = 3x − 1 for x from −1 to 2.</p>
+<table class="tv"><tr><th>x</th><td>−1</td><td>0</td><td>1</td><td>2</td></tr><tr><th>y</th><td>−4</td><td>−1</td><td>2</td><td>5</td></tr></table>
+<div class="fig">${plane({x0:-2,x1:3,y0:-5,y1:6,u:24,max:220,aria:'graph of y=3x−1',draw:(X,Y,id)=>lineThrough(X,Y,id,3,-1,-2,3,'p1')+[-1,0,1,2].map(x=>P(X,Y,x,3*x-1,'','p2')).join('')})}</div>
+<div class="step">Each time x goes up by 1, y goes up by 3 → <b>gradient = 3</b> (how steep).</div>
+<div class="step">The line crosses the y-axis at −1 → <b>y-intercept = −1</b>. For y = mx + c: m is the gradient, c is the intercept.</div></div>
+<div class="ex"><h3>Example 5 — conversion graph</h3>
+<div class="fig">${plane({x0:0,x1:50,y0:0,y1:80,ux:5.6,uy:2.8,gx:5,gy:8,lx:10,ly:16,pl:40,pb:30,max:340,xt:'miles',yt:'km',aria:'miles to km',draw:(X,Y,id)=>LN(X,Y,id,0,0,50,80,'p1')+`<path d="M${X(25)},${Y(0)} V${Y(40)} H${X(0)}" fill="none" class="ln p2" stroke-dasharray="5 4"/>`})}</div>
+<div class="step">To change 25 miles to km: go up from 25 to the line, then across: <b>40 km</b>.</div>
+<div class="step">For values off the graph, use a value you can read and multiply: 100 miles = 4 × 25 miles = 4 × 40 = 160 km.</div></div>`,
+tasks:[
+{lv:1,title:'Reading coordinates',q:`<div class="fig" id="f22"></div>`,
+parts:[{l:'a) A =',f:Pt(3,4)},{l:'b) B =',f:Pt(-4,2)},{l:'c) C =',f:Pt(-2,-3)},{l:'d) Which point lies on the y-axis?',f:S(['choose…','A','B','C','D','E','F'],'E')},{l:'e) Which point lies on the x-axis?',f:S(['choose…','A','B','C','D','E','F'],'F')}],
+hint:`x first (across), then y (up/down). A point on the y-axis has x = 0.`,
+sol:`A(3, 4), B(−4, 2), C(−2, −3). E is (0, −4) — on the <b>y-axis</b>. F is (−5, 0) — on the <b>x-axis</b>.`,
+init:el=>{el.querySelector('#f22').innerHTML=plane({x0:-6,x1:6,y0:-6,y1:6,u:28,max:400,aria:'points A to F',draw:(X,Y)=>P(X,Y,3,4,'A')+P(X,Y,-4,2,'B')+P(X,Y,-2,-3,'C')+P(X,Y,5,-1,'D')+P(X,Y,0,-4,'E')+P(X,Y,-5,0,'F',undefined,-4,-9)})}},
+{lv:2,title:'Equations of lines',q:`<div class="fig" id="f23"></div>`,
+parts:[{l:'a) equation of line a:',f:Q('x=-3')},{l:'b) equation of line b:',f:Q('y=2')},{l:'c) equation of line c:',f:Q('x=4')},{l:'d) equation of line d:',f:Q('y=-1')},{l:'e) Where do lines b and c cross?',f:Pt(4,2)},{l:'f) The four lines make a rectangle. Its area in squares is',f:N(21)}],
+hint:`Pick any two points on a line. Which coordinate stays the same? A vertical line is “x = …”, a horizontal line is “y = …”.`,
+sol:`<ol><li><b>x = −3</b> (vertical).</li><li><b>y = 2</b> (horizontal).</li><li><b>x = 4</b>.</li><li><b>y = −1</b>.</li><li>(4, 2).</li><li>Width from x = −3 to x = 4 is 7, height from y = −1 to y = 2 is 3: 7 × 3 = <b>21</b>.</li></ol>`,
+init:el=>{el.querySelector('#f23').innerHTML=plane({x0:-6,x1:6,y0:-5,y1:5,u:28,max:400,aria:'four lines a, b, c, d',draw:(X,Y,id)=>LN(X,Y,id,-3,-6,-3,6,'p1')+LN(X,Y,id,-7,2,7,2,'p2')+LN(X,Y,id,4,-6,4,6,'p1')+LN(X,Y,id,-7,-1,7,-1,'p2')+`<text class="lab" x="${X(-3)-16}" y="${Y(4.3)}" style="fill:var(--pen)">a</text><text class="lab" x="${X(5.5)}" y="${Y(2)-7}" style="fill:var(--red)">b</text><text class="lab" x="${X(4)+7}" y="${Y(4.3)}" style="fill:var(--pen)">c</text><text class="lab" x="${X(5.5)}" y="${Y(-1)+18}" style="fill:var(--red)">d</text>`})}},
+{lv:2,title:'Midpoints',q:`<div class="fig" id="f25"></div>`,
+parts:[{l:'a) Midpoint of PQ =',f:Pt(2,2)},{l:'b) Midpoint of A(−7, −3) and B(5, 3) =',f:Pt(-1,0)},{l:'c) M(3, 1) is the midpoint of K(−1, 4) and L. Find L =',f:Pt(7,-2)}],
+hint:`Midpoint = (average of the x’s, average of the y’s). In (c) think: from K to M is how many across and how many down? Do the same step again from M.`,
+sol:`<ol><li>({−2+6/2}, {5+(−1)/2}) = <b>(2, 2)</b>.</li><li>({−7+5/2}, {−3+3/2}) = <b>(−1, 0)</b>.</li><li>K → M: x goes −1 → 3 (+4), y goes 4 → 1 (−3). Again from M: (3 + 4, 1 − 3) = <b>(7, −2)</b>.</li></ol>`,
+init:el=>{el.querySelector('#f25').innerHTML=plane({x0:-4,x1:8,y0:-3,y1:6,u:28,max:400,aria:'segment PQ',draw:(X,Y,id)=>LN(X,Y,id,-2,5,6,-1,'p1')+P(X,Y,-2,5,'P(−2, 5)','p1',8,-6)+P(X,Y,6,-1,'Q(6, −1)','p1',-20,20)})}},
+{lv:3,title:'Find the fourth corner of a square',q:`<div class="fig" id="f24"></div>A, B and C are three corners of a <b>square ABCD</b> (the square is tilted).`,
+parts:[{l:'a) Coordinates of D =',f:Pt(-1,3)},{l:'b) The diagonals cross at the midpoint of AC =',f:Pt(0.5,0.5)}],
+hint:`From B to C you go 1 right and 4 up. D is the same step from A. Check: from A to B is 4 right, 1 down — from D to C must be the same.`,
+sol:`<ol><li>B(2, −2) → C(3, 2): +1 across, +4 up. Same from A(−2, −1): D = (−1, 3). Check D → C: +4 across, −1 down, same as A → B ✓. <b>D(−1, 3)</b>.</li><li>({−2+3/2}, {−1+2/2}) = <b>(0.5, 0.5)</b>.</li></ol>`,
+init:el=>{el.querySelector('#f24').innerHTML=plane({x0:-4,x1:5,y0:-4,y1:5,u:30,max:330,aria:'points A, B, C',draw:(X,Y,id)=>LN(X,Y,id,-2,-1,2,-2,'p1',1)+LN(X,Y,id,2,-2,3,2,'p1',1)+P(X,Y,-2,-1,'A','p1',-16,-6)+P(X,Y,2,-2,'B','p1',6,18)+P(X,Y,3,2,'C','p1',8,-4)})}},
+{lv:3,title:'Table of values, gradient and intercept',q:`Complete the table for <b>y = 2x − 3</b>. When the table is right, the graph appears.<table class="tv"><tr><th>x</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>y</th>${[0,1,2,3,4,5].map(i=>`<td data-slot="${i}"></td>`).join('')}</tr></table><div class="fig" id="f26"></div>`,
+parts:[...[-7,-5,-3,-1,1,3].map((a,i)=>({slot:i,f:N(a)})),{l:'Gradient of the line =',f:N(2)},{l:'y-intercept =',f:N(-3)},{l:'The point (x, 15) lies on the line. x =',f:N(9)},{l:'Does the point (−4, −11) lie on the line?',f:S(['choose…','yes','no'],'yes')}],
+hint:`For each x: double it, then take 3. For x = −2: 2 × (−2) − 3 = −4 − 3. The gradient is the number in front of x.`,
+sol:`<ul><li>y = −7, −5, −3, −1, 1, 3.</li><li>y goes up by 2 each time → <b>gradient 2</b>. The line crosses the y-axis at <b>−3</b>.</li><li>2x − 3 = 15 → 2x = 18 → <b>x = 9</b>.</li><li>2 × (−4) − 3 = −8 − 3 = −11 ✓ → <b>yes</b>.</li></ul>`,
+reveal:{f:[0,1,2,3,4,5],html:()=>plane({x0:-3,x1:4,y0:-8,y1:6,u:24,max:260,aria:'graph of y=2x−3',draw:(X,Y,id)=>lineThrough(X,Y,id,2,-3,-3,4,'p1')+[-2,-1,0,1,2,3].map(x=>P(X,Y,x,2*x-3,'','p2')).join('')+`<text class="lab" x="${X(1.2)}" y="${Y(4.2)}" style="fill:var(--pen)">y = 2x − 3</text>`})},
+init:el=>{el.querySelector('#f26').innerHTML=plane({x0:-3,x1:4,y0:-8,y1:6,u:24,max:260,aria:'empty grid'})}},
+{lv:3,title:'Conversion graph: °C and °F (Exercise 18b)',q:`<div class="fig" id="f27"></div>Use the graph. Read as accurately as you can (answers within 2 degrees are accepted).`,
+parts:[{l:'a) Convert 40 °C to °F',f:{t:'num',a:104,tol:2},s:'°F'},{l:'b) Convert 140 °F to °C',f:{t:'num',a:60,tol:2},s:'°C'},{l:'c) On a warm sunny day it was 25 °C. What is this in °F?',f:{t:'num',a:77,tol:2},s:'°F'},{l:'d) When an explorer reached the North Pole it was −25 °C. What is this in °F?',f:{t:'num',a:-13,tol:2},s:'°F'},{l:'e) Where does the line cross the °F axis? (the freezing point of water in °F)',f:N(32)},{l:'f) Water boils at 100 °C. In °F this is',f:N(212),s:'°F'}],
+hint:`°C is across (x), °F is up (y). Go up from the °C value to the line, then across to the °F scale. Each small square across is 5 °C, each small square up is 10 °F.`,
+sol:`<ol><li>Up from 40 → about <b>104 °F</b>.</li><li>Across from 140 → down to <b>60 °C</b>.</li><li>Up from 25 → about <b>77 °F</b>.</li><li>Up from −25 (left of the axis) → about <b>−13 °F</b> (below zero!).</li><li>At 0 °C the line is at <b>32 °F</b> — the y-intercept.</li><li>Top of the line: <b>212 °F</b>.</li></ol><p>The exact rule is °F = 1.8 × °C + 32: the gradient is 1.8 and the intercept is 32.</p>`,
+init:el=>{el.querySelector('#f27').innerHTML=plane({x0:-30,x1:100,y0:-20,y1:220,ux:3.4,uy:1.55,gx:5,gy:10,lx:10,ly:20,pl:40,pb:30,max:500,xt:'°C',yt:'°F',aria:'Celsius to Fahrenheit conversion graph',draw:(X,Y,id)=>LN(X,Y,id,-30,-22,100,212,'p1')})}}
+]},
+
+{name:'Statistics 1',sub:'Tally, frequency tables, bar charts, pictograms (Exercises 3a–f)',
+ex:`
+<div class="ex"><h3>Example 1 — tally and frequency table</h3>
+<p>Shoe sizes: 5 4 6 5 5 7 4 5 6 5 4 5</p>
+<table class="tv"><tr><th>Size</th><th>Tally</th><th>Frequency</th></tr><tr><td>4</td><td>${tally(3,.6)}</td><td>3</td></tr><tr><td>5</td><td>${tally(6,.6)}</td><td>6</td></tr><tr><td>6</td><td>${tally(2,.6)}</td><td>2</td></tr><tr><td>7</td><td>${tally(1,.6)}</td><td>1</td></tr><tr><th colspan="2">Total</th><th>12</th></tr></table>
+<div class="step">Tally in gates of five: four sticks and a fifth across. Cross out each value as you count it.</div>
+<div class="step">Check: total frequency = number of values (12). The <b>mode</b> is the most common value: size 5.</div></div>
+<div class="ex"><h3>Example 2 — reading a bar chart</h3>
+<div class="fig">${barChart(['Red','Blue','Green','Black'],[6,9,3,7],{max:10,g:1,l:2,h:200,bw:60,xt:'Favourite colour',yt:'Frequency'})}</div>
+<div class="step">Read the scale first: each gridline is 1. Blue = 9 — the top of the bar is between 8 and 10.</div>
+<div class="step">Total = 6 + 9 + 3 + 7 = 25. Fraction choosing red = {6/25}. Bars in a bar chart have gaps and the axes are labelled.</div></div>
+<div class="ex"><h3>Example 3 — pictogram with part-symbols</h3>
+<p>Key: one cone = 4 ice creams.</p>
+<div class="step">2½ cones = 2 × 4 + 2 = 10. &nbsp; ¾ cone = 3. &nbsp; ¼ cone = 1.</div>
+<div class="step">To draw 14 ice creams: 14 ÷ 4 = 3.5 → 3½ cones.</div></div>`,
+tasks:[
+{lv:1,title:'Tally and frequency table',q:`Favourite fruit of 30 pupils (A = apple, B = banana, O = orange, G = grapes):<div class="data">${fruit.map(c=>`<span>${c}</span>`).join('')}</div>`,
+parts:[{l:'a) Frequency of A (apple)',f:N(8)},{l:'b) Frequency of B (banana)',f:N(11)},{l:'c) Frequency of O (orange)',f:N(6)},{l:'d) Frequency of G (grapes)',f:N(5)},{l:'e) Which fruit is the mode?',f:S(['choose…','apple','banana','orange','grapes'],'banana')},{l:'f) What fraction of the pupils chose apple? (simplest form)',f:Fr(4,15,null,'frac')},{l:`g) How many does this tally show? <span style="display:inline-block;vertical-align:middle">${tally(13,.75)}</span>`,f:N(13)}],
+hint:`Go through the list row by row and make a tally for each letter. Your four frequencies must add up to 30.`,
+sol:`<ol><li>A: <b>8</b></li><li>B: <b>11</b></li><li>C: O: <b>6</b></li><li>G: <b>5</b>. Check 8 + 11 + 6 + 5 = 30 ✓</li><li>Most common: <b>banana</b>.</li><li>{8/30} = <b>{4/15}</b>.</li><li>Two gates (10) + 3 = <b>13</b>.</li></ol>`},
+{lv:2,title:'Bar chart',q:`<div class="fig" id="f29"></div>`,
+parts:[{l:'a) How many pupils chose swimming?',f:N(9)},{l:'b) How many more chose football than tennis?',f:N(9)},{l:'c) How many pupils were asked altogether?',f:N(46)},{l:'d) What fraction chose netball?',f:Fr(11,46,null,'frac')},{l:'e) Which sport is the mode?',f:S(['choose…','Football','Swimming','Tennis','Netball','Cricket'],'Football')}],
+hint:`The gridlines go up in 2s. A bar ending halfway between 8 and 10 shows 9.`,
+sol:`Football 14, Swimming 9, Tennis 5, Netball 11, Cricket 7.<ol><li><b>9</b>.</li><li>14 − 5 = <b>9</b>.</li><li>14 + 9 + 5 + 11 + 7 = <b>46</b>.</li><li><b>{11/46}</b> (cannot be simplified).</li><li><b>Football</b> (tallest bar).</li></ol>`,
+init:el=>{el.querySelector('#f29').innerHTML=barChart(['Football','Swimming','Tennis','Netball','Cricket'],[14,9,5,11,7],{max:16,g:2,l:2,h:270,bw:72,xt:'Sport',yt:'Number of pupils'})}},
+{lv:3,title:'Pictogram',q:`Ice creams sold at a kiosk. <b>Key: one cone = 4 ice creams.</b><div class="fig" id="f30"></div>`,
+parts:[{l:'a) Monday:',f:N(12)},{l:'b) Tuesday:',f:N(10)},{l:'c) Wednesday:',f:N(19)},{l:'d) On Thursday 14 were sold. How many cones should be drawn?',f:N(3.5)},{l:'e) Total sold Monday to Thursday:',f:N(55)},{l:'f) A new pictogram uses one cone = 8 ice creams. How many cones for Monday?',f:N(1.5)}],
+hint:`Half a cone = 2, a quarter of a cone = 1, three quarters = 3. (d) 14 ÷ 4.`,
+sol:`<ol><li>3 cones × 4 = <b>12</b>.</li><li>2½ cones = 8 + 2 = <b>10</b>.</li><li>4¾ cones = 16 + 3 = <b>19</b>.</li><li>14 ÷ 4 = <b>3½</b> cones.</li><li>12 + 10 + 19 + 14 = <b>55</b>.</li><li>12 ÷ 8 = <b>1½</b> cones.</li></ol>`,
+init:el=>{el.querySelector('#f30').innerHTML=picto([['Monday',3],['Tuesday',2.5],['Wednesday',4.75],['Thursday',null]])}}
+]}
+];
+
+/* ---------- answer parsing ---------- */
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function parseNum(raw){
+  let s=String(raw).trim().replace(/[−–—]/g,'-').replace(/^\+/,'').replace(/[£€$%°]/g,'').replace(/\b(cm|kg|c)\b/gi,'').trim();
+  if(!s)return null;
+  let m=s.match(/^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  if(m){const sg=m[1]?-1:1,w=+m[2],n=+m[3],d=+m[4];if(!d)return null;return{v:sg*(w+n/d),kind:'mixed',n,d,w}}
+  m=s.match(/^(-?)\s*(\d+)\s*\/\s*(\d+)$/);
+  if(m){const sg=m[1]?-1:1,n=+m[2],d=+m[3];if(!d)return null;return{v:sg*n/d,kind:'frac',n,d}}
+  s=s.replace(/\s+/g,'');
+  if(/^-?\d{1,3}(,\d{3})+$/.test(s))s=s.replace(/,/g,'');else s=s.replace(',','.');
+  if(/^-?(\d+\.?\d*|\.\d+)$/.test(s)){const v=parseFloat(s);return{v,kind:Number.isInteger(v)&&!s.includes('.')?'int':'dec'}}
+  return null}
+function compile(str){
+  let s=String(str).toLowerCase().replace(/[−–—]/g,'-').replace(/×/g,'*').replace(/÷/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s+/g,'');
+  if(!s||!/^[0-9a-z+\-*/().^]+$/.test(s))return null;
+  s=s.replace(/(\d|[a-z]|\))(?=[a-z(])/g,'$1*').replace(/\)(?=\d)/g,')*');
+  s=s.replace(/([a-z]|\d+(?:\.\d+)?)\^(\d+)/g,'(($1)**$2)');
+  if(s.includes('^'))return null;
+  return{s,vars:[...new Set(s.match(/[a-z]/g)||[])]}}
+function termsOK(str){
+  let s=String(str).toLowerCase().replace(/[−–—]/g,'-').replace(/²/g,'^2').replace(/\s+/g,'');
+  const terms=s.replace(/-/g,'+-').split('+').filter(t=>t&&t!=='-');const seen=new Set();
+  for(const t of terms){let v=t.replace(/^-?[\d.]*/,'').replace(/\*/g,'');v=v.replace(/([a-z])\^(\d)/g,(m,a,n)=>a.repeat(+n));const sig=v.split('').sort().join('')||'#';if(seen.has(sig))return false;seen.add(sig)}
+  return true}
+function exprCheck(inp,ans){
+  const a=compile(ans),b=compile(inp);if(!b)return{ok:false,msg:'I can’t read this expression — use letters, numbers, + − × ÷ and brackets.'};
+  const vars=[...new Set([...a.vars,...b.vars])];let fa,fb;
+  try{fa=new Function(...vars,'return '+a.s);fb=new Function(...vars,'return '+b.s)}catch(e){return{ok:false,msg:'I can’t read this expression — check the brackets.'}}
+  const sets=[[1.3,-2.7,0.6],[2.2,3.1,-1.4],[-0.8,1.9,2.6],[3.7,-1.1,1.2]];
+  for(const st of sets){const vals=vars.map((_,i)=>st[i%3]+i*0.37);let x,y;try{x=fa(...vals);y=fb(...vals)}catch(e){return{ok:false,msg:'Check your expression.'}}if(!isFinite(y)||Math.abs(x-y)>1e-6)return{ok:false}}
+  const raw=String(inp);
+  if(/[()]/.test(raw))return{ok:false,msg:'Right value — now remove the brackets.'};
+  if(/[*×÷/]/.test(raw))return{ok:false,msg:'Right value — now simplify fully (no × or ÷ signs).'};
+  if(!termsOK(raw))return{ok:false,msg:'Right value — but collect the like terms.'};
+  return{ok:true}}
+const normEq=s=>String(s).toLowerCase().replace(/[−–—]/g,'-').replace(/\s+/g,'');
+function judge(f,inputs){
+  const v=inputs.map(i=>i.value);
+  if(f.t==='sel')return{ok:v[0]===f.a};
+  if(f.t==='pt'){const r=f.a.map((a,i)=>{const p=parseNum(v[i]);return !!p&&Math.abs(p.v-a)<1e-9});return{ok:r[0]&&r[1],each:r}}
+  if(!v[0].trim())return{ok:false,empty:true};
+  if(f.t==='eq'){const s=normEq(v[0]);return{ok:f.a.some(a=>normEq(a)===s)||f.a.some(a=>{const[l,r]=normEq(a).split('=');return s===r+'='+l})}}
+  if(f.t==='expr')return exprCheck(v[0],f.a);
+  const p=parseNum(v[0]);if(!p)return{ok:false,msg:'Type a number (e.g. 12, -5, 0.4, 3/8 or 2 1/3).'};
+  if(f.t==='num')return{ok:Math.abs(p.v-f.a)<=(f.tol||1e-9)};
+  const target=f.a[0]/f.a[1];if(Math.abs(p.v-target)>1e-9)return{ok:false};
+  if(f.form==='improper'&&p.kind!=='frac')return{ok:false,msg:'Right value — write it as an improper fraction, like 7/3.'};
+  if(f.form==='mixed'&&!(p.kind==='mixed'||p.kind==='int'))return{ok:false,msg:'Right value — write it as a mixed number, like 2 1/3.'};
+  if(p.kind==='mixed'&&p.n>=p.d)return{ok:false,msg:'The fraction part of a mixed number must be less than 1.'};
+  if(f.need==='frac'&&p.kind==='dec')return{ok:false,msg:'Right value — but give it as a fraction.'};
+  if((p.kind==='frac'||p.kind==='mixed')&&gcd(p.n,p.d)!==1)return{ok:false,msg:'Right value — now simplify the fraction (lowest terms).'};
+  return{ok:true}}
+
+/* ---------- render ---------- */
+const app=document.getElementById('app');let n=0;const ALL=[];
+let store={};try{store=JSON.parse(localStorage.getItem('y7trainer')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('y7trainer',JSON.stringify(store))}catch(e){}};
+TOPICS.forEach((tp,ti)=>{
+  const sec=document.createElement('section');sec.className='topic';sec.id='topic'+(ti+1);
+  sec.innerHTML=fx(`<div class="thead"><small>Topic ${ti+1} of 6</small><h2>${tp.name}</h2><p>${tp.sub}. Read the worked examples, then try the questions.</p></div>${tp.ex}`);
+  tp.tasks.forEach(t=>{
+    n++;t.n=n;t.topic=ti;ALL.push(t);
+    const el=document.createElement('article');el.className='task';el.id='q'+n;
+    let parts='';const slots={};
+    t.parts.forEach((p,pi)=>{const id=`q${n}p${pi}`;let inp;
+      if(p.f.t==='sel')inp=`<select id="${id}">${p.f.o.map((o,k)=>`<option value="${k?o:''}">${o}</option>`).join('')}</select>`;
+      else if(p.f.t==='pt')inp=`( <input type="text" class="xs" id="${id}x" inputmode="text" aria-label="x"> , <input type="text" class="xs" id="${id}y" aria-label="y"> )`;
+      else inp=`<input type="text" id="${id}" class="${p.w?'w':''}" autocomplete="off" spellcheck="false" aria-label="answer">`;
+      if(p.slot!==undefined){slots[p.slot]=`${inp}<span class="mk" data-mk="${pi}"></span>`;return}
+      parts+=`<div class="part"><span class="pl">${p.l}</span>${inp}${p.s?`<span>${p.s}</span>`:''}<span class="mk" data-mk="${pi}"></span></div>`});
+    el.innerHTML=fx(`<span class="done">✓ solved</span><div class="tnum"><b>Question ${n}. ${t.title}</b><span class="lvl" title="difficulty">${'★'.repeat(t.lv)}${'☆'.repeat(3-t.lv)}</span></div><div>${t.q}</div><div class="parts">${parts}</div>
+      <div class="btns"><button class="main" data-a="check">Check</button><button data-a="hint">Hint</button><button data-a="sol">Solution</button></div>
+      <div class="fb" aria-live="polite"></div><div class="att"></div><div class="hint"><b>Hint.</b> ${t.hint}</div><div class="sol"><b>Solution.</b> ${t.sol}</div>`);
+    el.querySelectorAll('td[data-slot]').forEach(td=>td.innerHTML=slots[td.dataset.slot]);
+    if(t.init)t.init(el);
+    t.el=el;t.tries=0;
+    t.inputs=t.parts.map((p,pi)=>p.f.t==='pt'?[el.querySelector(`#q${n}p${pi}x`),el.querySelector(`#q${n}p${pi}y`)]:[el.querySelector(`#q${n}p${pi}`)]);
+    t.inputs.flat().forEach(i=>{if(store[i.id]!==undefined)i.value=store[i.id];i.addEventListener('input',()=>{store[i.id]=i.value;save();i.classList.remove('good','bad')});i.addEventListener('change',()=>{store[i.id]=i.value;save()});
+      if(i.tagName==='INPUT')i.addEventListener('keydown',e=>{if(e.key==='Enter')check(t,true)})});
+    el.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;
+      if(a==='check')check(t,true);if(a==='hint')el.querySelector('.hint').classList.toggle('on');if(a==='sol')el.querySelector('.sol').classList.toggle('on')});
+    sec.appendChild(el)});
+  app.appendChild(sec)});
+
+function check(t,count){
+  let all=true,msgs=[],empty=0,good=0;
+  t.parts.forEach((p,pi)=>{const ins=t.inputs[pi];const r=judge(p.f,ins);const mk=t.el.querySelector(`[data-mk="${pi}"]`);
+    if(p.f.t==='pt')ins.forEach((i,k)=>{i.classList.toggle('good',r.each[k]);i.classList.toggle('bad',!r.each[k])});
+    else ins.forEach(i=>{i.classList.toggle('good',r.ok);i.classList.toggle('bad',!r.ok)});
+    mk.textContent=r.ok?'✓':'✗';mk.className='mk '+(r.ok?'good':'bad');
+    if(r.ok)good++;else all=false;if(r.empty)empty++;if(r.msg&&!msgs.includes(r.msg))msgs.push(r.msg);
+    p.okNow=r.ok});
+  t.good=good;
+  if(t.reveal){const ok=t.reveal.f.every(i=>t.parts[i].okNow);const box=t.el.querySelector('#f26');if(ok&&!t.revealed){box.innerHTML=t.reveal.html();t.revealed=true}}
+  if(count){t.tries++;t.el.querySelector('.att').textContent=`Attempts: ${t.tries}`}
+  const fb=t.el.querySelector('.fb');
+  if(all){fb.className='fb good';fb.innerHTML='Excellent — all correct!';t.el.classList.add('solved');t.solved=true}
+  else{fb.className='fb bad';fb.innerHTML=`${good} of ${t.parts.length} correct. ${empty?'Some boxes are empty. ':''}Fix the red boxes and check again.`+msgs.map(m=>`<small>${m}</small>`).join('');t.el.classList.remove('solved');t.solved=false}
+  update();return all}
+function update(){const s=ALL.filter(t=>t.solved).length;document.getElementById('cnt').textContent=`Solved ${s} / ${ALL.length}`;document.getElementById('mtr').style.width=(s/ALL.length*100)+'%'}
+
+document.getElementById('checkAll').addEventListener('click',()=>{
+  ALL.forEach(t=>check(t,false));
+  const solved=ALL.filter(t=>t.solved).length,parts=ALL.reduce((a,t)=>a+t.parts.length,0),gp=ALL.reduce((a,t)=>a+t.good,0);
+  const pct=Math.round(gp/parts*100);
+  const msg=pct>=90?'Brilliant — you are ready for the test!':pct>=70?'Good work. Revise the topics below that are not full yet.':pct>=40?'A good start. Re-read the worked examples for the weaker topics and try again.':'Keep going — read the worked examples, use the hints, and try again.';
+  let rows=TOPICS.map((tp,i)=>{const ts=ALL.filter(t=>t.topic===i),p=ts.reduce((a,t)=>a+t.parts.length,0),g=ts.reduce((a,t)=>a+t.good,0);return `<div class="row"><span>${tp.name}</span><div class="m"><i style="width:${g/p*100}%"></i></div><span>${g}/${p}</span></div>`}).join('');
+  const todo=ALL.filter(t=>!t.solved).map(t=>`<a href="#q${t.n}">Q${t.n}</a>`).join(' ');
+  document.getElementById('res').innerHTML=`<div class="big">${pct}%</div><p><b>${solved} of ${ALL.length}</b> questions fully correct, <b>${gp} of ${parts}</b> answer boxes correct. ${msg}</p>${rows}${todo?`<p class="todo"><b>Still to fix:</b> ${todo}</p>`:'<p><b>Every question is correct. Well done!</b></p>'}`;
+});
+const rb=document.getElementById('reset');let armed=false;
+rb.addEventListener('click',()=>{if(!armed){armed=true;rb.textContent='Click again to clear everything';setTimeout(()=>{armed=false;rb.textContent='Clear all answers'},4000);return}
+  store={};save();ALL.forEach(t=>{t.inputs.flat().forEach(i=>{i.value='';i.classList.remove('good','bad')});t.el.querySelectorAll('.mk').forEach(m=>m.textContent='');t.el.querySelector('.fb').textContent='';t.el.querySelector('.att').textContent='';t.tries=0;t.solved=false;t.el.classList.remove('solved')});
+  document.getElementById('res').innerHTML='';armed=false;rb.textContent='Clear all answers';update()});
+// restore solved state silently for previously answered questions
+ALL.forEach(t=>{if(t.inputs.flat().some(i=>i.value)){const all=t.parts.every((p,pi)=>judge(p.f,t.inputs[pi]).ok);if(all){t.solved=true;t.el.classList.add('solved')}}});update();
+}
+</script>
+</body>
+</html>
