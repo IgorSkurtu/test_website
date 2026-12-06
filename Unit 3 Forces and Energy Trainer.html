@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 3 Forces and Energy – Practice Trainer</title>
+<style>
+:root{
+  --ink:#1d2433; --muted:#5a6478; --line:#dfe3ea; --bg:#f6f7f9; --card:#ffffff;
+  --blue:#2b6cb0; --blue-bg:#ebf4ff; --green:#2f855a; --green-bg:#e9f7ef;
+  --red:#c53030; --red-bg:#fdecec; --amber:#b7791f; --amber-bg:#fff8e6;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:17px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 80px}
+header{padding:34px 0 10px}
+h1{font-size:30px;margin:0 0 6px;letter-spacing:-.3px}
+.sub{color:var(--muted);margin:0}
+.bar{position:sticky;top:0;z-index:10;background:rgba(246,247,249,.96);backdrop-filter:blur(4px);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:12px}
+.bar .in{max-width:860px;margin:0 auto;padding:0 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:15px}
+.prog{flex:1;min-width:160px;height:8px;background:#e2e6ee;border-radius:5px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.stat b{font-variant-numeric:tabular-nums}
+h2{font-size:23px;margin:46px 0 12px;padding-top:10px;border-top:3px solid var(--ink)}
+.remember{background:var(--blue-bg);border-left:5px solid var(--blue);border-radius:8px;padding:14px 18px;margin:0 0 18px}
+.remember h3{margin:0 0 6px;font-size:16px;color:var(--blue);text-transform:uppercase;letter-spacing:.5px}
+.remember ul{margin:0;padding-left:20px}
+.remember li{margin:3px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.q.done{border-color:#9ad3b0}
+.qh{display:flex;gap:10px;align-items:baseline}
+.num{flex:none;font-weight:700;color:#fff;background:var(--ink);border-radius:6px;padding:1px 9px;font-size:14px}
+.q.done .num{background:var(--green)}
+.qt{margin:0}
+.tag{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+.fig{display:block;margin:12px auto 4px;max-width:100%;height:auto}
+.opts{display:grid;gap:8px;margin:12px 0 4px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#fbfcfd;border:1.5px solid var(--line);border-radius:9px;padding:9px 13px;cursor:pointer}
+.opt:hover{border-color:#a9b4c6;background:#f3f6fa}
+.opt.right{background:var(--green-bg);border-color:var(--green);font-weight:600}
+.opt.wrong{background:var(--red-bg);border-color:var(--red);text-decoration:line-through;color:#7b2b2b}
+.opt:disabled{cursor:default}
+.chk{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:9px;padding:9px 13px;background:#fbfcfd;cursor:pointer}
+.chk input{margin-top:5px;transform:scale(1.15)}
+.chk.right{background:var(--green-bg);border-color:var(--green)}
+.chk.wrong{background:var(--red-bg);border-color:var(--red)}
+.numrow{display:flex;gap:10px;align-items:center;margin:12px 0 4px;flex-wrap:wrap}
+.numrow input{font:inherit;width:150px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px}
+.numrow input.right{border-color:var(--green);background:var(--green-bg)}
+.numrow input.wrong{border-color:var(--red);background:var(--red-bg)}
+.unit{color:var(--muted);font-weight:600}
+table.match{border-collapse:collapse;width:100%;margin:12px 0 4px}
+table.match td{border-bottom:1px solid var(--line);padding:7px 6px;vertical-align:middle}
+table.match select{font:inherit;padding:5px 8px;border-radius:7px;border:1.5px solid var(--line);min-width:190px;background:#fff}
+table.match select.right{border-color:var(--green);background:var(--green-bg)}
+table.match select.wrong{border-color:var(--red);background:var(--red-bg)}
+table.data{border-collapse:collapse;margin:10px auto;font-size:15px}
+table.data th,table.data td{border:1px solid #c9d0db;padding:5px 12px;text-align:center}
+table.data th{background:#eef1f5}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{font:inherit;font-size:14.5px;border-radius:8px;padding:6px 13px;cursor:pointer;border:1.5px solid}
+.btn.hint{background:var(--amber-bg);border-color:#ecc94b;color:#7a5a12}
+.btn.sol{background:#f1f3f7;border-color:#c3cad6;color:#2d3748}
+.btn.go{background:var(--ink);border-color:var(--ink);color:#fff}
+.box{border-radius:9px;padding:11px 15px;margin-top:10px;display:none}
+.box.show{display:block}
+.box.h{background:var(--amber-bg);border-left:4px solid #ecc94b}
+.box.s{background:#f4f6f9;border-left:4px solid #8a94a6}
+.box.e{background:var(--green-bg);border-left:4px solid var(--green)}
+.box.w{background:var(--red-bg);border-left:4px solid var(--red)}
+.box p{margin:4px 0}
+.k{font-weight:700}
+.st{color:var(--blue);font-weight:700}
+.tr{color:#b83280;font-weight:700}
+footer{margin-top:40px;text-align:center;color:var(--muted)}
+.final{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:18px 20px;margin-top:40px;text-align:center}
+.final b{font-size:22px}
+@media (max-width:560px){body{font-size:16px}h1{font-size:24px}.q{padding:15px 14px}table.match select{min-width:140px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="mk" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker>
+    <marker id="mkR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c53030"/></marker>
+    <marker id="mkB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b6cb0"/></marker>
+    <marker id="mkG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f855a"/></marker>
+    <marker id="mkO" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c05621"/></marker>
+  </defs>
+</svg>
+
+<div class="bar"><div class="in">
+  <span class="stat">Solved: <b id="sSolved">0</b> / <b id="sTotal">0</b></span>
+  <span class="stat">Right first time: <b id="sFirst">0</b></span>
+  <div class="prog"><i id="pBar"></i></div>
+</div></div>
+
+<div class="wrap">
+<header>
+  <h1>Unit 3 · Forces and Energy</h1>
+  <p class="sub">Practice trainer for Cambridge Lower Secondary Science 7, sections 3.1–3.7. Answer in order: the questions build on each other. If you choose a wrong answer, a hint appears and you can try again. Use “Show solution” only after you have really tried.</p>
+</header>
+<main id="app"></main>
+<div class="final" id="final">
+  <div>Solved <b id="fSolved">0</b> of <b id="fTotal">0</b> · right first time: <b id="fFirst">0</b></div>
+  <div class="btns" style="justify-content:center"><button class="btn sol" onclick="resetAll()">Start again</button></div>
+</div>
+<footer>Use g = 10 N/kg on Earth unless the question gives another value.</footer>
+</div>
+
+<script>
+/* ---------- SVG helpers ---------- */
+const COL = {K:'#1d2433', R:'#c53030', B:'#2b6cb0', G:'#2f855a', O:'#c05621'};
+function S(w, h, inner, maxw){ return '<svg class="fig" viewBox="0 0 '+w+' '+h+'" width="'+(maxw||w)+'" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica,Arial,sans-serif">'+inner+'</svg>'; }
+function A(x1,y1,x2,y2,c,w,dash){ c=c||'K'; return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+COL[c]+'" stroke-width="'+(w||2.5)+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+' marker-end="url(#mk'+(c==='K'?'':c)+')"/>'; }
+function L(x1,y1,x2,y2,c,w,dash){ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(c||'#1d2433')+'" stroke-width="'+(w||1.5)+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>'; }
+function T(x,y,s,size,anchor,fill,weight){ return '<text x="'+x+'" y="'+y+'" font-size="'+(size||13)+'" text-anchor="'+(anchor||'middle')+'" fill="'+(fill||'#1d2433')+'"'+(weight?' font-weight="'+weight+'"':'')+'>'+s+'</text>'; }
+function C(x,y,r,fill,stroke,sw,dash){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'#1d2433')+'" stroke-width="'+(sw||1.5)+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>'; }
+function R(x,y,w,h,fill,stroke,rx){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx||0)+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'#1d2433')+'" stroke-width="1.5"/>'; }
+function BOX(x,y,w,s,hl){ return R(x,y,w,30,hl?'#fff3cd':'#ffffff',hl?'#c05621':'#1d2433',4)+T(x+w/2,y+20,s,13,'middle',hl?'#c05621':'#1d2433',hl?'700':null); }
+function badge(x,y,n){ return C(x,y,11,'#1d2433','#1d2433')+T(x,y+4.5,n,12.5,'middle','#fff','700'); }
+
+/* ---------- Figures ---------- */
+const FIG = {};
+FIG.earth = function(){
+  let s = C(160,115,72,'#d4e7f7','#2b6cb0',2)+T(160,120,'Earth',14,'middle','#2b6cb0','700');
+  const p=[['A',160,30,0,-10],['B',245,115,16,5],['C',160,200,0,22],['D',75,115,-16,5]];
+  p.forEach(function(a){ s+=C(a[1],a[2],6,'#1d2433','#1d2433')+T(a[1]+a[3],a[2]+a[4],a[0],15,'middle','#1d2433','700'); });
+  s += A(160,37,160,72);
+  return S(320,232,s,320);
+};
+FIG.boxDesk = function(){
+  let s = R(40,150,240,12,'#c69c6d','#8b6a42')+L(55,162,55,205,'#8b6a42',4)+L(265,162,265,205,'#8b6a42',4);
+  s += R(115,80,90,70,'#f6e05e','#1d2433',3)+T(160,120,'box',13);
+  s += A(145,150,145,205)+T(133,200,'X',15,'end',null,'700');
+  s += A(178,150,178,95)+T(190,100,'Y',15,'start',null,'700');
+  return S(320,215,s,320);
+};
+FIG.orbit = function(){
+  const cx=170, cy=140, r=95, px=cx+r*Math.cos(-Math.PI/4), py=cy+r*Math.sin(-Math.PI/4);
+  let s = C(cx,cy,r,'none','#8a94a6',1.5,'5 5')+C(cx,cy,24,'#f6d55c','#c05621',2)+T(cx,cy+5,'Sun',13,'middle',null,'700');
+  s += C(px,py,10,'#4a90d9','#1d2433');
+  const k=0.7071;
+  s += A(px,py,px-48*k,py+48*k,'K',2.5)+T(px-48*k-10,py+48*k+12,'A',15,'middle',null,'700');
+  s += A(px,py,px-55*k,py-55*k,'K',2.5)+T(px-55*k-10,py-55*k-4,'B',15,'middle',null,'700');
+  s += A(px,py,px+48*k,py-48*k,'K',2.5)+T(px+48*k+11,py-48*k-2,'C',15,'middle',null,'700');
+  s += A(px,py,px+52*k,py+52*k,'K',2.5)+T(px+52*k+11,py+52*k+12,'D',15,'middle',null,'700');
+  s += '<path d="M '+(cx-r)+' '+(cy+18)+' A '+r+' '+r+' 0 0 0 '+(cx-r+20)+' '+(cy+60)+'" fill="none" stroke="#2b6cb0" stroke-width="2" marker-end="url(#mkB)"/>';
+  s += T(cx-r-6,cy+86,'direction of orbit',11.5,'start','#2b6cb0');
+  s += T(px+16,py+2,'planet',12,'start');
+  return S(340,265,s,340);
+};
+FIG.tides = function(mode){
+  const ex=230, ey=115;
+  let s = C(50,115,34,'#f6d55c','#c05621',2)+T(50,120,'Sun',13,'middle',null,'700');
+  s += C(ex,ey,88,'none','#8a94a6',1.3,'5 5');
+  const rx = mode==='v'?30:58, ry = mode==='v'?58:30;
+  s += '<ellipse cx="'+ex+'" cy="'+ey+'" rx="'+rx+'" ry="'+ry+'" fill="#a3cdf0" stroke="#2b6cb0" stroke-width="1.5"/>';
+  s += C(ex,ey,22,'#ffffff','#1d2433')+T(ex,ey+4,'Earth',11);
+  const m=[['1',ex,ey-88],['2',ex+88,ey],['3',ex,ey+88],['4',ex-88,ey]];
+  m.forEach(function(a){ s+=C(a[1],a[2],11,'#e2e8f0','#4a5568')+T(a[1],a[2]+4.5,a[0],12.5,'middle',null,'700'); });
+  s += T(350,222,'NOT TO SCALE',10.5,'end','#5a6478');
+  s += T(ex+rx+4, ey-ry+2, '', 10);
+  return S(360,230,s,360);
+};
+FIG.circuit = function(){
+  let s = R(50,78,70,42,'#2d3748','#1d2433',4)+T(85,104,'battery',12,'middle','#fff');
+  s += L(120,99,170,99,'#2b6cb0',3)+L(170,99,170,40,'#2b6cb0',3)+L(170,40,260,40,'#2b6cb0',3)+L(260,40,260,82,'#2b6cb0',3);
+  s += L(50,99,30,99,'#2b6cb0',3)+L(30,99,30,160,'#2b6cb0',3)+L(30,160,260,160,'#2b6cb0',3)+L(260,160,260,118,'#2b6cb0',3);
+  s += C(260,100,18,'#fff7c2','#1d2433',2)+L(250,92,270,108,'#1d2433',1.2)+L(270,92,250,108,'#1d2433',1.2);
+  for(let i=0;i<8;i++){ const a=i*Math.PI/4; s+=L(260+24*Math.cos(a),100+24*Math.sin(a),260+32*Math.cos(a),100+32*Math.sin(a),'#d69e2e',2); }
+  s += T(215,32,'wire',12,'middle','#2b6cb0')+T(300,104,'bulb',12,'start');
+  return S(340,180,s,340);
+};
+FIG.bus = function(){
+  let s = '<polygon points="0,215 400,140 400,230 0,230" fill="#e2e8f0"/>'+L(0,215,400,140,'#718096',2);
+  s += '<g transform="rotate(-10.6 200 150)">';
+  s += R(90,92,220,62,'#f6c90e','#1d2433',8);
+  for(let i=0;i<5;i++){ s+=R(102+i*38,102,30,22,'#bee3f8','#1d2433',3); }
+  s += R(282,102,22,26,'#bee3f8','#1d2433',3);
+  s += C(135,156,15,'#2d3748','#1d2433')+C(270,156,15,'#2d3748','#1d2433');
+  s += '<ellipse cx="135" cy="168" rx="17" ry="4" fill="#2d3748"/><ellipse cx="270" cy="168" rx="17" ry="4" fill="#2d3748"/>';
+  s += R(185,150,46,12,'#c05621','#1d2433',2);
+  s += '<polygon points="310,132 375,118 375,150" fill="#fff3a6" opacity=".9"/>'+R(304,128,8,10,'#fff','#1d2433',1);
+  s += '<path d="M78 92 q6 -8 0 -16 q-6 -8 0 -16 M66 94 q6 -8 0 -16 q-6 -8 0 -16" fill="none" stroke="#c53030" stroke-width="2"/>';
+  s += '<path d="M84 128 q-12 8 0 18 M74 124 q-18 12 0 28" fill="none" stroke="#5a6478" stroke-width="2"/>';
+  s += A(160,74,240,74,'B',3);
+  s += badge(208,178,'1')+badge(56,58,'2')+badge(372,108,'3')+badge(135,195,'4')+badge(200,60,'5')+badge(52,152,'6');
+  s += '</g>';
+  return S(400,232,s,400);
+};
+FIG.chainTV = function(){
+  let s = BOX(20,70,110,'electrical');
+  s += A(130,85,205,40)+A(130,85,205,128);
+  s += BOX(210,22,100,'sound')+BOX(210,112,100,'?',true);
+  return S(330,160,s,330);
+};
+FIG.chainPower = function(){
+  let s = BOX(5,40,92,'chemical')+A(97,55,122,55)+BOX(124,40,82,'thermal')+A(206,55,231,55)+BOX(233,40,68,'?',true)+A(301,55,326,55)+BOX(328,40,92,'electrical');
+  s += T(51,92,'natural gas',11,'middle','#5a6478')+T(165,92,'burning',11,'middle','#5a6478')+T(267,92,'generators spin',11,'middle','#5a6478')+T(374,92,'wires to homes',11,'middle','#5a6478');
+  return S(425,105,s,425);
+};
+FIG.chainStairs = function(){
+  let s = BOX(5,30,95,'chemical')+A(100,45,128,45)+BOX(130,30,80,'?',true)+A(210,45,238,45)+BOX(240,30,180,'gravitational potential');
+  s += T(52,80,'food in muscles',11,'middle','#5a6478')+T(170,80,'legs moving',11,'middle','#5a6478')+T(330,80,'higher up the stairs',11,'middle','#5a6478');
+  return S(425,92,s,425);
+};
+FIG.pendulum = function(){
+  const px=170, py=22, Lh=150, a=40*Math.PI/180;
+  const Ax=px-Lh*Math.sin(a), Ay=py+Lh*Math.cos(a), Bx=px, By=py+Lh, Cx=px+Lh*Math.sin(a);
+  let s = R(110,10,120,10,'#a0aec0','#4a5568');
+  s += '<path d="M '+Ax+' '+Ay+' A '+Lh+' '+Lh+' 0 0 0 '+Cx+' '+Ay+'" fill="none" stroke="#a0aec0" stroke-dasharray="4 4"/>';
+  s += L(px,py,Ax,Ay,'#a0aec0',1.3,'3 3')+L(px,py,Cx,Ay,'#a0aec0',1.3,'3 3')+L(px,py,Bx,By,'#1d2433',1.5);
+  s += C(Ax,Ay,12,'#e2e8f0','#4a5568')+C(Cx,Ay,12,'#e2e8f0','#4a5568')+C(Bx,By,12,'#c05621','#1d2433');
+  s += T(Ax-22,Ay+5,'A',16,'middle',null,'700')+T(Bx,By+32,'B',16,'middle',null,'700')+T(Cx+22,Ay+5,'C',16,'middle',null,'700');
+  s += T(Ax,Ay-20,'released here',11,'middle','#5a6478')+T(Cx,Ay-20,'highest point',11,'middle','#5a6478')+T(Bx+20,By+5,'lowest point',11,'start','#5a6478');
+  return S(340,215,s,340);
+};
+FIG.bow = function(){
+  let s = '<path d="M 210 20 Q 120 110 210 200" fill="none" stroke="#8b5a2b" stroke-width="6"/>';
+  s += L(210,20,120,110,'#4a5568',1.5)+L(120,110,210,200,'#4a5568',1.5);
+  s += L(112,110,300,110,'#1d2433',2.5)+'<polygon points="300,104 316,110 300,116" fill="#1d2433"/>';
+  s += '<path d="M112 110 l-10 -7 M112 110 l-10 7" stroke="#c53030" stroke-width="2"/>';
+  s += A(150,150,105,150,'R',2)+T(127,170,'string pulled back',11.5,'middle','#c53030');
+  return S(330,215,s,330);
+};
+FIG.joule = function(){
+  let s = R(40,110,120,80,'#bee3f8','#1d2433',4)+T(100,205,'water',12);
+  s += R(92,100,16,70,'#a0aec0','#1d2433')+R(60,130,80,12,'#718096','#1d2433')+T(100,155,'',10);
+  s += L(100,40,100,100,'#1d2433',3)+R(85,40,30,18,'#c69c6d','#1d2433');
+  s += L(115,49,285,49,'#1d2433',1.3)+C(290,60,12,'#e2e8f0','#1d2433')+L(302,60,302,140,'#1d2433',1.3);
+  s += R(287,140,30,24,'#4a5568','#1d2433',2)+T(325,156,'mass',12,'start');
+  s += A(330,105,330,140,'R',2)+T(338,124,'falls',11,'start','#c53030');
+  s += L(145,75,145,150,'#c53030',2)+C(145,155,5,'#c53030','#c53030')+T(152,80,'thermometer',11.5,'start');
+  s += T(68,125,'paddle',11,'end')+T(290,85,'pulley',11.5,'middle');
+  return S(380,215,s,380);
+};
+FIG.flowLamp = function(){
+  let s = BOX(10,62,140,'100 J electrical');
+  s += A(150,77,250,32,'G')+A(150,77,250,122,'R');
+  s += BOX(255,17,150,'15 J light')+T(330,62,'useful',12,'middle','#2f855a','700');
+  s += BOX(255,107,150,'? J thermal',true)+T(330,152,'wasted (dissipated)',12,'middle','#c53030','700');
+  return S(420,165,s,420);
+};
+FIG.flowPower = function(){
+  let s = BOX(5,85,150,'2000 J chemical (coal)');
+  s += A(155,100,225,30,'G')+A(155,100,225,100,'R')+A(155,100,225,170,'R');
+  s += BOX(230,15,200,'700 J electrical')+T(330,60,'useful',11.5,'middle','#2f855a','700');
+  s += BOX(230,85,200,'1100 J thermal (cooling tower)');
+  s += BOX(230,155,200,'? J thermal and sound',true)+T(330,200,'from friction in machines',11,'middle','#5a6478');
+  return S(435,210,s,435);
+};
+FIG.flowTV = function(){
+  let s = BOX(10,75,130,'200 J electrical');
+  s += A(140,90,235,30,'G')+A(140,90,235,90,'G')+A(140,90,235,150,'R');
+  s += BOX(240,15,140,'30 J light')+BOX(240,75,140,'20 J sound')+BOX(240,135,140,'? J thermal',true);
+  return S(400,180,s,400);
+};
+FIG.graphs = function(){
+  let s='';
+  const cells=[[10,10],[215,10],[10,150],[215,150]];
+  const curves=[
+    function(x,y){ return 'M '+(x+30)+' '+(y+18)+' L '+(x+175)+' '+(y+100); },
+    function(x,y){ return 'M '+(x+30)+' '+(y+45)+' L '+(x+180)+' '+(y+45); },
+    function(x,y){ return 'M '+(x+30)+' '+(y+15)+' C '+(x+70)+' '+(y+70)+' '+(x+110)+' '+(y+80)+' '+(x+180)+' '+(y+82); },
+    function(x,y){ return 'M '+(x+30)+' '+(y+95)+' C '+(x+70)+' '+(y+40)+' '+(x+110)+' '+(y+28)+' '+(x+180)+' '+(y+24); }
+  ];
+  cells.forEach(function(c,i){
+    const x=c[0], y=c[1];
+    s += A(x+28,y+102,x+28,y+5,'K',1.5)+A(x+28,y+102,x+190,y+102,'K',1.5);
+    s += '<path d="'+curves[i](x,y)+'" fill="none" stroke="#c53030" stroke-width="2.5"/>';
+    s += T(x+110,y+120,'time',11.5)+'<text x="'+(x+18)+'" y="'+(y+55)+'" font-size="11.5" text-anchor="middle" transform="rotate(-90 '+(x+18)+' '+(y+55)+')">temperature</text>';
+    s += badge(x+180,y+12,String(i+1));
+  });
+  return S(415,280,s,415);
+};
+FIG.wm = function(){
+  const x0=55, y0=200, sx=250, sy=170;
+  let s='';
+  for(let i=0;i<=5;i++){ const gx=x0+i*sx/5, gy=y0-i*sy/5;
+    s+=L(gx,y0,gx,y0-sy,'#e2e8f0',1)+L(x0,gy,x0+sx,gy,'#e2e8f0',1);
+    s+=T(gx,y0+17,(i*0.2).toFixed(1),11.5)+T(x0-8,gy+4,String(i*2),11.5,'end'); }
+  s+=L(x0,y0,x0+sx,y0,'#1d2433',1.5)+L(x0,y0,x0,y0-sy,'#1d2433',1.5);
+  s+=L(x0,y0,x0+sx,y0-sy,'#2b6cb0',2.5);
+  [0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0].forEach(function(m){ s+=C(x0+m*sx,y0-m*sy,3.5,'#2b6cb0','#2b6cb0'); });
+  s+=T(x0+sx/2,y0+36,'mass in kg',12.5)+'<text x="18" y="'+(y0-sy/2)+'" font-size="12.5" text-anchor="middle" transform="rotate(-90 18 '+(y0-sy/2)+')">weight in N</text>';
+  return S(330,245,s,330);
+};
+FIG.bounce = function(){
+  let s = L(10,200,390,200,'#4a5568',2);
+  const hs=[150,105,72,48,32], xs=[40,120,190,250,300,340];
+  s += C(40,200-hs[0]-10,10,'#f6ad55','#c05621')+T(40,200-hs[0]-28,'dropped',11,'middle','#5a6478');
+  let p='M 40 '+(200-hs[0]);
+  for(let i=0;i<5;i++){ const xa=xs[i], xb=xs[i+1]; const mid=(xa+xb)/2;
+    if(i===0){ p+=' L 40 200'; }
+    if(i<4){ const h=hs[i+1]; p+=' Q '+mid+' '+(200-2*h)+' '+xb+' 200'; s+=C(mid,200-h-10,10,'#fbd38d','#c05621',1.2); } }
+  s += '<path d="'+p+'" fill="none" stroke="#a0aec0" stroke-width="1.5" stroke-dasharray="4 4"/>';
+  return S(400,215,s,400);
+};
+FIG.shelf = function(){
+  let s = R(60,20,200,180,'#f7f3ee','#8b6a42');
+  [70,130,190].forEach(function(y){ s+=R(60,y,200,8,'#c69c6d','#8b6a42'); });
+  s += L(20,198,300,198,'#4a5568',2);
+  s += R(140,30,22,40,'#2b6cb0','#1d2433')+T(151,55,'Z',12,'middle','#fff','700');
+  s += R(140,90,22,40,'#2b6cb0','#1d2433')+T(151,115,'Y',12,'middle','#fff','700');
+  s += R(140,150,22,40,'#2b6cb0','#1d2433')+T(151,175,'X',12,'middle','#fff','700');
+  s += T(280,78,'1.5 m',12,'start')+T(280,138,'1.0 m',12,'start')+T(280,192,'0.5 m',12,'start');
+  return S(340,210,s,340);
+};
+FIG.nebula = function(){
+  let s='';
+  const pos=[[10,'P'],[115,'Q'],[220,'R'],[325,'S']];
+  pos.forEach(function(p){ s+=R(p[0],10,95,95,'#0f1730','#1d2433',6)+T(p[0]+47,125,p[1],15,'middle',null,'700'); });
+  // P: star with planets
+  s += C(57,57,8,'#f6d55c','#f6d55c')+C(57,57,22,'none','#4a5568',1,'2 2')+C(57,57,36,'none','#4a5568',1,'2 2')+C(79,57,3,'#90cdf4','#90cdf4')+C(57,21,4,'#f6ad55','#f6ad55');
+  // Q: scattered cloud
+  const pts=[[130,30],[150,45],[170,25],[185,60],[140,75],[160,88],[195,85],[128,55],[175,42],[200,40],[150,62],[190,72]];
+  pts.forEach(function(q){ s+=C(q[0],q[1],2.2,'#cbd5e0','#cbd5e0',0.5); });
+  s += '<ellipse cx="162" cy="57" rx="42" ry="36" fill="#cbd5e0" opacity=".12"/>';
+  // R: bright centre with flat disc
+  s += '<ellipse cx="267" cy="57" rx="42" ry="10" fill="#c05621" opacity=".55"/>'+C(267,57,9,'#fbd38d','#fbd38d');
+  // S: clump forming in centre
+  const pts2=[[360,50],[366,58],[372,52],[368,62],[376,60],[362,64],[370,56],[350,35],[395,80],[340,75],[392,30]];
+  pts2.forEach(function(q){ s+=C(q[0],q[1],2.4,'#cbd5e0','#cbd5e0',0.5); });
+  return S(425,135,s,425);
+};
+FIG.slope = function(){
+  let s = '<path d="M 10 40 Q 120 40 200 150 Q 260 230 380 200" fill="none" stroke="#4a5568" stroke-width="3"/>';
+  s += C(30,30,10,'#f6ad55','#c05621')+T(30,16,'P',14,'middle',null,'700');
+  s += C(150,92,10,'#f6ad55','#c05621')+T(170,86,'Q',14,'middle',null,'700');
+  s += C(270,197,10,'#f6ad55','#c05621')+T(270,183,'R',14,'middle',null,'700');
+  s += T(200,226,'a ball rolls down from rest at P',12,'middle','#5a6478');
+  return S(400,235,s,400);
+};
+FIG.planetsTable = function(){
+  return '<table class="data"><tr><th>place</th><th>Mercury</th><th>Venus</th><th>Earth</th><th>Moon</th><th>Mars</th><th>Jupiter</th><th>Saturn</th><th>Uranus</th><th>Neptune</th></tr>'+
+  '<tr><th>gravity (N/kg)</th><td>3.7</td><td>8.9</td><td>10</td><td>1.6</td><td>3.7</td><td>25</td><td>10</td><td>8.7</td><td>11</td></tr></table>';
+};
+FIG.speedTable = function(){
+  return '<table class="data"><tr><th>planet</th><th>Mercury</th><th>Venus</th><th>Earth</th><th>Mars</th><th>Jupiter</th><th>Saturn</th><th>Uranus</th><th>Neptune</th></tr>'+
+  '<tr><th>orbit speed (km/s)</th><td>48</td><td>35</td><td>30</td><td>24</td><td>13</td><td>10</td><td>7</td><td>5</td></tr></table>';
+};
+
+/* ---------- Questions ---------- */
+const STORES = ['kinetic','chemical','thermal','elastic potential','gravitational potential','electrical','sound','light'];
+
+const SECTIONS = [
+{ title:'1. Gravity, weight and mass (3.1)',
+  remember:['Every object with mass causes a force of <b>gravity</b>. Big mass → strong gravity. Gravity <b>acts towards the centre</b> of the object.',
+            '<b>Weight</b> is the force of gravity on an object. It is a force, so it is measured in <b>newtons (N)</b>.',
+            '<b>Mass</b> is the quantity of matter in an object, measured in <b>kilograms (kg)</b>. Mass does <b>not</b> change from place to place.',
+            '<b>weight (N) = mass (kg) × strength of gravity (N/kg)</b>, W = m × 10 on Earth. To find mass: m = W ÷ 10.',
+            'A surface pushes up with a <b>contact force</b>. When nothing moves, contact force = weight.'],
+  qs:[
+  {t:'mc', q:'A ball is dropped at point B. In which direction will it fall?', fig:FIG.earth(),
+   o:['Towards the centre of the Earth (to the left on the diagram)','Straight down the page','To the right, away from the Earth','It will float, because B is on the side of the Earth'],
+   h:'Look at the arrow at A. It does not point “down the page” — it points at something.',
+   e:'Right. Gravity always pulls towards the centre of the Earth, wherever you are on its surface.',
+   s:'<p>The arrow at A points from A to the centre of the Earth. Gravity acts the same way everywhere on the surface: <b>towards the centre</b>.</p><p>From B the centre is to the left, so the ball falls to the left on the diagram. For a person standing at B that is still “down”.</p>'},
+  {t:'mc', q:'People live at point C, at the “bottom” of the diagram. Why don’t they fall off the Earth?', fig:FIG.earth(),
+   o:['Gravity pulls them towards the centre of the Earth, which is “up the page” for them','There is no gravity at point C','Air pressure holds them on','The Earth spins too fast for them to fall'],
+   h:'Draw the gravity arrow from C. Which way does it point?',
+   e:'Yes. “Down” means “towards the centre of the Earth” — for people at C that is up the page.',
+   s:'<p>Gravity at C acts towards the centre of the Earth, so the arrow from C points up the page. Their feet are pulled onto the ground just like ours. “Top” and “bottom” only exist on our drawing, not in space.</p>'},
+  {t:'mc', q:'Which sentence about <b>weight</b> is correct?',
+   o:['Weight is the force of gravity on an object and is measured in newtons','Weight is the amount of matter in an object and is measured in kilograms','Weight is the same on every planet','Weight is measured in kilograms because scales show kg'],
+   h:'Weight is a force. What is the unit of force?',
+   e:'Correct: weight = force of gravity, unit N.',
+   s:'<p>Weight is a <b>force</b> — the pull of gravity on the object — so its unit is the <b>newton (N)</b>. It changes when gravity changes (it is smaller on the Moon). The amount of matter is <b>mass</b> (kg).</p>'},
+  {t:'multi', q:'Tick <b>all</b> the statements that describe <b>mass</b>.',
+   o:['It is the quantity of matter in an object','It is measured in kilograms','It is not affected by gravity','It can be measured in grams','It gets smaller on the Moon','It is measured in newtons'],
+   a:[0,1,2,3],
+   h:'Mass is about how much “stuff” there is. Does the stuff change if you fly to the Moon?',
+   e:'Exactly. Mass = amount of matter, in kg or g, the same everywhere.',
+   s:'<p>Mass: quantity of matter; units kg (or g); <b>not</b> affected by gravity, so it is the same on Earth and on the Moon.</p><p>“Smaller on the Moon” and “measured in newtons” describe <b>weight</b>.</p>'},
+  {t:'mc', q:'Sam says: “The weight of my school bag is 6 kg.” What is wrong?',
+   o:['kg is a unit of mass, so he should say “the mass of my bag is 6 kg” (its weight is 60 N)','Nothing is wrong','He should say “6 J”','Weight should be given in grams'],
+   h:'Which quantity is measured in kilograms? Which one in newtons?',
+   e:'Right — a very common mistake. kg → mass, N → weight.',
+   s:'<p>The sentence talks about weight but gives a <b>mass</b> unit. Correct versions:</p><p>“The <b>mass</b> of my bag is 6 kg.” or “The <b>weight</b> of my bag is 6 × 10 = 60 N.”</p>'},
+  {t:'num', q:'An adult has a mass of 75 kg. Calculate the adult’s weight on Earth.', a:750, u:'N',
+   h:'Use W = m × 10. Mass must be in kg.',
+   e:'750 N. Good.',
+   s:'<p>W = m × g = 75 kg × 10 N/kg = <b>750 N</b>.</p>'},
+  {t:'num', q:'A car has a weight of 8500 N on Earth. Calculate its <b>mass</b>.', a:850, u:'kg',
+   h:'Cover m in the formula triangle: m = W ÷ 10.',
+   e:'850 kg. Dividing by 10 turns newtons back into kilograms on Earth.',
+   s:'<p>m = W ÷ g = 8500 N ÷ 10 N/kg = <b>850 kg</b>.</p>'},
+  {t:'mc', q:'Use the table. On which planet would <b>your</b> weight be the greatest?', fig:FIG.planetsTable(),
+   o:['Jupiter','Saturn','Neptune','Earth'],
+   h:'Your mass stays the same. Weight is bigger where the number of N/kg is bigger.',
+   e:'Jupiter: 25 N/kg, the strongest gravity in the table.',
+   s:'<p>W = m × g. Your mass m is fixed, so weight is largest where g is largest. Jupiter has 25 N/kg — two and a half times Earth.</p>'},
+  {t:'mc', q:'Same table. Where would you have the <b>same</b> weight as on Earth?', fig:FIG.planetsTable(),
+   o:['Saturn','Jupiter','Neptune','Venus'],
+   h:'Find the place with exactly the same N/kg value as Earth.',
+   e:'Saturn: 10 N/kg, just like Earth — even though Saturn has far more mass.',
+   s:'<p>Earth: 10 N/kg. Saturn: 10 N/kg. Same g and same mass → same weight. (Saturn is huge, but its surface is far from its centre, so the pull there is no stronger.)</p>'},
+  {t:'num', q:'Calculate the weight of a 25 kg mass on Mars (gravity on Mars = 3.7 N/kg).', a:92.5, u:'N',
+   h:'Same formula, but replace 10 with the gravity of Mars.',
+   e:'92.5 N.',
+   s:'<p>W = 25 kg × 3.7 N/kg = <b>92.5 N</b>.</p>'},
+  {t:'mc', q:'The same 25 kg object is now on Mars. What is its <b>mass</b> there?',
+   o:['25 kg','92.5 kg','6.8 kg','0 kg'],
+   h:'Did any matter get added or taken away during the trip?',
+   e:'25 kg. Mass never changes when you move to another planet.',
+   s:'<p>Only the weight changes (250 N on Earth, 92.5 N on Mars). The quantity of matter — the mass — is still <b>25 kg</b>.</p>'},
+  {t:'num', q:'An astronaut has a mass of 80 kg. Calculate her weight on the Moon (1.6 N/kg).', a:128, u:'N',
+   h:'W = m × g with g = 1.6.',
+   e:'128 N — about one sixth of her weight on Earth (800 N).',
+   s:'<p>W = 80 × 1.6 = <b>128 N</b>. On Earth: 80 × 10 = 800 N. The Moon pulls about 6 times less.</p>'},
+  {t:'mc', q:'The box is resting on the desk. Which arrow shows the <b>contact force</b>?', fig:FIG.boxDesk(),
+   o:['Y — the desk pushes up on the box','X — it pushes down on the desk','Both X and Y','Neither: there is no force on a box that is not moving'],
+   h:'The contact force comes from the surface and supports the object.',
+   e:'Y. X is the weight of the box. They are equal in size and opposite in direction.',
+   s:'<p>X points down: the <b>weight</b> (gravity on the box). Y points up from the surface: the <b>contact force</b> from the desk. The box does not move, so Y = X.</p>'},
+  {t:'num', q:'An elephant has a weight of 40 000 N. It stands still on four feet, and the weight acts equally on each foot. Calculate the contact force from the ground on <b>each</b> foot.', a:10000, u:'N',
+   h:'Total contact force = weight. Share it between the feet.',
+   e:'10 000 N on each foot.',
+   s:'<p>Total contact force = weight = 40 000 N. Shared by 4 feet: 40 000 ÷ 4 = <b>10 000 N</b>.</p>'},
+  {t:'mc', q:'A car drives into soft mud. Each wheel needs a contact force of 24 000 N, but the mud can only push up with 2000 N. What happens?',
+   o:['The wheels sink, because the weight is bigger than the contact force','The car rises, because the contact force is bigger','Nothing, because the forces are equal','The car floats, because mud has no gravity'],
+   h:'Compare the downward force on each wheel with the upward push from the mud.',
+   e:'Right. If weight > contact force, the object sinks into the surface (or the surface breaks).',
+   s:'<p>Down: 24 000 N per wheel. Up: only 2000 N. The forces are not balanced, so the wheels move down into the mud until the mud gets firm enough to push back with 24 000 N.</p>'},
+  {t:'num', q:'The graph shows results from hanging masses on a force meter. Read the weight of a <b>0.6 kg</b> mass.', fig:FIG.wm(), a:6, u:'N',
+   h:'Go up from 0.6 on the mass axis to the line, then across to the weight axis.',
+   e:'6 N. It agrees with W = 0.6 × 10.',
+   s:'<p>From 0.6 kg go up to the line and across: <b>6 N</b>. Check: 0.6 × 10 = 6 N.</p>'},
+  {t:'mc', q:'Same graph. What happens to the weight when the mass doubles (for example from 0.4 kg to 0.8 kg)?', fig:FIG.wm(),
+   o:['It doubles','It stays the same','It halves','It increases by 10 N'],
+   h:'Read the weights at 0.4 kg and at 0.8 kg and compare.',
+   e:'It doubles (4 N → 8 N). Weight is proportional to mass.',
+   s:'<p>0.4 kg → 4 N; 0.8 kg → 8 N. The graph is a straight line through zero, so doubling the mass doubles the weight.</p>'},
+  {t:'mc', q:'Some people think there is no gravity on the Moon. Are they correct?',
+   o:['No. The Moon has mass, so it has gravity; it is just weaker (1.6 N/kg)','Yes, because there is no air on the Moon','Yes, because astronauts can jump high','No, the Moon has stronger gravity than the Earth'],
+   h:'What do you need in order to cause a force of gravity?',
+   e:'Correct. Anything with mass has gravity. No air ≠ no gravity.',
+   s:'<p>Gravity is caused by <b>mass</b>, not by air. The Moon has a huge mass, so it has gravity — about 6 times weaker than on Earth. That is why astronauts can jump high but still come back down.</p>'},
+  {t:'mc', q:'A spacecraft travels further and further away from the Earth. What happens to the Earth’s pull of gravity on it?',
+   o:['It gets weaker','It gets stronger','It stays the same','It suddenly becomes zero after leaving the air'],
+   h:'Gravity depends on distance from the large object.',
+   e:'It gets weaker as the distance increases — but never suddenly vanishes.',
+   s:'<p>The strength of gravity decreases as you go further from a large object such as the Earth. It does not stop at the edge of the atmosphere: the Moon is held in orbit by Earth’s gravity far beyond the air.</p>'}
+  ]},
+
+{ title:'2. The Solar System: how it formed and how it moves (3.2–3.3)',
+  remember:['A <b>nebula</b> is a cloud of dust and gas in space.',
+            'Particles pull on each other by <b>gravity</b>. As they stick together the <b>mass increases → gravity increases → they attract even more</b> dust and gas.',
+            'Most mass collects in the centre → a <b>star</b>. The rest forms a flat spinning disc → <b>planets</b>.',
+            'The <b>Sun’s gravity</b> keeps the planets in orbit. It always pulls <b>towards the Sun</b>.',
+            'Space is a <b>vacuum</b> (no particles), so there is <b>no air resistance</b>. Planets closer to the Sun are pulled more strongly and move <b>faster</b>.'],
+  qs:[
+  {t:'mc', q:'What is the name of a cloud of dust and gas in space?',
+   o:['nebula','planet','orbit','moon'],
+   h:'It begins with “n”.',
+   e:'Nebula — stars are born in nebulae.',
+   s:'<p>A <b>nebula</b> is a cloud of dust and gas. The Orion Nebula is an example where young stars can be seen forming.</p>'},
+  {t:'mc', q:'A small clump of dust in a nebula keeps growing and its mass increases. What happens next?',
+   o:['Its gravity gets stronger, so it pulls in more dust and gas even faster','Its gravity gets weaker, so it stops growing','Its gravity stays the same','It pushes the other dust away'],
+   h:'Remember from section 3.1: more mass means …',
+   e:'Yes — a chain reaction: more mass → stronger gravity → more mass.',
+   s:'<p>Every particle has gravity. When particles stick together, the clump’s <b>mass</b> grows, so its <b>gravity</b> grows, so it attracts more particles with a stronger force. This repeats for millions of years.</p>'},
+  {t:'mc', q:'The pictures show stages in the formation of a star system, but they are mixed up. Choose the correct order.', fig:FIG.nebula(),
+   o:['Q → S → R → P','P → R → S → Q','Q → R → S → P','S → Q → P → R'],
+   h:'Start with the scattered cloud. Finish with planets orbiting a star.',
+   e:'Q (cloud) → S (dust clumps in the centre) → R (hot centre + flat disc) → P (star with planets).',
+   s:'<p><b>Q</b>: a nebula — scattered dust and gas.<br><b>S</b>: gravity pulls the particles together into a clump.<br><b>R</b>: most mass in the hot centre (becomes the star), the rest forms a flat spinning disc.<br><b>P</b>: planets form from the disc and orbit the star.</p>'},
+  {t:'mc', q:'Scientists’ hypothesis says the planets formed from one spinning disc. Which fact seems to <b>contradict</b> the hypothesis?',
+   o:['Venus spins on its axis in the opposite direction to the other planets','All the planets orbit the Sun in the same direction','All the planets orbit in the same plane','The Sun is at the centre of the Solar System'],
+   h:'“Contradict” means “goes against”. Which fact is the odd one out?',
+   e:'Right. The other three facts support the hypothesis; Venus (and Uranus) spinning differently does not fit.',
+   s:'<p>If everything formed from one disc spinning one way, we expect everything to move and spin the same way. Most facts agree (they <b>support</b> the hypothesis). Venus spinning the opposite way does not fit, so it seems to <b>contradict</b> it.</p>'},
+  {t:'mc', q:'Why do scientists use computer <b>models</b> to study how the Solar System formed?',
+   o:['It takes millions of years and nobody could observe it, so a model can speed it up','Models are always 100% accurate','Because there is no evidence at all','Because experiments in the lab are easy to do'],
+   h:'Think about how long star formation takes, and who was there to watch.',
+   e:'Yes. A model represents something that is hard to observe directly — though it has limitations.',
+   s:'<p>A <b>model</b> is a way of representing something that is difficult to observe. Forming a star takes millions of years and happened before people existed. A computer model uses the laws of physics to speed this up. A model is not real, so it has <b>limitations</b>.</p>'},
+  {t:'mc', q:'Which arrow shows the direction of the force of gravity from the Sun on the planet?', fig:FIG.orbit(),
+   o:['A','B','C','D'], keep:true,
+   h:'The Sun pulls. Pulls point towards the thing that is pulling.',
+   e:'A — towards the Sun, always.',
+   s:'<p>Gravity from the Sun always acts <b>towards the Sun</b> (towards its centre). Arrow A points straight at the Sun. B and D are along the path; C points away.</p>'},
+  {t:'mc', q:'Same diagram. Suppose the Sun’s gravity suddenly disappeared. Which way would the planet move?', fig:FIG.orbit(),
+   o:['Along B, in a straight line into space','Along A, into the Sun','Along C, straight away from the Sun','It would stop where it is'],
+   h:'Gravity is the force that makes the planet turn. Without a force, does a moving object turn?',
+   e:'B. Without a force to make it turn, the planet carries on in a straight line in the direction it was moving.',
+   s:'<p>To keep something moving in a circle, a force must keep turning it. That force is the Sun’s gravity. Remove it and nothing turns the planet: it continues in a straight line in its direction of motion — arrow <b>B</b>. It does not stop, because in a vacuum nothing slows it down.</p>'},
+  {t:'mc', q:'Which force or forces act on the Earth as it orbits the Sun?',
+   o:['gravity only','air resistance only','gravity and air resistance','gravity, air resistance and friction'],
+   h:'Is there any air in space to push against?',
+   e:'Gravity only: space is a vacuum, so there is no air resistance or friction.',
+   s:'<p>Air resistance and friction need particles to push against. Space is a <b>vacuum</b> — almost no particles. So the only force on the Earth is <b>gravity</b> (mainly from the Sun).</p>'},
+  {t:'mc', q:'Use the table. Which statement describes the pattern, and explains it?', fig:FIG.speedTable(),
+   o:['Further from the Sun → slower orbit, because the Sun’s gravity is weaker further away','Further from the Sun → faster orbit, because there is more space','Bigger planets move faster, because they have more mass','There is no pattern'],
+   h:'Read the speeds from Mercury to Neptune. Then think about what the Sun’s gravity does with distance.',
+   e:'Right: 48 km/s for Mercury down to 5 km/s for Neptune.',
+   s:'<p>The speeds fall steadily from Mercury (48 km/s) to Neptune (5 km/s). The Sun’s gravity gets weaker with distance. Mercury feels the strongest pull, so it orbits the fastest.</p>'},
+  {t:'mc', q:'The space probe Voyager 1 travels at 64 000 km/h. Why could it not travel this fast close to the Earth’s surface?',
+   o:['Air resistance on Earth would be huge; in space there is a vacuum','Gravity is stronger in space','The Sun pushes it','It is lighter in space'],
+   h:'What slows down moving objects on Earth but not in space?',
+   e:'Air resistance. The faster an object moves, the bigger the air resistance.',
+   s:'<p>On Earth a moving object has to push against air particles: <b>air resistance</b>, which grows with speed. In space there are almost no particles (a vacuum), so nothing slows the probe down.</p>'}
+  ]},
+
+{ title:'3. Tides (3.4)',
+  remember:['A <b>tide</b> is the change in the depth of the ocean during the day.',
+            '<b>Tidal range</b> = depth at high tide − depth at low tide.',
+            'The pull of the Moon’s gravity on the oceans is a <b>tidal force</b>. Water is pulled into two “bulges”: one on the side facing the Moon and one on the opposite side. These are the high tides.',
+            'High tide → next high tide: about <b>12 hours</b>. High tide → next low tide: about <b>6 hours</b>.',
+            'The Sun also causes a (weaker) tidal force. When <b>Sun, Moon and Earth are in a line</b> (full moon or new moon), the pulls add → the <b>biggest tidal range</b>.'],
+  qs:[
+  {t:'mc', q:'What is the <b>tidal range</b>?',
+   o:['The difference in depth of water between high tide and low tide','The time between two high tides','The deepest point of the ocean','The distance the tide moves along the beach'],
+   h:'“Range” in maths means the difference between the largest and the smallest value.',
+   e:'Right: high-tide depth minus low-tide depth.',
+   s:'<p><b>Tidal range = high-tide depth − low-tide depth</b>. The largest in the world is about 16 m (Bay of Fundy, Canada); in the Mediterranean it is less than 1 m.</p>'},
+  {t:'mc', q:'In a harbour, high tide is at 07:00. When is the <b>next high tide</b>?',
+   o:['about 19:00','about 13:00','about 07:00 the next day','about 10:00'],
+   h:'There are two high tides every day.',
+   e:'About 19:00 — high tides are about 12 hours apart.',
+   s:'<p>The Earth spins once in 24 hours and passes through <b>two</b> water bulges, so there are two high tides a day: 07:00 + 12 h ≈ <b>19:00</b>.</p>'},
+  {t:'mc', q:'Same harbour: high tide at 07:00. When is the next <b>low</b> tide?',
+   o:['about 13:00','about 19:00','about 08:00','about 01:00 the next day'],
+   h:'Low tide is halfway between two high tides.',
+   e:'About 13:00 — six hours after high tide.',
+   s:'<p>High → low takes about <b>6 hours</b>: 07:00 + 6 h = <b>13:00</b>. Then high again at about 19:00.</p>'},
+  {t:'mc', q:'The diagram shows the Sun, the Earth and the oceans (shaded). The high tides are at the top and bottom of the Earth. Where could the Moon be?', fig:FIG.tides('v'),
+   o:['Position 1 or 3','Position 2 or 4','Only position 4, between the Earth and the Sun','Anywhere — the Moon does not affect tides'],
+   h:'The water bulges in line with the Moon.',
+   e:'1 or 3: the bulges point at the Moon.',
+   s:'<p>The Moon’s gravity pulls the oceans into two bulges <b>in line with the Moon</b>. Here the bulges point up and down, so the Moon is at <b>1 or 3</b>. The Sun is at 90° to this line, so its pull does not add to the Moon’s.</p>'},
+  {t:'mc', q:'Now the bulges point towards the Sun. Where could the Moon be?', fig:FIG.tides('h'),
+   o:['Position 2 or 4','Position 1 or 3','Only position 1','Only position 3'],
+   h:'Same rule: bulges point at the Moon.',
+   e:'2 or 4 — Sun, Earth and Moon are in one line.',
+   s:'<p>The bulges are left–right, so the Moon is on the left–right line: position <b>2 or 4</b>. Now the Sun, the Earth and the Moon are in line.</p>'},
+  {t:'mc', q:'Compare the two diagrams. In the second one (Sun, Earth and Moon in line), the tidal range is …',
+   o:['larger, because the pulls of the Sun and the Moon add together','smaller, because the Sun blocks the Moon','the same, because only the Moon causes tides','zero, because the forces cancel'],
+   h:'Two pulls in the same line…',
+   e:'Larger. In line → the tidal forces add up.',
+   s:'<p>When the Sun and Moon are in line with the Earth, both tidal forces pull the water along the same line, so the high tides are higher and the low tides lower: a <b>larger tidal range</b>. At right angles the pulls partly work against each other: a smaller range.</p>'},
+  {t:'mc', q:'The largest tidal ranges happen at …',
+   o:['full moon and new moon','first quarter and last quarter','only at full moon','only in summer'],
+   h:'At which phases are the Sun, Earth and Moon in a line?',
+   e:'Full moon and new moon — then the three bodies are in line.',
+   s:'<p>New moon: the Moon is between the Earth and the Sun. Full moon: the Earth is between them. In both cases they are <b>in a line</b>, so the tidal range is largest. Both phases happen once each lunar month, so this happens twice a month.</p>'},
+  {t:'mc', q:'The Sun has far more mass than the Moon. So why does the <b>Moon</b> have the bigger effect on our tides?',
+   o:['The Moon is much closer to the Earth','The Moon is bigger than the Sun','The Sun has no gravity on Earth','The Moon is made of water'],
+   h:'What else, besides mass, changes the strength of gravity?',
+   e:'Distance! The Sun is about 400 times further away.',
+   s:'<p>Gravity gets weaker with distance. The Moon is very close compared with the Sun, so its <b>tidal force</b> on the Earth is stronger, even though its mass is much smaller.</p>'},
+  {t:'num', q:'The average depth of water near a coast is 5.0 m. The largest tidal range there is 2.0 m. Calculate the <b>maximum</b> depth of the water.', a:6, u:'m',
+   h:'The range is split equally: half above the average, half below.',
+   e:'6.0 m. The water rises 1.0 m above the average at high tide.',
+   s:'<p>Range 2.0 m → water goes 1.0 m above average and 1.0 m below.</p><p>Maximum depth = 5.0 + 1.0 = <b>6.0 m</b> (minimum = 4.0 m). A common mistake is 5 + 2 = 7 m.</p>'},
+  {t:'num', q:'Another harbour: average depth 8.0 m, tidal range 3.0 m. What is the <b>minimum</b> depth at low tide?', a:6.5, u:'m',
+   h:'Half of the range is below the average level.',
+   e:'6.5 m.',
+   s:'<p>Half the range = 3.0 ÷ 2 = 1.5 m. Minimum = 8.0 − 1.5 = <b>6.5 m</b>. (Maximum = 9.5 m; check: 9.5 − 6.5 = 3.0 m = the range.)</p>'},
+  {t:'mc', q:'Why can some harbours not be used at low tide?',
+   o:['The water is not deep enough for boats to move safely','The Moon pulls the boats','The water is too warm','Boats are heavier at low tide'],
+   h:'What changes during a tide?',
+   e:'Yes: the depth drops; some harbours even dry out completely.',
+   s:'<p>A tide changes the <b>depth</b>. At low tide some harbours are too shallow, or contain no water at all, so boats cannot load and unload.</p>'}
+  ]},
+
+{ title:'4. Energy stores and energy transfers (3.5)',
+  remember:['<b>Energy</b> is something that must be changed or transferred to make something happen. Unit: <b>joule (J)</b>.',
+            '<span class="st">STORES</span> — energy “waiting” in an object: <span class="st">kinetic</span> (moving), <span class="st">chemical</span> (food, fuels, batteries), <span class="st">elastic potential</span> (stretched or squashed), <span class="st">gravitational potential</span> (lifted up), <span class="st">thermal</span> (hot objects).',
+            '<span class="tr">TRANSFERS</span> — energy “on the way” from one place to another: <span class="tr">electrical</span> (current in wires), <span class="tr">sound</span> (from vibrating objects), <span class="tr">light</span> (from luminous objects), <span class="tr">thermal</span> (heat flowing from hot to cold).',
+            'Quick test: <b>Can I keep it in a box?</b> → store. <b>Is it travelling?</b> → transfer. Thermal can be both.',
+            'Chemical and gravitational potential stores last a long time. Thermal and kinetic stores do not (things cool down, moving things stop).'],
+  qs:[
+  {t:'mc', q:'What is the unit of energy?',
+   o:['joule (J)','newton (N)','kilogram (kg)','newton per kilogram (N/kg)'],
+   h:'It is named after James Prescott Joule.',
+   e:'Joule. (Newton is for forces, kg for mass, N/kg for strength of gravity.)',
+   s:'<p>Energy is measured in <b>joules (J)</b>. Examples: about 2000 J to walk up one floor of stairs; about 400 000 J to boil 1 litre of cold water.</p>'},
+  {t:'multi', q:'Tick <b>all</b> the energy <b>stores</b>.',
+   o:['kinetic','chemical','elastic potential','gravitational potential','thermal','electrical','sound','light'],
+   a:[0,1,2,3,4],
+   h:'A store is energy that stays in an object. Which ones only exist while something is travelling?',
+   e:'Correct. Electrical, sound and light are transfers only.',
+   s:'<p>Stores: <span class="st">kinetic, chemical, elastic potential, gravitational potential, thermal</span>.</p><p>Transfers: <span class="tr">electrical, sound, light</span> (and thermal when heat flows). You cannot keep sound or light “in a jar” — they travel away.</p>'},
+  {t:'multi', q:'Now tick the forms that are <b>only transfers</b> (never stored).',
+   o:['electrical','sound','light','chemical','kinetic','gravitational potential'],
+   a:[0,1,2],
+   h:'Look at the remember box: three of them are pink.',
+   e:'Electrical, sound and light.',
+   s:'<p>Electrical energy is transferred by a current in a circuit. Sound is transferred from vibrating objects. Light is transferred from luminous objects. All three are energy on the move.</p>'},
+  {t:'mc', q:'Look at the circuit. Which energy is <b>stored</b> in the battery?', fig:FIG.circuit(),
+   o:['chemical','electrical','light','kinetic'],
+   h:'A battery contains chemicals. Is “electrical” a store or a transfer?',
+   e:'Chemical. The battery is a store of chemical energy.',
+   s:'<p>Inside the battery, chemicals react. That is a <b>chemical store</b>. Electrical energy is not stored — it is what travels through the wires once the circuit is complete.</p>'},
+  {t:'mc', q:'Same circuit. Which energy is <b>transferred</b> along the wires?', fig:FIG.circuit(),
+   o:['electrical','chemical','thermal','sound'],
+   h:'Something flows in the wires…',
+   e:'Electrical — the current transfers energy from the battery to the bulb.',
+   s:'<p>The flow of current in a circuit transfers <b>electrical energy</b>. So the chain is: chemical (battery) → electrical (wires) → light and thermal (bulb).</p>'},
+  {t:'match', q:'Choose the energy <b>store</b> in each object.',
+   rows:[['a stretched rubber band','elastic potential'],['a squashed spring inside a toy','elastic potential'],['a book on a high shelf','gravitational potential'],['water in a tank on top of a tower','gravitational potential'],['a cup of hot tea','thermal'],['a slice of bread','chemical'],['petrol in a car','chemical'],['a rolling football','kinetic']],
+   choices:['kinetic','chemical','thermal','elastic potential','gravitational potential'],
+   h:'Ask for each one: is it moving? lifted up? stretched or squashed? hot? food or fuel?',
+   e:'All correct. Notice the pairs: stretched and squashed are both elastic; book and water tower are both gravitational potential.',
+   s:'<p>Stretched <b>or</b> squashed → <b>elastic potential</b>. Lifted above the ground → <b>gravitational potential</b>. Hot → <b>thermal</b>. Food and fuels → <b>chemical</b>. Moving → <b>kinetic</b>.</p>'},
+  {t:'match', q:'A bus drives up a hill. Choose the energy shown at each numbered label.', fig:FIG.bus(),
+   rows:[['1 — fuel tank','chemical'],['2 — the engine is hot','thermal'],['3 — headlights','light'],['4 — tyres are squeezed','elastic potential'],['5 — the bus is moving','kinetic'],['6 — the engine makes noise','sound']],
+   choices:STORES,
+   h:'Each label shows a different form of energy. Use each answer only once.',
+   e:'Excellent — six different forms in one bus!',
+   s:'<p>1 fuel → <b>chemical</b>; 2 hot engine → <b>thermal</b>; 3 headlights → <b>light</b>; 4 squeezed tyres → <b>elastic potential</b>; 5 moving → <b>kinetic</b>; 6 noise → <b>sound</b>.</p>'},
+  {t:'mc', q:'Same bus. Because it is going <b>uphill</b>, which store is increasing?', fig:FIG.bus(),
+   o:['gravitational potential','elastic potential','light','chemical'],
+   h:'It is getting higher above the ground.',
+   e:'Gravitational potential: the bus is being lifted away from the Earth.',
+   s:'<p>Gravitational potential energy is stored when an object is lifted away from a source of gravity. Going uphill, the bus gets higher, so this store increases. The energy comes from the chemical store in the fuel.</p>'},
+  {t:'mc', q:'Which energy store can last for millions of years?',
+   o:['the chemical energy in coal and oil','the thermal energy in a hot drink','the kinetic energy of a rolling ball','the sound from a bell'],
+   h:'Coal and crude oil formed from living things a very long time ago.',
+   e:'Chemical energy in coal and oil: they formed millions of years ago and still store it.',
+   s:'<p>Chemical stores (coal, oil, uncooked rice, batteries) and gravitational potential stores (water lifted into a tank) are easy to keep. Thermal and kinetic stores do not last: hot drinks cool, rolling balls stop. Sound is not a store at all.</p>'},
+  {t:'mc', q:'A hot pie is left on the table for an hour. What happens to its thermal store?',
+   o:['It gets smaller as thermal energy is transferred to the plate and the air','It stays the same because the pie is still there','It changes into chemical energy','It gets bigger'],
+   h:'Is the pie still hot after an hour?',
+   e:'It gets smaller — thermal stores only last for a short time.',
+   s:'<p>Thermal energy always flows from a hotter object to colder surroundings. The pie warms the plate and the air around it and cools down. This is why thermal energy is hard to store.</p>'},
+  {t:'mc', q:'The Moon looks bright at night. Is the Moon a <b>luminous</b> object?',
+   o:['No — it only reflects light from the Sun; luminous objects give out their own light','Yes — anything we can see is luminous','Yes — it is hot like the Sun','No — it gives out sound instead'],
+   h:'Luminous = gives out its own light. Where does the Moon’s light really come from?',
+   e:'Right. The Sun, a lamp and a candle flame are luminous; the Moon is not.',
+   s:'<p>Light energy is transferred from <b>luminous</b> objects — objects that give out their own light (the Sun, stars, flames, lamps). The Moon gives out no light of its own; we see sunlight bouncing off it.</p>'},
+  {t:'mc', q:'A girl holds a ball <b>still</b> above her head. Which energy does the ball have because of where it is?',
+   o:['gravitational potential only','kinetic only','both kinetic and gravitational potential','no energy, because it is not moving'],
+   h:'Is it moving? Is it lifted up?',
+   e:'Gravitational potential only — it is lifted, but not moving, so no kinetic energy.',
+   s:'<p>Kinetic energy needs <b>movement</b>: the ball is still, so kinetic = 0. It is lifted above the ground, so it has a <b>gravitational potential</b> store. If she lets go, that store will change to kinetic.</p>'}
+  ]},
+
+{ title:'5. Changes in energy (3.6)',
+  remember:['When something happens, energy is <b>changed</b> or <b>transferred</b>. Before that, it is stored and “not doing anything”.',
+            'Changes are caused by a <b>process</b> (like burning) or an <b>event</b> (like a book falling).',
+            'Show a change with an <b>energy diagram</b>: <b>[start energy] → [end energy]</b>. One box can have several arrows out.',
+            'The <b>useful</b> energy change is the one we want: candle = chemical → light; lamp = electrical → light.'],
+  qs:[
+  {t:'mc', q:'Complete the sentence: “When something happens, energy is ______ or ______.”',
+   o:['changed … transferred','created … destroyed','used up … lost','stored … kept'],
+   h:'Energy is never made from nothing and never disappears.',
+   e:'Changed or transferred.',
+   s:'<p>Energy cannot be created or destroyed. When anything happens it is <b>changed</b> from one form to another, or <b>transferred</b> from one place to another.</p>'},
+  {t:'mc', q:'What is the useful energy change in an <b>electric lamp</b>?',
+   o:['electrical → light','chemical → light','light → electrical','electrical → thermal'],
+   h:'What goes in through the wire, and what do we want to come out?',
+   e:'Electrical → light.',
+   s:'<p>Energy in: <b>electrical</b> (from the wires). The job of a lamp is to give light, so the useful energy out is <b>light</b>. The thermal energy it also gives out is wasted.</p>'},
+  {t:'mc', q:'What is the useful energy change in a <b>radio</b>?',
+   o:['electrical → sound','sound → electrical','electrical → light','chemical → kinetic'],
+   h:'What is a radio for?',
+   e:'Electrical → sound.',
+   s:'<p>A radio uses electrical energy and its job is to make <b>sound</b>.</p>'},
+  {t:'mc', q:'Now the reverse: a <b>microphone</b> turns your voice into a signal in a wire. What is its energy change?',
+   o:['sound → electrical','electrical → sound','sound → light','kinetic → chemical'],
+   h:'It is the radio “backwards”.',
+   e:'Sound → electrical.',
+   s:'<p>The microphone receives <b>sound</b> and gives out an <b>electrical</b> signal. Same two forms as the radio, opposite direction.</p>'},
+  {t:'mc', q:'A television converts electrical energy into two useful forms. What goes in the box with “?”', fig:FIG.chainTV(),
+   o:['light','chemical','kinetic','gravitational potential'],
+   h:'You hear a TV and you…',
+   e:'Light: TV = electrical → sound + light.',
+   s:'<p>One input, two useful outputs: <b>electrical → sound</b> and <b>electrical → light</b>. This is how the textbook draws it.</p>'},
+  {t:'mc', q:'Which energy change happens when wood burns on a cooking fire?',
+   o:['chemical → thermal','thermal → chemical','kinetic → thermal','electrical → thermal'],
+   h:'Wood is a fuel. Which store is in fuels?',
+   e:'Chemical → thermal (plus some light).',
+   s:'<p>Wood is a store of <b>chemical</b> energy. Burning (a process) changes it into <b>thermal</b> energy, which is transferred to the pot and the food.</p>'},
+  {t:'mc', q:'A motorcycle uses petrol to move. Which is the useful energy change?',
+   o:['chemical → kinetic','kinetic → chemical','electrical → kinetic','chemical → sound'],
+   h:'Start: what is stored in petrol? End: what do we want the motorcycle to do?',
+   e:'Chemical → kinetic.',
+   s:'<p>Petrol stores <b>chemical</b> energy. We want movement: <b>kinetic</b>. (Sound and thermal from the engine are also produced, but they are wasted.)</p>'},
+  {t:'mc', q:'A ball rolls down a hill. Which energy change happens?',
+   o:['gravitational potential → kinetic','kinetic → gravitational potential','chemical → kinetic','elastic potential → kinetic'],
+   h:'It loses height and gains speed.',
+   e:'Gravitational potential → kinetic.',
+   s:'<p>Going down: height decreases → <b>gravitational potential</b> store decreases. Speed increases → <b>kinetic</b> store increases.</p>'},
+  {t:'mc', q:'A bird flaps its wings to fly <b>higher</b>, using its movement. Which energy change is this?',
+   o:['kinetic → gravitational potential','gravitational potential → kinetic','sound → kinetic','thermal → kinetic'],
+   h:'It is the ball rolling down the hill, but reversed.',
+   e:'Kinetic → gravitational potential.',
+   s:'<p>The bird uses movement (<b>kinetic</b>) to gain height (<b>gravitational potential</b>). The ball on the hill did the opposite. (Before that, the bird’s food gave chemical → kinetic.)</p>'},
+  {t:'mc', q:'People walk up stairs. What goes in the box with “?”', fig:FIG.chainStairs(),
+   o:['kinetic','thermal','light','electrical'],
+   h:'What do their legs do between eating and getting higher?',
+   e:'Kinetic: chemical (food) → kinetic (movement) → gravitational potential (height).',
+   s:'<p>Food in the muscles = <b>chemical</b>. Legs move = <b>kinetic</b>. The movement lifts the people higher = <b>gravitational potential</b>. Three boxes, two arrows.</p>'},
+  {t:'mc', q:'A gas power station. What goes in the box with “?”', fig:FIG.chainPower(),
+   o:['kinetic','sound','light','elastic potential'],
+   h:'Large generators spin around.',
+   e:'Kinetic — the spinning generators.',
+   s:'<p>Gas stores <b>chemical</b> energy → burning gives <b>thermal</b> → steam makes large generators spin: <b>kinetic</b> → the generators produce <b>electrical</b> energy → transferred through wires to homes.</p>'},
+  {t:'mc', q:'A solar panel on a roof. Which is its useful energy change?',
+   o:['light → electrical','electrical → light','thermal → chemical','chemical → electrical'],
+   h:'What falls on the panel, and what comes out of its wires?',
+   e:'Light → electrical.',
+   s:'<p>Sunlight (<b>light</b>) falls on the panel and it produces an <b>electrical</b> current. A lamp does the opposite.</p>'},
+  {t:'mc', q:'A phone is plugged in to charge. What happens to the energy in the <b>battery</b>?',
+   o:['electrical → chemical','chemical → electrical','electrical → sound','thermal → electrical'],
+   h:'Charging = filling up the store. Which store is in a battery?',
+   e:'Electrical → chemical: the battery’s chemical store fills up.',
+   s:'<p>Electrical energy arrives through the charger cable and is <b>stored as chemical energy</b> in the battery.</p>'},
+  {t:'mc', q:'Later the unplugged phone rings. Which chain is correct?',
+   o:['chemical → electrical → sound','electrical → chemical → sound','kinetic → electrical → sound','thermal → electrical → sound'],
+   h:'Now the battery is the starting store — use it in the opposite direction to charging.',
+   e:'Chemical → electrical → sound.',
+   s:'<p>Battery (<b>chemical</b> store) → current in the circuit (<b>electrical</b>) → loudspeaker (<b>sound</b>). It is the charging chain run backwards, plus sound.</p>'},
+  {t:'mc', q:'A pendulum is released from A. At which point does it have the most <b>kinetic</b> energy?', fig:FIG.pendulum(),
+   o:['B','A','C','It is the same everywhere'],
+   h:'Where is it moving fastest?',
+   e:'B, the lowest point — it is moving fastest there.',
+   s:'<p>At A and C the bob stops for a moment (kinetic = 0) and is highest (most gravitational potential). At B it is lowest and fastest: <b>most kinetic</b>.</p>'},
+  {t:'mc', q:'Same pendulum. Which energy change happens as it swings from <b>B up to C</b>?', fig:FIG.pendulum(),
+   o:['kinetic → gravitational potential','gravitational potential → kinetic','kinetic → elastic potential','thermal → kinetic'],
+   h:'Between B and C: is it getting faster or slower? Higher or lower?',
+   e:'Kinetic → gravitational potential: slowing down while going up.',
+   s:'<p>From A to B: gravitational potential → kinetic. From B to C: <b>kinetic → gravitational potential</b>. The pendulum keeps swapping between these two stores.</p>'},
+  {t:'mc', q:'An archer pulls back the bow string and lets go. What is the energy change as the arrow is fired?', fig:FIG.bow(),
+   o:['elastic potential → kinetic','kinetic → elastic potential','chemical → light','gravitational potential → elastic potential'],
+   h:'The bow is bent (changed in shape). Then the arrow flies.',
+   e:'Elastic potential → kinetic.',
+   s:'<p>Pulling the string bends the bow: energy is stored as <b>elastic potential</b>. When released, the bow straightens and the arrow moves: <b>kinetic</b>. (The archer’s muscles gave chemical → elastic first.)</p>'},
+  {t:'mc', q:'Joule’s machine: a mass falls, pulls the string, the paddle turns in the water and the water gets warmer. Which chain is correct?', fig:FIG.joule(),
+   o:['gravitational potential → kinetic → thermal','kinetic → gravitational potential → thermal','chemical → kinetic → thermal','thermal → kinetic → gravitational potential'],
+   h:'Start with the mass high up. End with the thermometer reading.',
+   e:'GPE (raised mass) → kinetic (falling mass, turning paddle) → thermal (warmer water).',
+   s:'<p>The raised mass stores <b>gravitational potential</b> energy. As it falls, it and the paddle move: <b>kinetic</b>. The paddle stirs the water, which gets warmer: <b>thermal</b>. Joule used this to show that energy is changed, not lost.</p>'},
+  {t:'mc', q:'Which of these is an <b>event</b> rather than a process?',
+   o:['a book falling off a shelf','burning gas in a cooker','a battery powering a torch for an hour','charging a phone overnight'],
+   h:'An event is something that just happens once, like an accident.',
+   e:'A falling book is an event; the others are processes.',
+   s:'<p>The textbook calls <b>burning</b> a process and a <b>book falling from a shelf</b> an event. In both, energy is changed — in the book’s case gravitational potential → kinetic.</p>'},
+  {t:'mc', q:'Water is put in a freezer and turns into ice. Which way is thermal energy transferred?',
+   o:['from the water to the colder freezer','from the freezer “cold” into the water','no energy is transferred','from the water into chemical energy'],
+   h:'Thermal energy always flows from hotter to colder. “Cold” is not a form of energy.',
+   e:'From the water to the freezer.',
+   s:'<p>There is no such thing as “cold energy” flowing in. The water is warmer than the inside of the freezer, so <b>thermal energy flows out of the water</b>. Its temperature falls and it freezes.</p>'}
+  ]},
+
+{ title:'6. Useful and wasted energy, dissipation and calculations (3.7)',
+  remember:['Every time energy is changed or transferred, <b>some is useful and some is wasted</b> — mostly as thermal energy (and sound, light).',
+            'Wasted energy is <b>dissipated</b>: it spreads out where it is no use, and it <b>cannot be recovered</b>.',
+            'Energy is never destroyed: <b>energy in = useful energy out + wasted energy out</b>.',
+            'Missing value? <b>Wasted = total in − useful</b>. Percentage: 25% of 2000 J = 2000 × 25 ÷ 100.'],
+  qs:[
+  {t:'mc', q:'Which phrase describes energy that is <b>dissipated</b>?',
+   o:['energy that spreads out and becomes less useful','energy that becomes more useful','energy that can be used later','energy that is not useful but can be stored'],
+   h:'Think of the heat from a cooking fire going into the air.',
+   e:'It spreads out and becomes less useful — and cannot be gathered back.',
+   s:'<p><b>Dissipated</b> energy spreads out into the surroundings where there is no use for it. You cannot collect thermal energy or sound and bring it back into one place to use again.</p>'},
+  {t:'multi', q:'Which of these can be dissipated? Tick <b>all</b> that are correct.',
+   o:['thermal','light','sound','chemical','elastic potential'],
+   a:[0,1,2],
+   h:'Which ones spread out into the surroundings?',
+   e:'Thermal, light and sound spread out; chemical and elastic are kept in a store.',
+   s:'<p>Thermal energy, light and sound spread out from their source in all directions, so they can be dissipated. Chemical and elastic potential energy are stored inside an object.</p>'},
+  {t:'mc', q:'An electric kettle boils water. Which energy is <b>wasted</b>?',
+   o:['sound from the boiling water, and thermal energy heating the kettle and the air','thermal energy in the water','electrical energy in the cable','chemical energy in the water'],
+   h:'For a kettle, thermal energy in the water is the goal. What else comes out?',
+   e:'Right. Even when thermal energy is the goal, some is wasted.',
+   s:'<p>Useful: thermal energy in the <b>water</b>. Wasted: thermal energy that heats the kettle itself and the air around it, and the sound of boiling. Thermal energy is not always “wasted” — it depends on what the machine is for.</p>'},
+  {t:'mc', q:'An electric motor drives a fan. Which list is correct?',
+   o:['useful: kinetic · wasted: thermal and sound','useful: thermal · wasted: kinetic','useful: sound · wasted: kinetic','useful: electrical · wasted: kinetic'],
+   h:'What is a fan for? What else does it do that you do not want?',
+   e:'Useful kinetic; the motor also gets warm and hums.',
+   s:'<p>Energy in: electrical. Useful: <b>kinetic</b> (spinning blades). Wasted: <b>thermal</b> (the motor gets warm) and <b>sound</b> (humming).</p>'},
+  {t:'num', q:'A motorcycle engine uses 2000 J of chemical energy from petrol. Only <b>one quarter</b> (25%) is changed into useful kinetic energy. How much is useful?', a:500, u:'J',
+   h:'One quarter = divide by 4.',
+   e:'500 J.',
+   s:'<p>¼ of 2000 J = 2000 ÷ 4 = <b>500 J</b> (or 2000 × 25 ÷ 100 = 500 J).</p>'},
+  {t:'num', q:'Same motorcycle. How much of the 2000 J is <b>wasted</b>?', a:1500, u:'J',
+   h:'Wasted = total in − useful.',
+   e:'1500 J (three quarters, 75%), mostly as thermal energy and sound.',
+   s:'<p>Wasted = 2000 − 500 = <b>1500 J</b>. That is ¾ or 75%, dissipated as thermal energy and sound.</p>'},
+  {t:'num', q:'Lamp A changes 100 J of electrical energy. Find the missing value.', fig:FIG.flowLamp(), a:85, u:'J',
+   h:'Everything that goes in must come out somewhere.',
+   e:'85 J of thermal energy — most of the energy is wasted.',
+   s:'<p>In = out: 100 J = 15 J + ?. So ? = 100 − 15 = <b>85 J</b>, dissipated as thermal energy. Only 15% is useful.</p>'},
+  {t:'num', q:'Lamp B changes <b>50%</b> of its electrical energy into light. How much electrical energy does lamp B need to give the <b>same 15 J</b> of light as lamp A?', a:30, u:'J',
+   h:'15 J is half of what number?',
+   e:'30 J — less than a third of the 100 J that lamp A needs.',
+   s:'<p>For lamp B, light = half of the input. Input = 15 J × 2 = <b>30 J</b>. Lamp A needs 100 J for the same light.</p>'},
+  {t:'mc', q:'Both lamps give the same brightness. Which lamp is better, and why?',
+   o:['Lamp B, because less energy is wasted as thermal energy','Lamp A, because it gets hotter','Lamp A, because it uses more energy','They are equally good, because the light is the same'],
+   h:'Compare how much of the input each one wastes.',
+   e:'Lamp B wastes 50%, lamp A wastes 85%.',
+   s:'<p>Same useful light, but lamp A wastes 85% and lamp B only 50%. So lamp B needs less electrical energy for the same job: it is the better lamp.</p>'},
+  {t:'num', q:'A coal power station. Find the missing energy.', fig:FIG.flowPower(), a:200, u:'J',
+   h:'Add up everything that comes out that you know, and compare with what went in.',
+   e:'200 J.',
+   s:'<p>In: 2000 J. Known out: 700 + 1100 = 1800 J. Missing = 2000 − 1800 = <b>200 J</b>. Only 700 J of 2000 J is useful (35%).</p>'},
+  {t:'num', q:'A television uses 200 J of electrical energy. Find the wasted thermal energy.', fig:FIG.flowTV(), a:150, u:'J',
+   h:'Two outputs are useful here. Subtract both.',
+   e:'150 J.',
+   s:'<p>Useful: 30 J light + 20 J sound = 50 J. Wasted thermal = 200 − 50 = <b>150 J</b>.</p>'},
+  {t:'num', q:'A ball at the top of a slope has 10 J of gravitational potential energy. At the bottom it has 8 J of kinetic energy. How much energy was dissipated on the way down?', a:2, u:'J',
+   h:'Energy is not destroyed. Where did the difference go?',
+   e:'2 J, dissipated as thermal energy and sound (friction, air resistance).',
+   s:'<p>10 J − 8 J = <b>2 J</b>. It was not destroyed: it was dissipated as thermal energy (friction with the slope and air) and a little sound.</p>'},
+  {t:'mc', q:'The ball rolls down from P. When is its kinetic energy greatest?', fig:FIG.slope(),
+   o:['at R, the lowest point','at P, the starting point','at Q, halfway down','it is the same at every point'],
+   h:'Most kinetic = fastest. Where has it lost the most height?',
+   e:'R: most height lost → most gravitational potential changed into kinetic.',
+   s:'<p>At P it is at rest (kinetic = 0, most gravitational potential). The further it goes down, the more gravitational potential has changed into kinetic. At <b>R</b>, the lowest point, kinetic is greatest.</p>'},
+  {t:'mc', q:'A ball is dropped and bounces. Why does each bounce get lower?', fig:FIG.bounce(),
+   o:['At each bounce some energy is dissipated as sound and thermal energy','The ball’s mass gets smaller','Gravity gets stronger after each bounce','Energy is destroyed when the ball hits the floor'],
+   h:'Listen when a ball bounces. And feel the ball after many bounces.',
+   e:'Right: less energy is left for the next bounce, so it cannot rise as high.',
+   s:'<p>Start: gravitational potential → kinetic. At each bounce some energy is changed to <b>sound</b> (you hear it) and <b>thermal</b> (ball and floor get a tiny bit warmer). This energy is dissipated. Less energy remains, so the ball cannot rise as high. Energy is not destroyed.</p>'},
+  {t:'mc', q:'Hot tea is left in a cup in a room. Which graph shows its temperature over time?', fig:FIG.graphs(),
+   o:['1','2','3','4'], a:2, keep:true,
+   h:'It cools fast at first, then more and more slowly. Does it ever get colder than the room?',
+   e:'Graph 3: quick cooling at first, then levelling off at room temperature.',
+   s:'<p>When the tea is much hotter than the room, thermal energy is transferred quickly. As the difference gets smaller, cooling slows down. It stops when the tea reaches <b>room temperature</b> — not zero. Graph 1 falls to zero; graph 2 never cools; graph 4 warms up.</p>'},
+  {t:'mc', q:'Will the tea keep cooling for ever?',
+   o:['No — it stops cooling when it reaches the temperature of the room','Yes — until it freezes','Yes — until it reaches 0 °C','No — it starts to warm up again by itself'],
+   h:'Thermal energy flows from hot to cold. What if both are the same temperature?',
+   e:'It stops at room temperature.',
+   s:'<p>Thermal energy is transferred only while the tea is hotter than its surroundings. When tea and room are at the same temperature, the transfer stops.</p>'},
+  {t:'mc', q:'Ali says: “When a car brakes, its kinetic energy is destroyed.” What is the correct idea?',
+   o:['The kinetic energy is changed into thermal energy (hot brakes) and sound, which are dissipated','He is right: energy is destroyed when things stop','The kinetic energy turns back into petrol','The kinetic energy is stored in the brakes for later'],
+   h:'Touch the brakes of a bicycle after a long ride downhill…',
+   e:'Right: energy is changed, never destroyed.',
+   s:'<p>Energy cannot be destroyed. When braking, friction changes <b>kinetic</b> into <b>thermal</b> energy (brakes get hot) and <b>sound</b> (squeal). This energy is dissipated and cannot be recovered to move the car again.</p>'},
+  {t:'mc', q:'A wave travels backwards and forwards across a tray of water until you can no longer see it. As the wave travels, the energy in the wave …',
+   o:['dissipates','stays the same','increases','is destroyed'],
+   h:'Use one of the key words of section 3.7.',
+   e:'Dissipates — it spreads out as thermal energy and sound.',
+   s:'<p>The moving wave has a <b>kinetic</b> store. Each time it travels, some energy spreads out into the water, the tray and the air as thermal energy and sound. The energy <b>dissipates</b> — it is not destroyed.</p>'},
+  {t:'mc', q:'Final check. Which sentence is always true?',
+   o:['When energy is changed or transferred, some of it is always dissipated','Good machines waste no energy at all','Wasted energy can always be collected and used again','Thermal energy is always wasted energy'],
+   h:'Think of the kettle question: thermal can be useful. And of the dissipated question: can it be recovered?',
+   e:'Yes — every real energy change wastes some energy.',
+   s:'<p>For everything that uses an energy change or transfer, <b>some energy is always dissipated</b>. No machine is perfect. Dissipated energy cannot be recovered. Thermal energy is useful in a kettle or a heater, so it is not always wasted.</p>'}
+  ]}
+];
+
+/* ---------- Engine ---------- */
+let QS = [];
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e; }
+
+function render(){
+  const app=document.getElementById('app'); app.innerHTML=''; QS=[]; let n=0;
+  SECTIONS.forEach(function(sec){
+    app.appendChild(el('h2',null,sec.title));
+    const r=el('div','remember'); r.innerHTML='<h3>Remember</h3><ul>'+sec.remember.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'; app.appendChild(r);
+    sec.qs.forEach(function(q){ n++; app.appendChild(buildQ(q,n)); });
+  });
+  updateStats();
+}
+
+function buildQ(q, n){
+  const st={q:q, solved:false, tries:0}; QS.push(st);
+  const box=el('div','q');
+  const head=el('div','qh'); head.appendChild(el('span','num',String(n)));
+  const qt=el('div'); qt.appendChild(el('p','qt',q.q)); head.appendChild(qt); box.appendChild(head);
+  if(q.fig) { const f=el('div'); f.innerHTML=q.fig; box.appendChild(f); }
+  const area=el('div'); box.appendChild(area);
+  const btns=el('div','btns');
+  const hb=el('button','btn hint','💡 Hint'); const sb=el('button','btn sol','📘 Show solution');
+  btns.appendChild(hb); btns.appendChild(sb);
+  const hint=el('div','box h','<p><b>Hint:</b> '+q.h+'</p>');
+  const wrong=el('div','box w','<p><b>Not quite.</b> Look at the hint and try again.</p>');
+  const exp=el('div','box e','<p><b>Correct!</b> '+q.e+'</p>');
+  const sol=el('div','box s','<p><b>Solution</b></p>'+q.s);
+  hb.onclick=function(){ hint.classList.toggle('show'); };
+  sb.onclick=function(){ sol.classList.toggle('show'); };
+  function ok(){ if(!st.solved){ st.solved=true; box.classList.add('done'); wrong.classList.remove('show'); exp.classList.add('show'); hint.classList.remove('show'); updateStats(); } }
+  function bad(){ st.tries++; wrong.classList.add('show'); hint.classList.add('show'); exp.classList.remove('show'); }
+  const mark = function(){ st.tries++; };
+
+  if(q.t==='mc'){
+    const ci=(typeof q.a==='number')?q.a:0; const opts=q.o.map(function(t,i){return {t:t, ok:i===ci};});
+    if(!q.keep) shuffle(opts);
+    const wrap=el('div','opts');
+    opts.forEach(function(o){
+      const b=el('button','opt',o.t);
+      b.onclick=function(){
+        if(st.solved) return;
+        if(o.ok){ b.classList.add('right'); wrap.querySelectorAll('.opt').forEach(function(x){x.disabled=true;}); if(st.tries===0) st.first=true; ok(); }
+        else { b.classList.add('wrong'); b.disabled=true; bad(); }
+      };
+      wrap.appendChild(b);
+    });
+    area.appendChild(wrap);
+  }
+  if(q.t==='multi'){
+    const items=q.o.map(function(t,i){return {t:t, ok:q.a.indexOf(i)>=0};}); shuffle(items);
+    const wrap=el('div','opts'); const inputs=[];
+    items.forEach(function(it){
+      const lab=el('label','chk'); const c=document.createElement('input'); c.type='checkbox';
+      lab.appendChild(c); lab.appendChild(el('span',null,it.t)); wrap.appendChild(lab); inputs.push([c,it,lab]);
+      c.onchange=function(){ inputs.forEach(function(p){p[2].classList.remove('right','wrong');}); };
+    });
+    const go=el('button','btn go','Check'); const row=el('div','btns'); row.appendChild(go);
+    go.onclick=function(){
+      if(st.solved) return; let all=true;
+      inputs.forEach(function(p){ const good=(p[0].checked===p[1].ok); if(!good) all=false; p[2].classList.remove('right','wrong'); if(p[0].checked) p[2].classList.add(p[1].ok?'right':'wrong'); });
+      if(all){ inputs.forEach(function(p){ if(p[1].ok) p[2].classList.add('right'); p[0].disabled=true; }); if(st.tries===0) st.first=true; ok(); }
+      else bad();
+    };
+    area.appendChild(wrap); area.appendChild(row);
+  }
+  if(q.t==='num'){
+    const row=el('div','numrow'); const inp=document.createElement('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='your answer';
+    const go=el('button','btn go','Check');
+    row.appendChild(el('span',null,'Answer:')); row.appendChild(inp); row.appendChild(el('span','unit',q.u)); row.appendChild(go);
+    function check(){
+      if(st.solved) return;
+      const v=parseFloat(String(inp.value).replace(',','.').replace(/\s/g,''));
+      if(isNaN(v)){ inp.classList.add('wrong'); return; }
+      const tol=Math.max(Math.abs(q.a)*0.01, 1e-9);
+      if(Math.abs(v-q.a)<=tol){ inp.classList.remove('wrong'); inp.classList.add('right'); inp.disabled=true; if(st.tries===0) st.first=true; ok(); }
+      else { inp.classList.add('wrong'); bad(); }
+    }
+    go.onclick=check; inp.addEventListener('keydown',function(e){ if(e.key==='Enter') check(); });
+    inp.addEventListener('input',function(){ inp.classList.remove('wrong'); });
+    area.appendChild(row);
+  }
+  if(q.t==='match'){
+    const tb=el('table','match'); const sels=[];
+    q.rows.forEach(function(r){
+      const tr=el('tr'); tr.appendChild(el('td',null,r[0])); const td=el('td');
+      const s=document.createElement('select'); s.appendChild(new Option('— choose —',''));
+      q.choices.forEach(function(c){ s.appendChild(new Option(c,c)); });
+      s.onchange=function(){ s.classList.remove('right','wrong'); };
+      td.appendChild(s); tr.appendChild(td); tb.appendChild(tr); sels.push([s,r[1]]);
+    });
+    const go=el('button','btn go','Check'); const row=el('div','btns'); row.appendChild(go);
+    go.onclick=function(){
+      if(st.solved) return; let all=true;
+      sels.forEach(function(p){ p[0].classList.remove('right','wrong'); if(p[0].value===p[1]) p[0].classList.add('right'); else { p[0].classList.add('wrong'); all=false; } });
+      if(all){ sels.forEach(function(p){p[0].disabled=true;}); if(st.tries===0) st.first=true; ok(); } else bad();
+    };
+    area.appendChild(tb); area.appendChild(row);
+  }
+  box.appendChild(btns); box.appendChild(wrong); box.appendChild(hint); box.appendChild(exp); box.appendChild(sol);
+  return box;
+}
+
+function updateStats(){
+  const total=QS.length, solved=QS.filter(function(s){return s.solved;}).length, first=QS.filter(function(s){return s.first;}).length;
+  ['sSolved','fSolved'].forEach(function(id){document.getElementById(id).textContent=solved;});
+  ['sTotal','fTotal'].forEach(function(id){document.getElementById(id).textContent=total;});
+  ['sFirst','fFirst'].forEach(function(id){document.getElementById(id).textContent=first;});
+  document.getElementById('pBar').style.width=(total?100*solved/total:0)+'%';
+}
+function resetAll(){ render(); window.scrollTo({top:0,behavior:'smooth'}); }
+render();
+</script>
+</body>
+</html>
