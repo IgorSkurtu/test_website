@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренажёр: § 15–19. Выражения, уравнения, формулы</title>
+<style>
+  :root{
+    --bg:#f4f7f2; --card:#ffffff; --ink:#1f2a24; --muted:#5d6b63;
+    --green:#2e9e6a; --green-l:#e3f5ec; --red:#d2453b; --red-l:#fdebea;
+    --blue:#2f6fb3; --blue-l:#e8f1fb; --amber:#c98a12; --amber-l:#fff5de;
+    --line:#d7e0da;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:18px/1.55 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+  header{padding:28px 0 8px}
+  h1{font-size:28px;margin:0 0 6px;line-height:1.25}
+  .sub{color:var(--muted);margin:0}
+  .status{position:sticky;top:0;z-index:5;background:rgba(244,247,242,.95);
+    backdrop-filter:blur(4px);border-bottom:1px solid var(--line);
+    padding:10px 0;margin-bottom:10px;font-size:16px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  .status b{font-size:18px}
+  .bar{flex:1;min-width:140px;height:10px;background:#e1e8e3;border-radius:6px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+  h2{font-size:23px;margin:42px 0 12px;padding-left:12px;border-left:6px solid var(--green)}
+  .theory{background:var(--blue-l);border:1px solid #c9dcf1;border-radius:12px;padding:14px 18px;margin-bottom:18px}
+  .theory p{margin:6px 0}
+  .theory .t{font-weight:700;color:var(--blue)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px 20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  .card.solved{border-color:#9fd7bb}
+  .qn{display:inline-block;background:var(--green);color:#fff;border-radius:8px;
+    font-weight:700;font-size:15px;padding:2px 10px;margin-right:8px}
+  .tag{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .q{margin:10px 0 6px;font-size:19px}
+  .fig{margin:10px 0;text-align:center}
+  .fig svg{max-width:100%;height:auto}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}
+  .opt{font:inherit;text-align:left;padding:10px 14px;border:2px solid var(--line);border-radius:10px;
+    background:#fbfcfb;cursor:pointer;transition:background .15s,border-color .15s}
+  .opt:hover:not(:disabled){border-color:var(--blue);background:var(--blue-l)}
+  .opt.ok{border-color:var(--green);background:var(--green-l);font-weight:600}
+  .opt.bad{border-color:var(--red);background:var(--red-l);text-decoration:line-through;color:#8a3a33}
+  .opt:disabled{cursor:default}
+  .tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .tbtn{font:inherit;font-size:15px;padding:7px 14px;border-radius:999px;cursor:pointer;border:1px solid}
+  .tbtn.h{background:var(--amber-l);border-color:#efd38f;color:#7a5408}
+  .tbtn.s{background:var(--blue-l);border-color:#b9d1ee;color:#1d4e85}
+  .box{display:none;margin-top:12px;border-radius:10px;padding:12px 16px}
+  .box.show{display:block}
+  .box.hint{background:var(--amber-l);border:1px solid #efd38f}
+  .box.sol{background:var(--green-l);border:1px solid #9fd7bb}
+  .box .head{font-weight:700;margin-bottom:4px}
+  .box.hint .head{color:#8a5d00}
+  .box.sol .head{color:#1f7a4f}
+  .msg{font-weight:700;margin-top:8px;min-height:1px}
+  .msg.ok{color:var(--green)} .msg.bad{color:var(--red)}
+  .mono{font-family:Consolas,"Courier New",monospace;font-size:.97em;background:#f1f4f2;padding:0 4px;border-radius:4px;white-space:nowrap}
+  .steps{margin:6px 0 0;padding-left:22px}
+  .steps li{margin:3px 0}
+  .final{background:var(--card);border:2px solid var(--green);border-radius:14px;padding:20px;margin-top:40px;text-align:center}
+  .final button{font:inherit;padding:10px 22px;border-radius:10px;border:none;background:var(--green);color:#fff;cursor:pointer;margin-top:8px}
+  sup{font-size:.7em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Тренажёр по математике, 5 класс: § 15–19</h1>
+    <p class="sub">Числовые выражения · Выражения с переменными · Уравнение · Формулы · Решение задач с помощью уравнений</p>
+    <p class="sub">Выбери ответ. Если ошибёшься — появится подсказка, и можно попробовать ещё раз. Если ответ верный — откроется объяснение.</p>
+  </header>
+  <div class="status">
+    <span>Решено: <b id="stSolved">0</b> из <b id="stTotal">0</b></span>
+    <span>С первой попытки: <b id="stFirst">0</b></span>
+    <div class="bar"><i id="stBar"></i></div>
+  </div>
+  <main id="app"></main>
+  <div class="final" id="final">
+    <div id="finalText">Реши все задания — здесь появится итог.</div>
+    <button onclick="location.reload()">Начать заново</button>
+  </div>
+</div>
+
+<script>
+(function(){
+/* ---------- SVG-помощники ---------- */
+const C = {green:'#2e9e6a', blue:'#2f6fb3', red:'#d2453b', amber:'#c98a12', ink:'#1f2a24', muted:'#5d6b63',
+  fillA:'#dff3e8', fillB:'#e3eefb', fillC:'#fff0cc', water:'#d4ecfa'};
+
+function svg(w,h,body){
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${C.ink}"/></marker>
+    <marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${C.blue}"/></marker>
+    <marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${C.red}"/></marker>
+    <marker id="arG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${C.green}"/></marker>
+  </defs>${body}</svg>`;
+}
+
+/* Выражение с номерами действий над знаками.
+   items: [{t:'120', x:40}, {t:'−', x:110, n:2, last:true}, ...] */
+function exprOrder(items, w, captions){
+  let b='';
+  items.forEach(it=>{
+    b+=`<text x="${it.x}" y="80" font-size="30" text-anchor="middle" fill="${C.ink}">${it.t}</text>`;
+    if(it.n){
+      const col = it.last ? C.red : C.blue;
+      b+=`<circle cx="${it.x}" cy="35" r="15" fill="${it.last?'#fdebea':'#e8f1fb'}" stroke="${col}" stroke-width="2"/>
+          <text x="${it.x}" y="41" font-size="17" font-weight="700" text-anchor="middle" fill="${col}">${it.n}</text>`;
+    }
+  });
+  let y=118;
+  (captions||[]).forEach(c=>{ b+=`<text x="${w/2}" y="${y}" font-size="16" text-anchor="middle" fill="${c.col||C.muted}">${c.t}</text>`; y+=22; });
+  return svg(w, y-6, b);
+}
+
+/* Отрезочная модель.
+   rows: [{label, n, txt, extraW, extraTxt, right}]
+   o: {over:{from,to,text}, total:'text'} — over рисуется над первой строкой (в единицах) */
+function segModel(rows, o){
+  o=o||{};
+  const U=56, X0=130, RH=50, top=o.over?52:18;
+  let maxW=0, b='';
+  rows.forEach((r,i)=>{
+    const y=top+i*RH;
+    b+=`<text x="${X0-12}" y="${y+24}" font-size="16" text-anchor="end" fill="${C.ink}">${r.label}</text>`;
+    for(let k=0;k<r.n;k++){
+      b+=`<rect x="${X0+k*U}" y="${y}" width="${U}" height="34" fill="${i===0?C.fillA:C.fillB}" stroke="${C.ink}" stroke-width="1.5"/>
+          <text x="${X0+k*U+U/2}" y="${y+23}" font-size="17" font-style="italic" text-anchor="middle">${r.txt}</text>`;
+    }
+    let w=r.n*U;
+    if(r.extraW){
+      b+=`<rect x="${X0+w}" y="${y}" width="${r.extraW}" height="34" fill="${C.fillC}" stroke="${C.amber}" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <text x="${X0+w+r.extraW/2}" y="${y+23}" font-size="16" text-anchor="middle" fill="#7a5408">${r.extraTxt}</text>`;
+      w+=r.extraW;
+    }
+    if(r.right){ b+=`<text x="${X0+w+10}" y="${y+23}" font-size="16" fill="${C.muted}">${r.right}</text>`; }
+    maxW=Math.max(maxW,w+(r.right?90:0));
+  });
+  if(o.over){
+    const x1=X0+o.over.from*U, x2=X0+o.over.to*U, y=top-8;
+    b+=`<path d="M${x1},${y} L${x1},${y-12} L${x2},${y-12} L${x2},${y}" fill="none" stroke="${C.red}" stroke-width="2"/>
+        <text x="${(x1+x2)/2}" y="${y-18}" font-size="16" font-weight="700" text-anchor="middle" fill="${C.red}">${o.over.text}</text>`;
+  }
+  let W=X0+maxW+20;
+  if(o.total){
+    const xr=X0+Math.max(...rows.map(r=>r.n*U+(r.extraW||0)))+18, y1=top, y2=top+(rows.length-1)*RH+34;
+    b+=`<path d="M${xr-6},${y1} L${xr},${y1} L${xr},${y2} L${xr-6},${y2}" fill="none" stroke="${C.green}" stroke-width="2"/>
+        <text x="${xr+8}" y="${(y1+y2)/2+6}" font-size="17" font-weight="700" fill="${C.green}">${o.total}</text>`;
+    W=Math.max(W,xr+90);
+  }
+  return svg(W, top+rows.length*RH, b);
+}
+
+/* Река. boats: [{x, dir:'r'|'l', label, raft:true}], cur: подпись течения */
+function river(boats, cur){
+  const W=460, H=190;
+  let b=`<rect x="0" y="70" width="${W}" height="95" rx="10" fill="${C.water}"/>`;
+  for(let i=0;i<4;i++){
+    const x=30+i*110;
+    b+=`<line x1="${x}" y1="150" x2="${x+60}" y2="150" stroke="${C.blue}" stroke-width="2" marker-end="url(#arB)"/>`;
+  }
+  b+=`<text x="${W/2}" y="184" font-size="15" text-anchor="middle" fill="${C.blue}">${cur}</text>`;
+  boats.forEach(bt=>{
+    const x=bt.x, y=95;
+    if(bt.raft){
+      for(let k=0;k<5;k++) b+=`<rect x="${x-35+k*14}" y="${y}" width="13" height="20" rx="4" fill="#b07a45" stroke="#7a5230"/>`;
+    }else{
+      const s = bt.dir==='r'?1:-1;
+      b+=`<path d="M${x-40*s},${y} L${x+30*s},${y} L${x+45*s},${y-10} L${x+40*s},${y+18} L${x-35*s},${y+18} Z" fill="#fff" stroke="${C.ink}" stroke-width="2"/>
+          <rect x="${x-14}" y="${y-16}" width="22" height="16" fill="#f3d9a6" stroke="${C.ink}" stroke-width="1.5"/>`;
+    }
+    const ax1 = bt.dir==='r'? x-40 : x+40, ax2 = bt.dir==='r'? x+50 : x-50;
+    b+=`<line x1="${ax1}" y1="${y-28}" x2="${ax2}" y2="${y-28}" stroke="${bt.col||C.red}" stroke-width="3" marker-end="url(#${bt.col===C.green?'arG':'arR'})"/>
+        <text x="${x}" y="${y-48}" font-size="15" font-weight="700" text-anchor="middle" fill="${bt.col||C.red}">${bt.label}</text>`;
+  });
+  return svg(W,H,b);
+}
+
+/* Движение по прямой */
+function meetSvg(){
+  let b=`<line x1="40" y1="90" x2="440" y2="90" stroke="${C.ink}" stroke-width="2"/>
+   <circle cx="40" cy="90" r="6" fill="${C.ink}"/><circle cx="440" cy="90" r="6" fill="${C.ink}"/>
+   <text x="40" y="118" font-size="15" text-anchor="middle">Оранчицы</text><text x="440" y="118" font-size="15" text-anchor="middle">Орша</text>
+   <line x1="45" y1="60" x2="150" y2="60" stroke="${C.red}" stroke-width="3" marker-end="url(#arR)"/>
+   <text x="95" y="48" font-size="15" font-weight="700" text-anchor="middle" fill="${C.red}">48 км/ч</text>
+   <line x1="435" y1="60" x2="330" y2="60" stroke="${C.green}" stroke-width="3" marker-end="url(#arG)"/>
+   <text x="385" y="48" font-size="15" font-weight="700" text-anchor="middle" fill="${C.green}">? км/ч</text>
+   <path d="M40,135 L40,145 L440,145 L440,135" fill="none" stroke="${C.blue}" stroke-width="2"/>
+   <text x="240" y="168" font-size="16" font-weight="700" text-anchor="middle" fill="${C.blue}">470 км, встретились через 5 ч</text>`;
+  return svg(480,180,b);
+}
+function chaseSvg(){
+  let b=`<line x1="30" y1="90" x2="450" y2="90" stroke="${C.ink}" stroke-width="2"/>
+   <circle cx="50" cy="90" r="6" fill="${C.ink}"/><circle cx="230" cy="90" r="6" fill="${C.ink}"/>
+   <text x="50" y="118" font-size="15" text-anchor="middle">велосипедист</text><text x="230" y="118" font-size="15" text-anchor="middle">пешеход</text>
+   <line x1="55" y1="60" x2="175" y2="60" stroke="${C.red}" stroke-width="3" marker-end="url(#arR)"/>
+   <text x="110" y="48" font-size="15" font-weight="700" text-anchor="middle" fill="${C.red}">11 км/ч</text>
+   <line x1="235" y1="60" x2="300" y2="60" stroke="${C.green}" stroke-width="3" marker-end="url(#arG)"/>
+   <text x="268" y="48" font-size="15" font-weight="700" text-anchor="middle" fill="${C.green}">5 км/ч</text>
+   <path d="M50,135 L50,145 L230,145 L230,135" fill="none" stroke="${C.blue}" stroke-width="2"/>
+   <text x="140" y="168" font-size="16" font-weight="700" text-anchor="middle" fill="${C.blue}">24 км</text>`;
+  return svg(480,180,b);
+}
+function rectSvg(){
+  let b=`<rect x="90" y="40" width="240" height="110" fill="${C.fillA}" stroke="${C.ink}" stroke-width="2"/>
+   <text x="210" y="30" font-size="18" font-weight="700" text-anchor="middle" fill="${C.ink}">a = 45 см</text>
+   <text x="342" y="100" font-size="18" font-weight="700" fill="${C.ink}">b = 2 дм</text>
+   <text x="210" y="102" font-size="22" text-anchor="middle" fill="${C.green}">P = ?</text>`;
+  return svg(440,170,b);
+}
+function roadSvg(){
+  const X=40, U=90;
+  let b=`<rect x="${X}" y="60" width="${U*4.2}" height="16" fill="#d9d9d9"/>`;
+  for(let i=0;i<3;i++){
+    b+=`<rect x="${X+i*U}" y="60" width="${U}" height="16" fill="${C.fillB}" stroke="${C.blue}"/>
+        <text x="${X+i*U+U/2}" y="100" font-size="16" text-anchor="middle" fill="${C.blue}">d км</text>`;
+  }
+  b+=`<rect x="${X+3*U}" y="60" width="${U*1.2}" height="16" fill="${C.fillC}" stroke="${C.amber}" stroke-dasharray="5 3"/>
+      <text x="${X+3*U+U*0.6}" y="100" font-size="17" font-weight="700" text-anchor="middle" fill="#7a5408">осталось ?</text>
+      <path d="M${X},52 L${X},40 L${X+U*4.2},40 L${X+U*4.2},52" fill="none" stroke="${C.green}" stroke-width="2"/>
+      <text x="${X+U*2.1}" y="32" font-size="17" font-weight="700" text-anchor="middle" fill="${C.green}">весь путь k км</text>
+      <text x="${X+U*1.5}" y="130" font-size="15" text-anchor="middle" fill="${C.muted}">за 3 часа проехал 3 · d км</text>`;
+  return svg(460,145,b);
+}
+function bookSvg(){
+  return segModel([
+    {label:'1-я книга', n:4, txt:'', right:'224 стр.'},
+    {label:'2-я книга', n:1, txt:'?'}
+  ],{over:{from:1,to:4,text:'на сколько больше?'}});
+}
+
+/* ---------- Данные ---------- */
+const S = [];
+S.push({title:'§ 15. Числовые выражения',
+ theory:`<p><span class="t">Числовое выражение</span> — запись из чисел, знаков действий и скобок. Выполнив все действия, получаем <span class="t">значение выражения</span>.</p>
+ <p><span class="t">Как прочитать выражение:</span> найди действие, которое выполняется <b>последним</b>, — оно даёт имя всему выражению (сумма, разность, произведение, частное). Потом называй его компоненты.</p>
+ <p><span class="t">Порядок действий:</span> скобки → степени → умножение и деление (слева направо) → сложение и вычитание (слева направо).</p>`,
+ tasks:[
+ {q:`Как правильно прочитать выражение <span class="mono">120 − (73 + 4)</span>?`,
+  fig: exprOrder([{t:'120',x:40},{t:'−',x:110,n:2,last:true},{t:'(',x:150},{t:'73',x:190},{t:'+',x:240,n:1},{t:'4',x:285},{t:')',x:320}],360,
+     [{t:'① в скобках — первое действие', col:C.blue},{t:'② вычитание — последнее действие', col:C.red}]),
+  o:['Сумма чисел 120, 73 и 4','Разность числа 120 и суммы чисел 73 и 4','Сумма разности чисел 120 и 73 и числа 4','Разность суммы чисел 73 и 4 и числа 120'], a:1,
+  h:'Сначала выполняется действие в скобках. Какое действие выполняется <b>последним</b>? Именно оно даёт название всему выражению.',
+  s:`<ol class="steps"><li>Первое действие — в скобках: <span class="mono">73 + 4</span> — это <b>сумма</b> чисел 73 и 4.</li>
+  <li>Последнее действие — вычитание, значит, всё выражение — это <b>разность</b>.</li>
+  <li>Что вычитаем? Из числа 120 вычитаем сумму чисел 73 и 4.</li></ol>
+  Читаем: <b>разность числа 120 и суммы чисел 73 и 4</b>. Значение: 120 − 77 = 43.`},
+
+ {q:`Какая запись означает «<b>произведение числа 200 и суммы чисел 7 и 6</b>»?`,
+  o:['200 · 7 + 6','200 · (7 + 6)','(200 + 7) · 6','200 + 7 · 6'], a:1,
+  h:'Слово «произведение» стоит первым — значит, умножение должно выполняться <b>последним</b>. Чтобы сложение выполнилось раньше умножения, нужны скобки.',
+  s:`Последнее действие — умножение (произведение). Множители: число 200 и сумма <span class="mono">7 + 6</span>.
+  Сумму надо взять в скобки, иначе сначала выполнится умножение: <span class="mono">200 · (7 + 6)</span>.<br>
+  Значение: 200 · 13 = 2600. Для сравнения: <span class="mono">200 · 7 + 6 = 1406</span> — совсем другое число!`},
+
+ {q:`Какое выражение является <b>частным суммы чисел 36 и 22 и числа 5</b>?`,
+  o:['36 + 22 : 5','36 : 5 + 22','(36 + 22) : 5','36 + (22 : 5)'], a:2,
+  h:'«Частное» — значит, последним выполняется деление. Делимое — это сумма 36 и 22. Как сделать так, чтобы сложение выполнилось раньше деления?',
+  s:`Последнее действие — деление. Делимое — сумма <span class="mono">36 + 22</span>, делитель — 5.
+  Без скобок деление выполнилось бы раньше сложения, поэтому сумму берём в скобки: <span class="mono">(36 + 22) : 5</span>.<br>
+  Это тот же приём, что и в предыдущем задании: если действие должно выполниться <b>раньше</b>, чем ему положено, его берут в скобки.`},
+
+ {q:`Найди значение выражения <span class="mono">(120 − 20) : (16 + 4)</span>.`,
+  o:['25','5','101','10'], a:1,
+  h:'Сначала выполни действия в <b>обеих</b> скобках, а уже потом деление.',
+  s:`<ol class="steps"><li>120 − 20 = 100</li><li>16 + 4 = 20</li><li>100 : 20 = 5</li></ol>
+  Ответ: <b>5</b>. Читается так: частное разности чисел 120 и 20 и суммы чисел 16 и 4.`},
+
+ {q:`Найди значение выражения <span class="mono">15 · (35 · 22 − 690) − 60 · 14</span>.`,
+  o:['1200','360','840','17 160'], a:1,
+  h:'Порядок: сначала скобки (а в скобках — сначала умножение 35 · 22), затем оба умножения вне скобок, последним — вычитание.',
+  s:`<ol class="steps"><li>35 · 22 = 770</li><li>770 − 690 = 80</li><li>15 · 80 = 1200</li><li>60 · 14 = 840</li><li>1200 − 840 = 360</li></ol>
+  Ответ: <b>360</b>.`},
+
+ {q:`В первой книге 224 страницы, а во второй — в 4 раза меньше. На сколько страниц в первой книге больше, чем во второй? Составь выражение и найди его значение.`,
+  fig: bookSvg(),
+  o:['56','168','220','896'], a:1,
+  h:'«В 4 раза меньше» — значит, делим: 224 : 4. Но вопрос — «<b>на сколько</b> больше», а это вычитание: из большего вычитаем меньшее.',
+  s:`Выражение: <span class="mono">224 − 224 : 4</span>.
+  <ol class="steps"><li>224 : 4 = 56 (стр.) — во второй книге.</li><li>224 − 56 = 168 (стр.) — на столько больше.</li></ol>
+  Ответ: <b>на 168 страниц</b>. Ловушка: 56 — это не ответ, а количество страниц во второй книге.`}
+ ]});
+
+S.push({title:'§ 16. Выражения с переменными',
+ theory:`<p><span class="t">Выражение с переменными</span> — запись из чисел, знаков действий, скобок и <b>букв</b> (переменных). Например: <span class="mono">2 + 3 · k</span>.</p>
+ <p>Если вместо букв подставить числа, получится числовое выражение. Его значение — это <span class="t">значение выражения с переменными</span> при данных значениях переменных.</p>
+ <p><span class="t">Упрощение:</span> <span class="mono">2x + 7x = (2 + 7)x = 9x</span>; <span class="mono">9t − t = 9t − 1t = 8t</span>; <span class="mono">4 · x · 6 = 24x</span>.</p>`,
+ tasks:[
+ {q:`Какая из записей является <b>выражением с переменной</b>?`,
+  o:['200 + 9 · 32','823 − 57 : 3','2 · k + 13','25 · 4 − 100'], a:2,
+  h:'Выражение с переменной обязательно содержит <b>букву</b>.',
+  s:`Только в записи <span class="mono">2 · k + 13</span> есть буква k — переменная. Остальные записи состоят из чисел, знаков действий — это числовые выражения.`},
+
+ {q:`Найди значение выражения <span class="mono">1050 − m : 7</span>, если <span class="mono">m = 105</span>.`,
+  o:['135','945','1035','1050'], a:2,
+  h:'Подставь 105 вместо m. Помни: деление выполняется <b>раньше</b> вычитания, даже если стоит правее!',
+  s:`<span class="mono">1050 − 105 : 7</span>
+  <ol class="steps"><li>105 : 7 = 15</li><li>1050 − 15 = 1035</li></ol>
+  Ответ: <b>1035</b>. Ошибка «135» получается, если сначала вычесть: (1050 − 105) : 7 — но скобок здесь нет!`},
+
+ {q:`Найди значение выражения <span class="mono">a : 5 + 16 · k</span> при <span class="mono">a = 245</span>, <span class="mono">k = 8</span>.`,
+  o:['520','177','64','49'], a:1,
+  h:'Подставь оба числа. Сначала деление и умножение, а сложение — последним.',
+  s:`<span class="mono">245 : 5 + 16 · 8</span>
+  <ol class="steps"><li>245 : 5 = 49</li><li>16 · 8 = 128</li><li>49 + 128 = 177</li></ol>
+  Ответ: <b>177</b>. Последнее действие — сложение, значит, это <b>сумма</b> частного и произведения.`},
+
+ {q:`Упрости выражение <span class="mono">2x + 7x</span>.`,
+  o:['9','14x','9x','9x<sup>2</sup>'], a:2,
+  h:'Представь: 2 яблока + 7 яблок = 9 яблок. Здесь вместо «яблока» — буква x. Распределительный закон: 2x + 7x = (2 + 7) · x.',
+  s:`По распределительному закону: <span class="mono">2 · x + 7 · x = (2 + 7) · x = 9 · x = 9x</span>.<br>
+  Числа перед буквой складываются, а буква остаётся той же. 14 получилось бы, если перемножить 2 и 7, — это ошибка.`},
+
+ {q:`Упрости выражение <span class="mono">9t − t</span>.`,
+  o:['9','8t','9t','10t'], a:1,
+  h:'Буква t без числа — это <b>1 · t</b>. Значит, 9t − t = 9t − 1t.',
+  s:`<span class="mono">9 · t − t = 9 · t − 1 · t = (9 − 1) · t = 8t</span>.<br>
+  Похоже на «9 конфет − 1 конфета = 8 конфет». Частая ошибка — думать, что t «уничтожает» t и остаётся 9.`},
+
+ {q:`Упрости выражение <span class="mono">m + m</span>.`,
+  o:['m<sup>2</sup>','2m','2','mm'], a:1,
+  h:'Это то же самое, что 1m + 1m. Сколько всего m?',
+  s:`<span class="mono">m + m = 1 · m + 1 · m = (1 + 1) · m = 2m</span>.<br>
+  А <span class="mono">m<sup>2</sup> = m · m</span> — это <b>умножение</b>, а у нас сложение. Не путай!`},
+
+ {q:`В 5 «А» классе <i>x</i> учащихся, а в 5 «Б» — на 2 учащихся больше. Какое выражение показывает, сколько учащихся в двух классах вместе?`,
+  fig: segModel([{label:'5 «А»', n:1, txt:'x'},{label:'5 «Б»', n:1, txt:'x', extraW:44, extraTxt:'2'}],{total:'всего ?'}),
+  o:['x + 2','x + (x + 2)','x · 2','x + x · 2'], a:1,
+  h:'Сначала запиши, сколько учащихся в 5 «Б» («на 2 больше» — прибавляем). Потом сложи оба класса.',
+  s:`<ol class="steps"><li>В 5 «А» — <i>x</i> учащихся.</li><li>В 5 «Б» — на 2 больше: <span class="mono">x + 2</span>.</li><li>Вместе: <span class="mono">x + (x + 2)</span>, или после упрощения <span class="mono">2x + 2</span>.</li></ol>
+  Например, если x = 25, то всего 25 + 27 = 52 ученика.`},
+
+ {q:`Автомобилисту нужно проехать <i>k</i> км. Его скорость <i>d</i> км/ч. Сколько километров ему останется проехать после трёх часов поездки, если <span class="mono">k = 300</span>, <span class="mono">d = 90</span>?`,
+  fig: roadSvg(),
+  o:['210 км','30 км','270 км','87 км'], a:1,
+  h:'За 3 часа он проедет 3 · d км (путь = скорость · время). Из всего пути вычти пройденное.',
+  s:`Выражение: <span class="mono">k − 3 · d</span>.
+  <ol class="steps"><li>3 · 90 = 270 (км) — проехал за 3 ч.</li><li>300 − 270 = 30 (км) — осталось.</li></ol>
+  Ответ: <b>30 км</b>. «210» получится, если забыть умножить скорость на 3 часа.`}
+ ]});
+
+S.push({title:'§ 17. Уравнение',
+ theory:`<p><span class="t">Уравнение</span> — равенство, содержащее переменную. <span class="t">Корень уравнения</span> — число, при подстановке которого получается верное равенство.</p>
+ <p><span class="t">Правила (самые коварные выделены):</span></p>
+ <p>• неизвестное слагаемое = сумма − известное слагаемое<br>
+ • неизвестное уменьшаемое = разность + вычитаемое<br>
+ • <b>неизвестное вычитаемое = уменьшаемое − разность</b><br>
+ • неизвестный множитель = произведение : известный множитель<br>
+ • неизвестное делимое = частное · делитель<br>
+ • <b>неизвестный делитель = делимое : частное</b></p>
+ <p><span class="t">Сложное уравнение:</span> найди <b>последнее</b> действие в левой части и считай всё, что содержит x, одним «неизвестным компонентом». Повторяй, пока не останется одно действие.</p>`,
+ tasks:[
+ {q:`Какая из записей является <b>уравнением</b>?`,
+  o:['25 + 17 = 42','2 · x + 5','2520 : y = 360','3 · 8 − 4'], a:2,
+  h:'Уравнение — это <b>равенство</b> (есть знак «=») <b>и</b> в нём есть переменная (буква).',
+  s:`<span class="mono">25 + 17 = 42</span> — равенство, но без переменной.
+  <span class="mono">2 · x + 5</span> — есть переменная, но нет знака «=», это выражение.
+  <span class="mono">3 · 8 − 4</span> — числовое выражение.
+  Только <span class="mono">2520 : y = 360</span> — равенство с переменной, то есть <b>уравнение</b>.`},
+
+ {q:`Какое число является <b>корнем</b> уравнения <span class="mono">2520 : y = 360</span>?`,
+  o:['2160','7','2880','907 200'], a:1,
+  h:'y — это <b>делитель</b>. Чтобы найти неизвестный делитель, делимое делят на частное. Можно и просто проверить каждый вариант подстановкой.',
+  s:`Неизвестный делитель = делимое : частное: <span class="mono">y = 2520 : 360 = 7</span>.<br>
+  Проверка: <span class="mono">2520 : 7 = 360</span> — верное равенство, значит, 7 — корень.`},
+
+ {q:`Реши уравнение <span class="mono">x + 268 = 268</span>.`,
+  o:['536','1','0','268'], a:2,
+  h:'Какое число нужно прибавить к 268, чтобы получилось то же самое 268?',
+  s:`Неизвестное слагаемое = сумма − известное слагаемое: <span class="mono">x = 268 − 268 = 0</span>.<br>
+  Проверка: <span class="mono">0 + 268 = 268</span> ✓. Корнем уравнения может быть и число 0!`},
+
+ {q:`Реши уравнение <span class="mono">634 − x = 267</span>.`,
+  o:['901','367','377','267'], a:1,
+  h:'Здесь x — <b>вычитаемое</b>. Неизвестное вычитаемое = уменьшаемое <b>минус</b> разность (а не плюс!). Подумай: из 634 убрали x и осталось 267 — сколько убрали?',
+  s:`x — неизвестное вычитаемое. Вычитаемое = уменьшаемое − разность:
+  <span class="mono">x = 634 − 267 = 367</span>.<br>
+  Проверка: <span class="mono">634 − 367 = 267</span> ✓.<br>
+  Ошибка «901» = 634 + 267 — так находят <b>уменьшаемое</b>, а не вычитаемое.`},
+
+ {q:`Реши уравнение <span class="mono">784 : x = 7</span>.`,
+  o:['5488','112','777','791'], a:1,
+  h:'x — это <b>делитель</b> (стоит после знака деления). Неизвестный делитель = делимое : частное.',
+  s:`<span class="mono">x = 784 : 7 = 112</span>.<br>
+  Проверка: <span class="mono">784 : 112 = 7</span> ✓.<br>
+  «5488» = 784 · 7 — так находят неизвестное <b>делимое</b>, а здесь x стоит на месте делителя.`},
+
+ {q:`В уравнении <span class="mono">2 · (x − 5) : 10 = 3</span> какое действие выполняется <b>последним</b>?`,
+  fig: exprOrder([{t:'2',x:30},{t:'·',x:62,n:2},{t:'(',x:92},{t:'x',x:118},{t:'−',x:150,n:1},{t:'5',x:182},{t:')',x:208},{t:':',x:240,n:3,last:true},{t:'10',x:280},{t:'=',x:325},{t:'3',x:362}],390,
+     [{t:'③ деление на 10 — последнее действие', col:C.red}]),
+  o:['вычитание x − 5','умножение на 2','деление на 10','сначала надо раскрыть скобки'], a:2,
+  h:'Порядок: скобки → умножение и деление слева направо. Что остаётся напоследок?',
+  s:`Порядок действий: ① <span class="mono">x − 5</span> (в скобках), ② умножение на 2, ③ деление на 10 — <b>последнее</b>.<br>
+  Значит, <span class="mono">2 · (x − 5)</span> — неизвестное делимое: <span class="mono">2 · (x − 5) = 3 · 10 = 30</span>.<br>
+  Дальше последнее действие — умножение: <span class="mono">x − 5 = 30 : 2 = 15</span>, и <span class="mono">x = 15 + 5 = 20</span>.`},
+
+ {q:`Реши уравнение <span class="mono">327 + (x − 148) = 600</span>.`,
+  o:['273','421','125','1075'], a:1,
+  h:'Последнее действие — сложение. Считай <span class="mono">(x − 148)</span> одним неизвестным слагаемым и найди его. Потом найди x как уменьшаемое.',
+  s:`<ol class="steps"><li>Неизвестное слагаемое: <span class="mono">x − 148 = 600 − 327 = 273</span>.</li>
+  <li>Неизвестное уменьшаемое: <span class="mono">x = 273 + 148 = 421</span>.</li></ol>
+  Проверка: <span class="mono">327 + (421 − 148) = 327 + 273 = 600</span> ✓. Ответ: <b>421</b>. (273 — это ещё не x, а только скобка.)`},
+
+ {q:`Реши уравнение <span class="mono">700 − (900 − m) = 233</span>.`,
+  o:['1367','467','433','33'], a:2,
+  h:'Здесь вычитаемое неизвестно <b>дважды</b>! Сначала скобка <span class="mono">(900 − m)</span> — это вычитаемое. Вычитаемое = уменьшаемое − разность.',
+  s:`<ol class="steps"><li>Последнее действие — вычитание, скобка — вычитаемое: <span class="mono">900 − m = 700 − 233 = 467</span>.</li>
+  <li>Теперь m — снова вычитаемое: <span class="mono">m = 900 − 467 = 433</span>.</li></ol>
+  Проверка: <span class="mono">900 − 433 = 467</span>; <span class="mono">700 − 467 = 233</span> ✓. Ответ: <b>433</b>.`},
+
+ {q:`Реши уравнение <span class="mono">93 · (x − 476) = 2697</span>.`,
+  o:['29','505','447','2221'], a:1,
+  h:'Последнее действие — умножение. Скобка <span class="mono">(x − 476)</span> — неизвестный множитель: произведение раздели на известный множитель.',
+  s:`<ol class="steps"><li><span class="mono">x − 476 = 2697 : 93 = 29</span></li>
+  <li><span class="mono">x = 29 + 476 = 505</span></li></ol>
+  Проверка: <span class="mono">93 · (505 − 476) = 93 · 29 = 2697</span> ✓. Ответ: <b>505</b>.`}
+ ]});
+
+S.push({title:'§ 18. Формулы',
+ theory:`<p><span class="t">Движение:</span> <span class="mono">s = v · t</span>, отсюда <span class="mono">v = s : t</span>, <span class="mono">t = s : v</span>.</p>
+ <p><span class="t">По реке:</span> <span class="mono">v<sub>по т</sub> = v<sub>с</sub> + v<sub>т</sub></span> (течение помогает), <span class="mono">v<sub>пр. т</sub> = v<sub>с</sub> − v<sub>т</sub></span> (течение мешает). Плот плывёт со скоростью течения.</p>
+ <p><span class="t">Встречное движение и в противоположных направлениях:</span> скорости складываются. <span class="t">Вдогонку и с отставанием:</span> вычитаются.</p>
+ <p><span class="t">Прямоугольник:</span> <span class="mono">P = 2 · (a + b)</span>, <span class="mono">S = a · b</span>. <span class="t">Квадрат:</span> <span class="mono">P = 4 · a</span>, <span class="mono">S = a<sup>2</sup></span>. Стороны — в одинаковых единицах!</p>`,
+ tasks:[
+ {q:`Собственная скорость моторной лодки 16 км/ч, скорость течения реки 2 км/ч. С какой скоростью лодка плывёт <b>по течению</b>?`,
+  fig: river([{x:230,dir:'r',label:'по течению: ?'}],'течение 2 км/ч →'),
+  o:['14 км/ч','16 км/ч','18 км/ч','32 км/ч'], a:2,
+  h:'Течение направлено туда же, куда плывёт лодка, — оно <b>помогает</b>. Скорости складываются.',
+  s:`<span class="mono">v<sub>по т</sub> = v<sub>с</sub> + v<sub>т</sub> = 16 + 2 = 18 (км/ч)</span>.<br>
+  А против течения было бы <span class="mono">16 − 2 = 14 (км/ч)</span>.`},
+
+ {q:`Скорость катера <b>против течения</b> 36 км/ч, скорость течения реки 3 км/ч. Найди собственную скорость катера.`,
+  fig: river([{x:230,dir:'l',label:'против течения: 36 км/ч', col:C.green}],'течение 3 км/ч →'),
+  o:['33 км/ч','39 км/ч','12 км/ч','42 км/ч'], a:1,
+  h:'Против течения катер плывёт <b>медленнее</b>, чем в стоячей воде: течение «отняло» 3 км/ч. Значит, собственная скорость больше, чем 36.',
+  s:`<span class="mono">v<sub>пр. т</sub> = v<sub>с</sub> − v<sub>т</sub></span>, то есть <span class="mono">36 = v<sub>с</sub> − 3</span>. Неизвестное уменьшаемое: <span class="mono">v<sub>с</sub> = 36 + 3 = 39 (км/ч)</span>.<br>
+  Проверка: 39 − 3 = 36 ✓. Ответ «33» — это ловушка: так получилось бы, если бы 36 была собственная скорость.`},
+
+ {q:`Скорость течения реки 3 км/ч. На сколько километров река отнесёт <b>плот</b> за 3 ч?`,
+  fig: river([{x:230,dir:'r',label:'плот: скорость = ?',raft:true}],'течение 3 км/ч →'),
+  o:['0 км — у плота нет мотора','9 км','6 км','1 км'], a:1,
+  h:'Плот сам не плывёт, его несёт течение. С какой скоростью он движется? Дальше — формула s = v · t.',
+  s:`Собственная скорость плота равна 0, поэтому он движется со скоростью течения: v = 3 км/ч.
+  <span class="mono">s = v · t = 3 · 3 = 9 (км)</span>.`},
+
+ {q:`Скорость теплохода <b>по течению</b> 36 км/ч, а <b>против течения</b> — 28 км/ч. Найди скорость течения реки.`,
+  fig: river([{x:120,dir:'r',label:'по течению: 36'},{x:340,dir:'l',label:'против: 28', col:C.green}],'течение: ? км/ч →'),
+  o:['8 км/ч','4 км/ч','32 км/ч','64 км/ч'], a:1,
+  h:'По течению = собственная + течение. Против = собственная − течение. Значит, разница 36 − 28 содержит скорость течения <b>дважды</b>.',
+  s:`<ol class="steps"><li>Разность скоростей: 36 − 28 = 8 (км/ч). Это две скорости течения: одну течение «добавило», другую «отняло».</li>
+  <li>Скорость течения: 8 : 2 = 4 (км/ч).</li></ol>
+  Проверка: собственная скорость 36 − 4 = 32; тогда против течения 32 − 4 = 28 ✓. Ответ: <b>4 км/ч</b>.`},
+
+ {q:`Собственная скорость теплохода 23 км/ч, скорость течения 5 км/ч. Сколько времени теплоход затратит на путь <b>по течению</b> между причалами, расстояние между которыми 112 км?`,
+  o:['4 ч','6 ч','5 ч','3 ч'], a:0,
+  h:'Сначала найди скорость по течению, а потом время: <span class="mono">t = s : v</span>.',
+  s:`<ol class="steps"><li><span class="mono">v<sub>по т</sub> = 23 + 5 = 28 (км/ч)</span></li><li><span class="mono">t = 112 : 28 = 4 (ч)</span></li></ol>
+  Ответ: <b>4 ч</b>. (Против течения скорость была бы 18 км/ч — 112 на 18 нацело не делится.)`},
+
+ {q:`Найди периметр прямоугольника со сторонами 45 см и 2 дм.`,
+  fig: rectSvg(),
+  o:['94 см','130 см','90 см','47 см'], a:1,
+  h:'Стороны даны в <b>разных</b> единицах! Сначала переведи дециметры в сантиметры: 1 дм = 10 см.',
+  s:`<ol class="steps"><li>2 дм = 20 см.</li><li><span class="mono">P = 2 · (a + b) = 2 · (45 + 20) = 2 · 65 = 130 (см)</span>.</li></ol>
+  Ответ «94 см» получается, если сложить 45 и 2 как одинаковые единицы, — так нельзя.`},
+
+ {q:`Два поезда одновременно вышли навстречу друг другу из Оранчиц и Орши, расстояние между которыми 470 км. Скорость одного поезда 48 км/ч. Они встретились через 5 ч. Найди скорость второго поезда.`,
+  fig: meetSvg(),
+  o:['94 км/ч','46 км/ч','42 км/ч','142 км/ч'], a:1,
+  h:'При встречном движении поезда сближаются со скоростью v<sub>1</sub> + v<sub>2</sub>. Найди сначала скорость сближения: 470 : 5.',
+  s:`<ol class="steps"><li>Скорость сближения: <span class="mono">470 : 5 = 94 (км/ч)</span>.</li><li>Скорость второго: <span class="mono">94 − 48 = 46 (км/ч)</span>.</li></ol>
+  Проверка: (48 + 46) · 5 = 94 · 5 = 470 ✓. Ответ: <b>46 км/ч</b>.`},
+
+ {q:`Велосипедист едет <b>вдогонку</b> за пешеходом. Между ними 24 км, скорость велосипедиста 11 км/ч, пешехода — 5 км/ч. Через сколько часов велосипедист догонит пешехода?`,
+  fig: chaseSvg(),
+  o:['4 ч','1 ч 30 мин','2 ч','6 ч'], a:0,
+  h:'Когда едут в одну сторону, расстояние сокращается со скоростью <b>v<sub>1</sub> − v<sub>2</sub></b>, а не суммой!',
+  s:`<ol class="steps"><li>Скорость сближения при движении вдогонку: <span class="mono">11 − 5 = 6 (км/ч)</span>.</li><li><span class="mono">t = 24 : 6 = 4 (ч)</span>.</li></ol>
+  Сравни с прошлой задачей: навстречу — скорости <b>складываем</b>, вдогонку — <b>вычитаем</b>.`}
+ ]});
+
+S.push({title:'§ 19. Решение задач с помощью уравнений',
+ theory:`<p><span class="t">Алгоритм:</span> 1) о каких величинах речь; 2) что известно; 3) что неизвестно; 4) обозначить одно неизвестное через x (лучше <b>меньшее</b>), остальные выразить через x; 5) составить уравнение; 6) решить и записать ответ <b>на вопрос задачи</b>.</p>
+ <p><span class="t">Важно:</span> «в 3 раза больше, чем x» → <span class="mono">3x</span>; «на 17 больше, чем x» → <span class="mono">x + 17</span>. Не путай «в» и «на»!</p>`,
+ tasks:[
+ {q:`На остановке из электробуса вышло 12 человек. После этого в нём осталось в 3 раза меньше пассажиров, чем было. Пусть осталось <i>x</i> пассажиров. Какое уравнение подходит к задаче?`,
+  fig: segModel([{label:'было', n:3, txt:'x'},{label:'осталось', n:1, txt:'x'}],{over:{from:1,to:3,text:'вышло 12'}}),
+  o:['x + 3x = 12','3x − x = 12','3x = 12','x − 3 = 12'], a:1,
+  h:'Было в 3 раза больше, чем осталось: 3x. Вышло = было − осталось. А вышло 12.',
+  s:`Осталось <i>x</i>, было <span class="mono">3x</span>, вышло <span class="mono">3x − x</span>. По условию вышло 12:
+  <span class="mono">3x − x = 12</span>; <span class="mono">2x = 12</span>; <span class="mono">x = 6</span>.<br>
+  Было <span class="mono">3 · 6 = 18</span> пассажиров. Проверка: 18 − 12 = 6, и 18 в 3 раза больше 6 ✓.`},
+
+ {q:`Масса арбуза и дыни вместе 10 кг. Арбуз в 4 раза тяжелее дыни. Найди массу арбуза и массу дыни.`,
+  fig: segModel([{label:'арбуз', n:4, txt:'x'},{label:'дыня', n:1, txt:'x'}],{total:'10 кг'}),
+  o:['арбуз 6 кг, дыня 4 кг','арбуз 8 кг, дыня 2 кг','арбуз 40 кг, дыня 10 кг','арбуз 7 кг, дыня 3 кг'], a:1,
+  h:'Пусть масса дыни x кг (она меньше). Тогда арбуз — 4x. Вместе: x + 4x = 10. Сколько всего «кусочков» x на рисунке?',
+  s:`Пусть дыня — <i>x</i> кг, арбуз — <span class="mono">4x</span> кг.
+  <span class="mono">x + 4x = 10</span>; <span class="mono">5x = 10</span>; <span class="mono">x = 2</span>.<br>
+  Дыня 2 кг, арбуз <span class="mono">4 · 2 = 8</span> кг. Проверка: 8 + 2 = 10, 8 : 2 = 4 ✓.`},
+
+ {q:`С двух грядок собрали 83 кг моркови. С одной грядки собрали на 17 кг больше, чем с другой. Сколько килограммов собрали с каждой грядки?`,
+  fig: segModel([{label:'1-я грядка', n:1, txt:'x'},{label:'2-я грядка', n:1, txt:'x', extraW:50, extraTxt:'17'}],{total:'83 кг'}),
+  o:['33 кг и 50 кг','36 кг и 47 кг','33 кг и 33 кг','50 кг и 67 кг'], a:0,
+  h:'«На 17 больше» — это <b>прибавить</b> 17, а не умножить. Пусть с одной грядки x кг, тогда с другой x + 17. Сложи и приравняй к 83.',
+  s:`<span class="mono">x + (x + 17) = 83</span>; <span class="mono">2x + 17 = 83</span>; <span class="mono">2x = 83 − 17 = 66</span>; <span class="mono">x = 33</span>.<br>
+  С одной грядки 33 кг, с другой <span class="mono">33 + 17 = 50</span> кг. Проверка: 33 + 50 = 83 ✓, 50 − 33 = 17 ✓.`},
+
+ {q:`Блузка стоит на 40 р. дешевле платья. Известно также, что блузка дешевле платья в 3 раза. Сколько стоит <b>платье</b>?`,
+  fig: segModel([{label:'платье', n:3, txt:'x'},{label:'блузка', n:1, txt:'x'}],{over:{from:1,to:3,text:'40 р.'}}),
+  o:['20 р.','60 р.','120 р.','13 р.'], a:1,
+  h:'Это как задача про электробус! Блузка — x, платье — 3x. Разница в цене: 3x − x = 40. Не забудь, что спрашивают про <b>платье</b>.',
+  s:`Пусть блузка стоит <i>x</i> р., платье — <span class="mono">3x</span> р.
+  <span class="mono">3x − x = 40</span>; <span class="mono">2x = 40</span>; <span class="mono">x = 20</span> — это блузка.<br>
+  Платье: <span class="mono">3 · 20 = 60</span> р. Проверка: 60 − 20 = 40 ✓, 60 : 20 = 3 ✓. Ответ: <b>60 р.</b> (20 р. — цена блузки, ловушка!)`},
+
+ {q:`В парке посадили 64 саженца берёзы и дуба, причём берёз в 3 раза больше, чем дубов. Сколько посадили <b>берёз</b>?`,
+  fig: segModel([{label:'берёзы', n:3, txt:'x'},{label:'дубы', n:1, txt:'x'}],{total:'64'}),
+  o:['16','48','21','61'], a:1,
+  h:'Пусть дубов x (их меньше), тогда берёз 3x. Всего x + 3x = 64. Спрашивают про берёзы!',
+  s:`<span class="mono">x + 3x = 64</span>; <span class="mono">4x = 64</span>; <span class="mono">x = 16</span> — дубов.<br>
+  Берёз: <span class="mono">3 · 16 = 48</span>. Проверка: 48 + 16 = 64 ✓. Ответ: <b>48</b>.`}
+ ]});
+
+/* Исправление рисунка к заданию 634 − x = 267 */
+S[2].tasks[3].fig = (function(){
+  const X=60,W=380;
+  let b=`<rect x="${X}" y="40" width="${W}" height="34" fill="${C.fillA}" stroke="${C.ink}" stroke-width="1.5"/>
+   <text x="${X+W/2}" y="30" font-size="17" font-weight="700" text-anchor="middle">уменьшаемое 634</text>
+   <rect x="${X}" y="90" width="${W*0.42}" height="34" fill="${C.fillC}" stroke="${C.amber}" stroke-width="1.5" stroke-dasharray="5 3"/>
+   <text x="${X+W*0.21}" y="113" font-size="17" font-weight="700" text-anchor="middle" fill="#7a5408">разность 267</text>
+   <rect x="${X+W*0.42}" y="90" width="${W*0.58}" height="34" fill="${C.fillB}" stroke="${C.blue}" stroke-width="1.5"/>
+   <text x="${X+W*0.71}" y="113" font-size="17" font-weight="700" text-anchor="middle" fill="${C.blue}">вычитаемое x = ?</text>`;
+  return svg(500,140,b);
+})();
+
+/* ---------- Отрисовка ---------- */
+const app=document.getElementById('app');
+let total=0, solved=0, first=0, num=0;
+
+S.forEach(sec=>{
+  const h=document.createElement('h2'); h.textContent=sec.title; app.appendChild(h);
+  const th=document.createElement('div'); th.className='theory'; th.innerHTML='<p class="t">Коротко о главном</p>'+sec.theory; app.appendChild(th);
+  sec.tasks.forEach(t=>{
+    num++; total++;
+    const card=document.createElement('div'); card.className='card';
+    card.innerHTML=`<span class="qn">${num}</span><span class="tag">${sec.title.split('.')[0]}</span>
+      <div class="q">${t.q}</div>
+      ${t.fig?`<div class="fig">${t.fig}</div>`:''}
+      <div class="opts"></div>
+      <div class="msg"></div>
+      <div class="tools"><button class="tbtn h">💡 Подсказка</button><button class="tbtn s">📖 Подробное решение</button></div>
+      <div class="box hint"><div class="head">Подсказка</div>${t.h}</div>
+      <div class="box sol"><div class="head">Подробное решение</div>${t.s}</div>`;
+    const opts=card.querySelector('.opts'), msg=card.querySelector('.msg'),
+          hint=card.querySelector('.box.hint'), sol=card.querySelector('.box.sol');
+    let tries=0, done=false;
+    t.o.forEach((txt,i)=>{
+      const b=document.createElement('button'); b.className='opt'; b.innerHTML=txt;
+      b.onclick=()=>{
+        if(done) return;
+        tries++;
+        if(i===t.a){
+          done=true; b.classList.add('ok'); card.classList.add('solved');
+          opts.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+          msg.className='msg ok'; msg.textContent = tries===1 ? '✔ Верно! Молодец!' : '✔ Верно! Разберись в объяснении, чтобы в следующий раз не ошибиться.';
+          hint.classList.remove('show'); sol.classList.add('show');
+          solved++; if(tries===1) first++; update();
+        }else{
+          b.classList.add('bad'); b.disabled=true;
+          msg.className='msg bad'; msg.textContent='✘ Пока неверно. Прочитай подсказку и попробуй ещё раз.';
+          hint.classList.add('show');
+        }
+      };
+      opts.appendChild(b);
+    });
+    card.querySelector('.tbtn.h').onclick=()=>hint.classList.toggle('show');
+    card.querySelector('.tbtn.s').onclick=()=>sol.classList.toggle('show');
+    app.appendChild(card);
+  });
+});
+
+function update(){
+  document.getElementById('stSolved').textContent=solved;
+  document.getElementById('stFirst').textContent=first;
+  document.getElementById('stBar').style.width=(solved/total*100)+'%';
+  if(solved===total){
+    const p=Math.round(first/total*100);
+    let v = p>=90?'Отлично! Тема усвоена.':p>=70?'Хорошо! Перечитай задания, где ошибся.':'Стоит ещё раз пройти тренажёр — особенно подсказки к ошибкам.';
+    document.getElementById('finalText').innerHTML=`<b>Все ${total} заданий решены!</b><br>С первой попытки: ${first} из ${total} (${p}%).<br>${v}`;
+  }
+}
+document.getElementById('stTotal').textContent=total;
+update();
+})();
+</script>
+</body>
+</html>
