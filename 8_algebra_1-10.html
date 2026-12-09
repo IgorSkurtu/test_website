@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренажёр. Алгебра 8 класс, §1–§10 (Макарычев)</title>
+<style>
+:root{
+  --bg:#f6f4ee; --card:#fff; --ink:#1f2328; --muted:#636a73; --line:#e3ded2;
+  --acc:#1d6f78; --acc2:#e6f2f3; --ok:#1f7a3f; --okbg:#e7f5ec; --bad:#b3261e; --badbg:#fdecea;
+  --warn:#8a5a00; --warnbg:#fff5dc; --hint:#5b3fa3; --hintbg:#f1edfb;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.6 "PT Serif",Georgia,"Times New Roman",serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 80px}
+button,input{font:inherit}
+.ui,button,.bar,.tnum,.tag,.lock,.fmtnote{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1{font:700 30px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;margin:34px 0 8px}
+h2{font:700 24px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;margin:0 0 4px;color:var(--acc)}
+h3{font:700 18px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;margin:26px 0 10px}
+.sub{color:var(--muted);margin:0 0 18px}
+.bar{position:sticky;top:0;z-index:10;background:rgba(246,244,238,.95);backdrop-filter:blur(4px);
+  border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}
+.bar .in{max-width:860px;margin:0 auto;padding:0 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.prog{flex:1;min-width:160px;height:8px;background:#e5e0d4;border-radius:5px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+.reset{background:none;border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer;color:var(--muted)}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+.intro ol{margin:6px 0 0;padding-left:22px}
+.toc{columns:2;column-gap:28px;margin:8px 0 0;padding-left:20px;font-size:16px}
+.toc a{color:var(--acc);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.topic{margin-top:42px;padding-top:12px;border-top:3px solid var(--acc)}
+.chap{font:600 13px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.theory{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 22px 14px;margin-top:12px}
+.theory p{margin:10px 0}
+.rule{background:var(--acc2);border-left:4px solid var(--acc);padding:8px 14px;margin:12px 0;border-radius:0 8px 8px 0}
+.ex{background:#faf9f5;border:1px dashed #cfc8b6;padding:8px 14px;margin:12px 0;border-radius:8px}
+.warn{background:var(--warnbg);border-left:4px solid #d9a21b;padding:8px 14px;margin:12px 0;border-radius:0 8px 8px 0}
+.warn b:first-child{color:var(--warn)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.25;font-size:.96em}
+.fr>span:first-child{border-bottom:1.3px solid currentColor;padding:0 .25em 1px}
+.fr>span:last-child{padding:1px .25em 0}
+.sq{white-space:nowrap}
+.sq .ra{border-top:1.3px solid currentColor;padding:0 .12em 0 .05em;margin-left:-.02em}
+sup{font-size:.68em;line-height:0}
+.nw{white-space:nowrap}
+.sys{display:inline-flex;align-items:center;vertical-align:middle;gap:2px}
+.sys .br{font-size:2.4em;line-height:1;font-weight:200}
+.sys .rows{display:flex;flex-direction:column;line-height:1.35}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0;position:relative}
+.card.solved{border-color:#9fd3b0;box-shadow:inset 4px 0 0 var(--ok)}
+.tnum{font-size:13px;font-weight:700;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.tag{font-size:12px;font-weight:600;background:var(--warnbg);color:var(--warn);border-radius:20px;padding:1px 9px}
+.badge{font-size:12px;font-weight:700;color:var(--ok);margin-left:auto}
+.q{margin:4px 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.opt{background:#fbfaf7;border:1.5px solid #d8d2c4;border-radius:9px;padding:6px 14px;cursor:pointer;
+  font-family:"PT Serif",Georgia,serif;font-size:17px;color:var(--ink);min-height:44px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--acc)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);opacity:.75}
+.inrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.inrow input{flex:1;min-width:160px;max-width:300px;padding:8px 12px;border:1.5px solid #d8d2c4;border-radius:9px;
+  font-family:"PT Serif",Georgia,serif;font-size:18px;background:#fff}
+.inrow input:focus{outline:none;border-color:var(--acc)}
+.inrow input.right{border-color:var(--ok);background:var(--okbg)}
+.inrow input.wrong{border-color:var(--bad);background:var(--badbg)}
+.btn{border:none;border-radius:8px;padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.go{background:var(--acc);color:#fff}
+.sqrtbtn{background:#fff;border:1.5px solid var(--acc);color:var(--acc);font:700 19px "PT Serif",Georgia,serif;width:46px;padding:5px 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.hbtn{background:var(--hintbg);color:var(--hint)}
+.sbtn{background:#eef1f4;color:#33404d}
+.fmtnote{font-size:12.5px;color:var(--muted);margin-top:-2px}
+.fb{margin-top:10px;display:none;border-radius:8px;padding:9px 14px}
+.fb.ok{display:block;background:var(--okbg);border-left:4px solid var(--ok)}
+.fb.bad{display:block;background:var(--badbg);border-left:4px solid var(--bad)}
+.fb .h{font:700 14px system-ui,sans-serif;margin-bottom:2px}
+.box{display:none;margin-top:10px;border-radius:8px;padding:9px 14px}
+.box.show{display:block}
+.box.hint{background:var(--hintbg);border-left:4px solid var(--hint)}
+.box.sol{background:#f3f5f7;border-left:4px solid #5b6b7b}
+.box .h{font:700 14px system-ui,sans-serif;margin-bottom:2px}
+.checks{background:#fffdf7;border:1px solid #eadfbf;border-radius:12px;padding:4px 18px 10px;margin-top:16px}
+.checks .card{background:#fff}
+.lock{display:flex;align-items:center;gap:10px;background:#efece4;border:1px dashed #bdb5a2;border-radius:10px;
+  padding:10px 14px;color:#55503f;font-size:14.5px;margin:12px 0}
+.tasks.locked .card{filter:blur(2.5px);opacity:.45;pointer-events:none;user-select:none}
+.unlocked-msg{display:none;color:var(--ok);font:600 14.5px system-ui,sans-serif;margin:8px 0}
+.fig{display:block;margin:8px auto;max-width:100%;height:auto}
+.figrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.final{margin-top:50px;background:var(--card);border:2px solid var(--acc);border-radius:14px;padding:18px 22px}
+@media (max-width:600px){body{font-size:16px}.toc{columns:1}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+  <span id="ptext">Решено: 0 из 0</span>
+  <div class="prog"><i id="pfill"></i></div>
+  <span id="ftext"></span>
+  <button class="reset" id="reset">Сбросить прогресс</button>
+</div></div>
+<div class="wrap">
+  <h1>Алгебра 8 класс: тренажёр по §1–§10</h1>
+  <p class="sub">По учебнику Ю. Н. Макарычева и др., 2023. Рациональные дроби, квадратные корни, квадратные уравнения, дробные уравнения, системы.</p>
+  <div class="intro ui">
+    <b>Как работать с тренажёром</b>
+    <ol>
+      <li>Прочитайте теорию и разберите примеры.</li>
+      <li>Ответьте на контрольные вопросы: когда все ответы верные, откроются задания по теме.</li>
+      <li>В каждом задании есть «Подсказка» и «Подробное решение». После верного ответа появится объяснение, после неверного — подсказка, и можно попробовать снова.</li>
+      <li>Задания с пометкой <span class="tag">ловушка</span> или <span class="tag">тот же приём</span> повторяют трудные места с другой стороны. Не пропускайте их.</li>
+      <li>Если ответов несколько, пишите их через точку с запятой: <b>2; −3</b>. Десятичные дроби можно писать с запятой, знак корня вставляет кнопка <b>√</b>.</li>
+    </ol>
+    <ul class="toc" id="toc"></ul>
+  </div>
+  <div id="app"></div>
+  <div class="final ui" id="final"></div>
+</div>
+
+<script>
+/* ---------- помощники разметки ---------- */
+const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const R=x=>`<span class="sq">√<span class="ra">${x}</span></span>`;
+const SYS=(...rows)=>`<span class="sys"><span class="br">{</span><span class="rows">${rows.map(r=>`<span>${r}</span>`).join('')}</span></span>`;
+const fmt=s=>s==null?'':String(s).replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>').replace(/\^(-?\d+|[a-zA-Z])/g,'<sup>$1</sup>');
+
+/* ---------- SVG-графики ---------- */
+let figId=0;
+function plot(o){
+  const u=o.u||26,[x0,x1]=o.x,[y0,y1]=o.y,W=(x1-x0)*u,H=(y1-y0)*u;
+  const X=x=>((x-x0)*u).toFixed(1),Y=y=>((y1-y)*u).toFixed(1),id='clip'+(figId++);
+  const step=o.step||1;
+  let s=`<svg class="fig" viewBox="-14 -14 ${W+28} ${H+28}" style="width:${W+28}px" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">`;
+  s+=`<defs><clipPath id="${id}"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath>
+  <marker id="ar${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9z" fill="#333"/></marker></defs>`;
+  s+=`<rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>`;
+  for(let i=Math.ceil(x0);i<=x1;i++) s+=`<line x1="${X(i)}" y1="0" x2="${X(i)}" y2="${H}" stroke="#e4e9ee" stroke-width="1"/>`;
+  for(let j=Math.ceil(y0);j<=y1;j++) s+=`<line x1="0" y1="${Y(j)}" x2="${W}" y2="${Y(j)}" stroke="#e4e9ee" stroke-width="1"/>`;
+  s+=`<line x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}" stroke="#333" stroke-width="1.3" marker-end="url(#ar${id})"/>`;
+  s+=`<line x1="${X(0)}" y1="${H}" x2="${X(0)}" y2="0" stroke="#333" stroke-width="1.3" marker-end="url(#ar${id})"/>`;
+  s+=`<text x="${W-4}" y="${+Y(0)+16}" font-size="14" font-style="italic" text-anchor="end">x</text>`;
+  s+=`<text x="${+X(0)+8}" y="12" font-size="14" font-style="italic">y</text>`;
+  s+=`<text x="${+X(0)-4}" y="${+Y(0)+14}" font-size="11" text-anchor="end" fill="#555">0</text>`;
+  for(let i=Math.ceil(x0/step)*step;i<x1;i+=step){ if(i===0)continue;
+    s+=`<line x1="${X(i)}" y1="${+Y(0)-3}" x2="${X(i)}" y2="${+Y(0)+3}" stroke="#333"/><text x="${X(i)}" y="${+Y(0)+14}" font-size="11" text-anchor="middle" fill="#555">${i<0?'−'+(-i):i}</text>`;}
+  for(let j=Math.ceil(y0/step)*step;j<y1;j+=step){ if(j===0)continue;
+    s+=`<line x1="${+X(0)-3}" y1="${Y(j)}" x2="${+X(0)+3}" y2="${Y(j)}" stroke="#333"/><text x="${+X(0)-6}" y="${+Y(j)+4}" font-size="11" text-anchor="end" fill="#555">${j<0?'−'+(-j):j}</text>`;}
+  s+=`<g clip-path="url(#${id})" fill="none" stroke-linecap="round">`;
+  (o.f||[]).forEach(c=>{
+    const doms=c.d||[[x0,x1]];
+    doms.forEach(([a,b])=>{
+      let d='',pen=false;const N=400;
+      for(let k=0;k<=N;k++){const x=a+(b-a)*k/N,y=c.fn(x);
+        if(!isFinite(y)||y<y0-3||y>y1+3){pen=false;continue}
+        d+=(pen?'L':'M')+X(x)+','+Y(y);pen=true;}
+      s+=`<path d="${d}" stroke="${c.c||'#1d6f78'}" stroke-width="${c.w||2.4}"/>`;
+    });
+  });
+  (o.p||[]).forEach(c=>{let d='';const N=300;
+    for(let k=0;k<=N;k++){const t=c.t[0]+(c.t[1]-c.t[0])*k/N;d+=(k?'L':'M')+X(c.fx(t))+','+Y(c.fy(t));}
+    s+=`<path d="${d}" stroke="${c.c||'#1d6f78'}" stroke-width="2.4"/>`;});
+  s+=`</g>`;
+  (o.lab||[]).forEach(l=>{s+=`<text x="${X(l.x)}" y="${Y(l.y)}" font-size="14" fill="${l.c||'#1d6f78'}" font-style="italic" ${l.a?`text-anchor="${l.a}"`:''}>${l.t}</text>`});
+  (o.pts||[]).forEach(p=>{
+    s+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4.2" fill="${p.c||'#c0392b'}" stroke="#fff" stroke-width="1.2"/>`;
+    if(p.l) s+=`<text x="${+X(p.x)+(p.dx??7)}" y="${+Y(p.y)+(p.dy??-7)}" font-size="13.5" font-weight="bold" fill="${p.c||'#c0392b'}" ${p.a?`text-anchor="${p.a}"`:''}>${p.l}</text>`;
+  });
+  return s+`</svg>`;
+}
+function numline(min,max,marks,u){
+  u=u||70;const W=(max-min)*u+40,X=x=>(20+(x-min)*u).toFixed(1);
+  let s=`<svg class="fig" viewBox="0 0 ${W} 70" style="width:${W}px" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">`;
+  s+=`<line x1="6" y1="40" x2="${W-4}" y2="40" stroke="#333" stroke-width="1.4"/><path d="M${W-4},40 l-9,-4 v8z" fill="#333"/>`;
+  for(let i=min;i<=max;i++)s+=`<line x1="${X(i)}" y1="34" x2="${X(i)}" y2="46" stroke="#333" stroke-width="1.4"/><text x="${X(i)}" y="62" font-size="14" text-anchor="middle">${i}</text>`;
+  for(let i=min;i<max;i+=.1){const v=+i.toFixed(1);if(Math.abs(v-Math.round(v))<1e-6)continue;s+=`<line x1="${X(v)}" y1="37" x2="${X(v)}" y2="43" stroke="#999"/>`}
+  marks.forEach(m=>{s+=`<circle cx="${X(m.x)}" cy="40" r="5" fill="#c0392b"/><text x="${X(m.x)}" y="24" font-size="15" font-weight="bold" fill="#c0392b" text-anchor="middle" font-family="system-ui,sans-serif">${m.l}</text>`});
+  return s+'</svg>';
+}
+const FIG_SQUARE=`<svg class="fig" viewBox="0 0 220 170" style="width:220px" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+<rect x="50" y="20" width="120" height="120" fill="#e6f2f3" stroke="#1d6f78" stroke-width="2.5"/>
+<text x="110" y="86" font-size="18" text-anchor="middle">S = 2 м²</text>
+<text x="110" y="162" font-size="18" text-anchor="middle" fill="#c0392b" font-weight="bold">a = ?</text>
+<text x="34" y="86" font-size="18" text-anchor="middle" fill="#c0392b" font-weight="bold">a</text></svg>`;
+const FIG_RECT=`<svg class="fig" viewBox="0 0 300 170" style="width:300px" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+<rect x="40" y="20" width="220" height="110" fill="#e6f2f3" stroke="#1d6f78" stroke-width="2.5"/>
+<text x="150" y="82" font-size="18" text-anchor="middle">S = 40 см²</text>
+<text x="150" y="155" font-size="18" text-anchor="middle" font-style="italic">x + 3</text>
+<text x="24" y="81" font-size="18" text-anchor="middle" font-style="italic">x</text></svg>`;
+
+/* ---------- данные ---------- */
+const TOPICS=[
+/* ===================== §1 ===================== */
+{ch:'Глава I. Рациональные дроби',title:'§1. Рациональные дроби и их свойства',
+theory:`
+<p><b>Целые выражения</b> не содержат деления на выражение с переменной: 7a^2b, (x − y)(x^2 + y^2), ${F('a + 5','8')}.
+<b>Дробные выражения</b> такое деление содержат: ${F('5','a')}, ${F('x + y','x − y')}. Вместе их называют <b>рациональными выражениями</b>.
+Дробь, у которой числитель и знаменатель — многочлены, называют <b>рациональной (алгебраической) дробью</b>.</p>
+<div class="rule"><b>Допустимые значения переменной</b> — те, при которых знаменатель не равен нулю. Числитель на допустимые значения не влияет.</div>
+<div class="ex"><b>Пример 1.</b> Допустимые значения в дроби ${F('5','a(a − 9)')}.<br>
+Нужно a(a − 9) ≠ 0. Произведение не равно нулю, когда каждый множитель не равен нулю: a ≠ 0 и a ≠ 9.<br>
+<b>Ответ:</b> все числа, кроме 0 и 9.</div>
+<div class="rule"><b>Дробь равна нулю</b> ⇔ числитель равен нулю <b>и</b> знаменатель не равен нулю.</div>
+<div class="ex"><b>Пример 2.</b> При каком x дробь ${F('(x − 2)^2 − 25','2x + 6')} равна нулю?<br>
+Числитель: (x − 2)^2 = 25 ⇒ x − 2 = 5 или x − 2 = −5 ⇒ x = 7 или x = −3.<br>
+Знаменатель: 2x + 6 = 0 при x = −3. Это значение <b>исключаем</b>.<br><b>Ответ:</b> x = 7.</div>
+<div class="rule"><b>Основное свойство дроби:</b> ${F('a','b')} = ${F('ac','bc')}, где b ≠ 0, c ≠ 0.
+Отсюда <b>сокращение</b>: разложите числитель и знаменатель на множители и разделите их на общий множитель.</div>
+<div class="ex"><b>Пример 3.</b> ${F('a^2 − 9','a^2 + 3a')} = ${F('(a − 3)(a + 3)','a(a + 3)')} = ${F('a − 3','a')}.</div>
+<div class="warn"><b>Ловушка 1.</b> Сокращать можно только <b>множители</b>, а не слагаемые: ${F('a + 3','3')} ≠ a, ${F('x^2 + 2','x')} ≠ x + 2.</div>
+<div class="warn"><b>Ловушка 2: смена знака.</b> b − a = −(a − b). Поэтому ${F('b − a','a − b')} = −1, а −${F('a','b')} = ${F('−a','b')} = ${F('a','−b')}.
+Квадрат знак «съедает»: (a − b)^2 = (b − a)^2.</div>`,
+checks:[
+ {q:`Дробь ${F('A','B')} равна нулю, когда:`,opts:['A = 0','A = 0 и B ≠ 0','B = 0','A = B'],ans:1,
+  hint:'На нуль делить нельзя, поэтому знаменатель обязан быть ненулевым. Одного условия на числитель мало.'},
+ {q:'Какую дробь можно сократить на (x + 2)?',opts:[F('x + 2','x + 5'),F('x^2 + 2','x'),F('3(x + 2)','x(x + 2)'),F('x + 2','2')],ans:2,
+  hint:'Сокращают только общий <b>множитель</b> числителя и знаменателя. Найдите дробь, где (x + 2) стоит множителем и сверху, и снизу.'},
+ {q:`Чему равна дробь ${F('a − b','b − a')} (при a ≠ b)?`,opts:['1','−1','0','a − b'],ans:1,
+  hint:'Вынесите минус из знаменателя: b − a = −(a − b).'}
+],
+tasks:[
+ {q:`Найдите допустимые значения переменной в выражении ${F('x + 5','x(x − 4)')}.`,type:'mc',
+  opts:['все числа, кроме −5','все числа, кроме 0 и 4','все числа, кроме −5, 0 и 4','все числа, кроме 4'],ans:1,
+  hint:'Смотрите только на знаменатель. Когда произведение x(x − 4) равно нулю?',
+  sol:'Нужно x(x − 4) ≠ 0 ⇔ x ≠ 0 и x − 4 ≠ 0 ⇔ x ≠ 0 и x ≠ 4.<br>При x = −5 дробь просто равна нулю, и это допустимо. Числитель на допустимые значения не влияет.<br><b>Ответ:</b> все числа, кроме 0 и 4.'},
+ {q:`Найдите область определения функции y = ${F('2x + 3','x^2 − 9')}.`,type:'mc',tag:'тот же приём',
+  opts:['все числа, кроме 3','все числа, кроме −1,5','все числа, кроме 3 и −3','все числа'],ans:2,
+  hint:'Область определения дробной функции — все x, при которых знаменатель не равен нулю. У уравнения x² = 9 два корня.',
+  sol:'x^2 − 9 ≠ 0 ⇒ x^2 ≠ 9 ⇒ x ≠ 3 и x ≠ −3.<br>Частая ошибка — забыть корень −3.<br><b>Ответ:</b> все числа, кроме 3 и −3.'},
+ {q:`При каком значении x значение дроби ${F('x^2 − 9','x + 3')} равно нулю?`,type:'in',ans:['3'],tag:'ловушка',
+  hint:'Числитель равен нулю при x = 3 и x = −3. Проверьте, не обращается ли при каком-то из них в нуль знаменатель.',
+  sol:'Числитель: x^2 − 9 = 0 ⇒ x = 3 или x = −3.<br>Знаменатель: x + 3 = 0 при x = −3, это значение недопустимо.<br><b>Ответ:</b> x = 3.'},
+ {q:`При каком значении x равна нулю дробь ${F('x(x + 3)','2x + 6')}?`,type:'in',ans:['0'],tag:'тот же приём',
+  hint:'Дробь = 0 ⇔ числитель = 0 и знаменатель ≠ 0. Найдите оба корня числителя и подставьте каждый в знаменатель.',
+  sol:'Числитель: x(x + 3) = 0 ⇒ x = 0 или x = −3.<br>Знаменатель: 2x + 6 = 0 ⇒ x = −3, это значение исключаем.<br><b>Ответ:</b> x = 0.'},
+ {q:`Сократите дробь ${F('12a^3b','18ab^2')}.`,type:'mc',
+  opts:[F('2a^3','3b'),F('2a^2b','3'),F('2a^2','3b'),F('a^2','b')],ans:2,
+  hint:'Сократите отдельно числа (на НОД), отдельно степени a и отдельно степени b.',
+  sol:'Числа: 12 : 6 = 2, 18 : 6 = 3.<br>a^3 : a = a^2 (остаётся в числителе).<br>b : b^2 ⇒ в знаменателе остаётся b.<br><b>Ответ:</b> '+F('2a^2','3b')+'.'},
+ {q:`Сократите дробь ${F('x^2 − 16','x^2 + 4x')}.`,type:'mc',
+  opts:[F('x − 4','x'),F('−16','4x'),F('x + 4','x'),F('x − 4','4')],ans:0,
+  hint:'Разложите числитель по формуле разности квадратов, а в знаменателе вынесите x за скобку.',
+  sol:F('x^2 − 16','x^2 + 4x')+' = '+F('(x − 4)(x + 4)','x(x + 4)')+' = '+F('x − 4','x')+'.<br>Вариант '+F('−16','4x')+' получается, если «сократить» слагаемые x², а так делать нельзя.'},
+ {q:`Сократите дробь ${F('3a − 3b','b^2 − a^2')}.`,type:'mc',tag:'ловушка: знак',
+  opts:[F('3','a + b'),F('3','b − a'),'−'+F('3','a + b'),F('3','a − b')],ans:2,
+  hint:'Числитель равен 3(a − b), знаменатель равен (b − a)(b + a). Заметьте, что b − a = −(a − b).',
+  sol:F('3a − 3b','b^2 − a^2')+' = '+F('3(a − b)','(b − a)(b + a)')+' = '+F('3(a − b)','−(a − b)(a + b)')+' = −'+F('3','a + b')+'.'},
+ {q:'Какое равенство верно при всех допустимых значениях переменных?',type:'mc',tag:'тот же приём',
+  opts:[F('x − y','5')+' = '+F('y − x','5'),F('x − y','y − x')+' = 1','−'+F('a − b','c')+' = '+F('b − a','c'),F('(a − b)^2','(b − a)^2')+' = −1'],ans:2,
+  hint:'Минус перед дробью можно «внести» в числитель: −(a − b) = ?',
+  sol:'−(a − b) = −a + b = b − a, поэтому −'+F('a − b','c')+' = '+F('b − a','c')+'. Верно.<br>Остальные неверны: x − y и y − x — противоположные числа, поэтому их частное равно −1, а не 1. При этом (a − b)^2 = (b − a)^2, и третья дробь равна 1.'}
+]},
+/* ===================== §2 ===================== */
+{ch:'Глава I. Рациональные дроби',title:'§2. Сумма и разность дробей',
+theory:`
+<div class="rule"><b>Одинаковые знаменатели:</b> ${F('a','c')} ± ${F('b','c')} = ${F('a ± b','c')}. Числители складывают (вычитают), знаменатель оставляют.</div>
+<div class="ex"><b>Пример 1.</b> ${F('3x','x − 2')} − ${F('6','x − 2')} = ${F('3x − 6','x − 2')} = ${F('3(x − 2)','x − 2')} = 3. Результат всегда пробуйте сократить.</div>
+<div class="warn"><b>Ловушка: минус перед дробью</b> относится ко <b>всему</b> числителю. Берите его в скобки:
+${F('a','c')} − ${F('b − 1','c')} = ${F('a − (b − 1)','c')} = ${F('a − b + 1','c')}.</div>
+<div class="rule"><b>Разные знаменатели:</b> приведите дроби к общему знаменателю. Для этого разложите знаменатели на множители, составьте общий знаменатель и найдите дополнительные множители.</div>
+<div class="ex"><b>Пример 2.</b> ${F('1','2a')} + ${F('1','3a')} = ${F('3','6a')} + ${F('2','6a')} = ${F('5','6a')}.</div>
+<div class="ex"><b>Пример 3.</b> ${F('1','x − 3')} − ${F('1','x + 3')} = ${F('(x + 3) − (x − 3)','(x − 3)(x + 3)')} = ${F('6','x^2 − 9')}.</div>
+<div class="ex"><b>Пример 4.</b> Знаменатели a − b и b − a: поменяйте знак у одного из них.
+${F('a','a − b')} + ${F('b','b − a')} = ${F('a','a − b')} − ${F('b','a − b')} = ${F('a − b','a − b')} = 1.</div>
+<div class="rule">Целое выражение — это дробь со знаменателем 1: x − ${F('1','x')} = ${F('x^2','x')} − ${F('1','x')} = ${F('x^2 − 1','x')}.</div>`,
+checks:[
+ {q:'Как сложить дроби с одинаковыми знаменателями?',opts:['сложить числители и сложить знаменатели','сложить числители, знаменатель оставить тем же','перемножить числители','сложить только знаменатели'],ans:1,
+  hint:'Вспомните обыкновенные дроби: 1/7 + 3/7 = 4/7, а не 4/14.'},
+ {q:`Чему равно ${F('a','c')} − ${F('b + 2','c')}?`,opts:[F('a − b + 2','c'),F('a − b − 2','c'),F('a + b + 2','c'),F('a − b − 2','2c')],ans:1,
+  hint:'Возьмите вычитаемый числитель в скобки: a − (b + 2). Минус меняет знак <b>каждого</b> слагаемого в скобках.'},
+ {q:`Какой общий знаменатель удобнее всего взять для дробей ${F('1','x − 2')} и ${F('1','x^2 − 4')}?`,opts:['(x − 2)(x^2 − 4)','x^2 − 4','x − 2','(x − 2)^2'],ans:1,
+  hint:'Разложите: x² − 4 = (x − 2)(x + 2). Этот знаменатель уже делится на x − 2.'}
+],
+tasks:[
+ {q:`Выполните вычитание: ${F('5a','a − 3')} − ${F('15','a − 3')}.`,type:'in',ans:['5'],
+  hint:'Знаменатели одинаковые. Вычтите числители, затем вынесите общий множитель и сократите.',
+  sol:F('5a − 15','a − 3')+' = '+F('5(a − 3)','a − 3')+' = 5.<br><b>Ответ:</b> 5.'},
+ {q:`Упростите: ${F('m^2','m − n')} + ${F('n^2','n − m')}.`,type:'mc',tag:'ловушка: знак',
+  opts:['m − n','m + n',F('m^2 + n^2','m − n'),'1'],ans:1,
+  hint:'Знаменатели отличаются только знаком: n − m = −(m − n). Перенесите этот минус к дроби.',
+  sol:F('m^2','m − n')+' + '+F('n^2','n − m')+' = '+F('m^2','m − n')+' − '+F('n^2','m − n')+' = '+F('m^2 − n^2','m − n')+' = '+F('(m − n)(m + n)','m − n')+' = m + n.'},
+ {q:`Выполните сложение: ${F('2','x + 1')} + ${F('3','x − 1')}.`,type:'mc',
+  opts:[F('5','2x'),F('5x + 1','x^2 − 1'),F('5x − 1','x^2 − 1'),F('5','x^2 − 1')],ans:1,
+  hint:'Общий знаменатель (x + 1)(x − 1) = x² − 1. Дополнительный множитель к первой дроби x − 1, ко второй x + 1.',
+  sol:F('2(x − 1) + 3(x + 1)','(x + 1)(x − 1)')+' = '+F('2x − 2 + 3x + 3','x^2 − 1')+' = '+F('5x + 1','x^2 − 1')+'.<br>Складывать числители и знаменатели «напрямую» (ответ '+F('5','2x')+') нельзя.'},
+ {q:`Упростите: ${F('2','x^2 − 4')} − ${F('1','x − 2')}.`,type:'mc',tag:'тот же приём: минус перед дробью',
+  opts:[F('1','x + 2'),F('x','x^2 − 4'),'−'+F('x','x^2 − 4'),F('4 − x','x^2 − 4')],ans:2,
+  hint:'Общий знаменатель x² − 4 = (x − 2)(x + 2). Дополнительный множитель ко второй дроби x + 2. Не забудьте скобки после минуса.',
+  sol:F('2 − (x + 2)','x^2 − 4')+' = '+F('2 − x − 2','x^2 − 4')+' = '+F('−x','x^2 − 4')+' = −'+F('x','x^2 − 4')+'.<br>Если забыть скобки, получится 2 − x + 2 = 4 − x. Это ошибка.'},
+ {q:`Упростите выражение и найдите его значение при m = −2,5: ${F('m^2','m − 3')} − ${F('9','m − 3')}.`,type:'in',ans:['0.5','1/2'],
+  hint:'Сначала упростите: числитель m² − 9 — это разность квадратов. Подставлять число лучше в уже упрощённое выражение.',
+  sol:F('m^2 − 9','m − 3')+' = '+F('(m − 3)(m + 3)','m − 3')+' = m + 3.<br>При m = −2,5: −2,5 + 3 = 0,5.<br><b>Ответ:</b> 0,5.'},
+ {q:`Упростите: x − ${F('x^2','x + 1')}.`,type:'mc',
+  opts:[F('x − x^2','x + 1'),F('x','x + 1'),F('−x^2','x + 1'),'x'],ans:1,
+  hint:'Запишите x как дробь со знаменателем x + 1: x = '+F('x(x + 1)','x + 1')+'.',
+  sol:F('x(x + 1) − x^2','x + 1')+' = '+F('x^2 + x − x^2','x + 1')+' = '+F('x','x + 1')+'.'}
+]},
+/* ===================== §3 ===================== */
+{ch:'Глава I. Рациональные дроби',title:'§3. Произведение и частное дробей. Функция y = k/x',
+theory:`
+<div class="rule"><b>Умножение:</b> ${F('a','b')} · ${F('c','d')} = ${F('ac','bd')}.&nbsp;&nbsp;
+<b>Степень:</b> (${F('a','b')})^n = ${F('a^n','b^n')}.&nbsp;&nbsp;
+<b>Деление:</b> ${F('a','b')} : ${F('c','d')} = ${F('a','b')} · ${F('d','c')} = ${F('ad','bc')}.</div>
+<div class="ex"><b>Пример 1.</b> ${F('a^2 − b^2','4a')} · ${F('8a^2','a + b')} = ${F('(a − b)(a + b) · 8a^2','4a(a + b)')} = 2a(a − b). Раскладывайте на множители <b>до</b> умножения, тогда удобно сокращать.</div>
+<div class="ex"><b>Пример 2.</b> ${F('x^2','5y')} : ${F('x','10y^2')} = ${F('x^2','5y')} · ${F('10y^2','x')} = 2xy.</div>
+<div class="warn"><b>Ловушка: знак в степени.</b> Чётная степень даёт плюс, нечётная сохраняет минус:<br>
+(−${F('2x','y')})^2 = ${F('4x^2','y^2')}, &nbsp; (−${F('2x','y')})^3 = −${F('8x^3','y^3')}. Каждый множитель возводится в степень: (b^2)^3 = b^6.</div>
+<div class="rule"><b>Преобразование выражений:</b> соблюдайте порядок действий. Сначала скобки, затем умножение и деление, затем сложение и вычитание.</div>
+<div class="ex"><b>Пример 3.</b> (1 − ${F('1','a')}) · ${F('a','a − 1')} = ${F('a − 1','a')} · ${F('a','a − 1')} = 1.</div>
+<div class="rule"><b>Обратная пропорциональность</b> — функция y = ${F('k','x')}, где k ≠ 0. Область определения: x ≠ 0. График — <b>гипербола</b> из двух ветвей.<br>
+• k &gt; 0 — ветви в I и III четвертях;<br>• k &lt; 0 — ветви во II и IV четвертях.<br>
+Для любой точки графика <b>k = x · y</b>. Так k находят по одной точке.</div>
+<div class="figrow">${plot({x:[-7,7],y:[-7,7],u:20,f:[{fn:x=>6/x,d:[[-7,-0.05],[0.05,7]]}],lab:[{x:2.2,y:5.2,t:'y = 6/x'}],pts:[{x:2,y:3,l:'(2; 3)'}]})}
+${plot({x:[-7,7],y:[-7,7],u:20,f:[{fn:x=>-6/x,d:[[-7,-0.05],[0.05,7]],c:'#8e44ad'}],lab:[{x:1,y:5.2,t:'y = −6/x',c:'#8e44ad'}],pts:[{x:-2,y:3,l:'(−2; 3)',a:'end',dx:-7}]})}</div>
+<p style="text-align:center;font-size:15px;color:#555">Слева k = 2 · 3 = 6 &gt; 0, справа k = (−2) · 3 = −6 &lt; 0.</p>`,
+checks:[
+ {q:'Как разделить дробь на дробь?',opts:['разделить числитель на числитель, знаменатель на знаменатель','умножить первую дробь на дробь, обратную второй','умножить первую дробь на вторую','перевернуть первую дробь'],ans:1,
+  hint:'Деление заменяют умножением на «перевёрнутую» дробь-делитель.'},
+ {q:`Чему равно (−${F('a','b')})^3?`,opts:[F('a^3','b^3'),'−'+F('a^3','b^3'),F('−a^3','−b^3'),'−'+F('3a','3b')],ans:1,
+  hint:'Нечётная степень сохраняет знак минус. Обратите внимание: '+F('−a^3','−b^3')+' = '+F('a^3','b^3')+'.'},
+ {q:'В каких координатных четвертях расположен график y = k/x при k &lt; 0?',opts:['I и III','II и IV','I и II','III и IV'],ans:1,
+  hint:'При k &lt; 0 и x &gt; 0 получаем y &lt; 0. Это IV четверть. Вторая ветвь симметрична ей относительно начала координат.'}
+],
+tasks:[
+ {q:`Выполните умножение: ${F('3x^2','y')} · ${F('y^2','6x')}.`,type:'mc',
+  opts:[F('x^2y^2','2'),F('xy','2'),'2xy',F('x','2y')],ans:1,
+  hint:'Перемножьте числители и знаменатели, затем сократите числа и одинаковые буквы.',
+  sol:F('3x^2 · y^2','y · 6x')+' = '+F('3x^2y^2','6xy')+' = '+F('xy','2')+'.'},
+ {q:`Возведите в степень: (${F('−2a','b^2')})^3.`,type:'mc',tag:'ловушка: знак',
+  opts:[F('8a^3','b^6'),'−'+F('6a^3','b^6'),'−'+F('8a^3','b^5'),'−'+F('8a^3','b^6')],ans:3,
+  hint:'Чему равно (−2)³? При возведении степени в степень показатели перемножаются: (b²)³ = b<sup>2·3</sup>.',
+  sol:'(−2a)^3 = (−2)^3 · a^3 = −8a^3; (b^2)^3 = b^6.<br><b>Ответ:</b> −'+F('8a^3','b^6')+'.'},
+ {q:`Возведите в степень: (−${F('3x^2','y')})^2.`,type:'mc',tag:'тот же приём',
+  opts:['−'+F('9x^4','y^2'),F('9x^4','y^2'),F('6x^4','y^2'),F('9x^2','y^2')],ans:1,
+  hint:'Степень чётная. Что станет с минусом? И чему равно (x²)²?',
+  sol:'Чётная степень убирает минус: (−A)^2 = A^2.<br>(3x^2)^2 = 9x^4, y^2 остаётся.<br><b>Ответ:</b> '+F('9x^4','y^2')+'.'},
+ {q:`Выполните деление: ${F('a^2 − 4','3a')} : ${F('a + 2','6a^2')}.`,type:'mc',
+  opts:[F('a − 2','2a'),'2a(a − 2)',F('a − 2','18a^3'),'2(a − 2)'],ans:1,
+  hint:'Замените деление умножением на '+F('6a^2','a + 2')+' и разложите a² − 4.',
+  sol:F('(a − 2)(a + 2)','3a')+' · '+F('6a^2','a + 2')+' = '+F('(a − 2) · 6a^2','3a')+' = 2a(a − 2).'},
+ {q:`Упростите выражение: (1 + ${F('1','x')}) : ${F('x + 1','x^2')}.`,type:'in',ans:['x'],
+  ph:'например: 2x',
+  hint:'Сначала выполните действие в скобках: 1 + '+F('1','x')+' = '+F('x + 1','x')+'. Затем разделите.',
+  sol:'1 + '+F('1','x')+' = '+F('x + 1','x')+'.<br>'+F('x + 1','x')+' · '+F('x^2','x + 1')+' = '+F('x^2','x')+' = x.<br><b>Ответ:</b> x.'},
+ {q:'На рисунке изображён график функции y = k/x. Найдите k.',type:'in',ans:['-6'],
+  fig:plot({x:[-7,7],y:[-7,7],u:22,f:[{fn:x=>-6/x,d:[[-7,-0.05],[0.05,7]]}],pts:[{x:2,y:-3,l:'A',dy:16}]}),
+  hint:'Найдите по клеткам координаты точки A и перемножьте их: k = x · y.',
+  sol:'Точка A(2; −3) лежит на графике. Значит, −3 = '+F('k','2')+', откуда k = 2 · (−3) = −6.<br>Проверка: ветви во II и IV четвертях, так и должно быть при k &lt; 0.<br><b>Ответ:</b> −6.'},
+ {q:'Какой формулой задана функция, график которой изображён на рисунке?',type:'mc',
+  fig:plot({x:[-5,5],y:[-5,5],u:26,f:[{fn:x=>4/x,d:[[-5,-0.05],[0.05,5]]}],pts:[{x:1,y:4},{x:2,y:2},{x:4,y:1}]}),
+  opts:['y = −'+F('4','x'),'y = 4x','y = '+F('4','x'),'y = '+F('x','4')],ans:2,
+  hint:'Это гипербола, значит, вид y = k/x. Ветви в I и III четвертях, поэтому k &gt; 0. Возьмите отмеченную точку и найдите k = x · y.',
+  sol:'По точке (1; 4): k = 1 · 4 = 4. По точке (2; 2): k = 4. Совпадает.<br>y = 4x — прямая, y = x/4 — тоже прямая, а у y = −4/x ветви во II и IV четвертях.<br><b>Ответ:</b> y = '+F('4','x')+'.'},
+ {q:'Принадлежит ли графику функции y = −'+F('8','x')+' точка A(−4; 2)?',type:'mc',
+  opts:['Да','Нет'],ans:0,
+  hint:'Подставьте x = −4 в формулу и сравните результат с y = 2.',
+  sol:'y = −'+F('8','−4')+' = 2. Получили ординату точки A.<br>Ещё быстрее: x · y = (−4) · 2 = −8 = k.<br><b>Ответ:</b> да.'},
+ {q:'График обратной пропорциональности y = k/x проходит через точку (−3; −5). Найдите k.',type:'in',ans:['15'],tag:'тот же приём: k = xy',
+  hint:'Для любой точки гиперболы k = x · y.',
+  sol:'k = (−3) · (−5) = 15. Минус на минус даёт плюс, поэтому ветви в I и III четвертях.<br><b>Ответ:</b> 15.'}
+]},
+/* ===================== §4 ===================== */
+{ch:'Глава II. Квадратные корни',title:'§4. Арифметический квадратный корень',
+theory:`
+<p><b>Действительные числа</b> = рациональные + иррациональные. <b>Рациональные</b> записываются как ${F('m','n')} (m — целое, n — натуральное). Это конечные или бесконечные <b>периодические</b> десятичные дроби, например 0,5 и 0,(3). <b>Иррациональные</b> — бесконечные <b>непериодические</b> дроби: ${R('2')} = 1,4142…, π = 3,1415…</p>
+<div class="rule"><b>Арифметический квадратный корень</b> из числа a — это <b>неотрицательное</b> число, квадрат которого равен a.<br>
+${R('a')} имеет смысл только при a ≥ 0, причём ${R('a')} ≥ 0 и (${R('a')})^2 = a.</div>
+<div class="ex"><b>Пример 1.</b> ${R('49')} = 7, потому что 7 ≥ 0 и 7^2 = 49. Ответ «±7» неверен: арифметический корень отрицательным не бывает.
+${R('0,09')} = 0,3. Выражение ${R('−16')} не имеет смысла.</div>
+<div class="rule"><b>Уравнение x^2 = a:</b><br>• a &gt; 0 — два корня: x = ${R('a')} и x = −${R('a')};<br>• a = 0 — один корень x = 0;<br>• a &lt; 0 — корней нет.</div>
+<div class="ex"><b>Пример 2.</b> x^2 = 5 ⇒ x = ±${R('5')}. &nbsp; x^2 = −4 — корней нет. Квадрат не бывает отрицательным.</div>
+<div class="ex"><b>Пример 3. Оценка корня.</b> 6^2 = 36 &lt; 40 &lt; 49 = 7^2, значит, 6 &lt; ${R('40')} &lt; 7. Точнее: 6,3^2 = 39,69 и 6,4^2 = 40,96, поэтому ${R('40')} ≈ 6,3.</div>
+<div class="rule"><b>Функция y = ${R('x')}:</b> определена при x ≥ 0, принимает значения y ≥ 0, возрастает. График — ветвь параболы, проходит через (0; 0), (1; 1), (4; 2), (9; 3).</div>
+${plot({x:[-1,10],y:[-1,4],u:28,f:[{fn:x=>x<0?NaN:Math.sqrt(x),d:[[0,10]]}],pts:[{x:0,y:0},{x:1,y:1,l:'(1; 1)',dy:-8},{x:4,y:2,l:'(4; 2)',dy:-8},{x:9,y:3,l:'(9; 3)',dy:-8,a:'middle',dx:0}],lab:[{x:6,y:1.8,t:'y = √x'}]})}`,
+checks:[
+ {q:'При каких a имеет смысл выражение √a?',opts:['при любых a','при a ≥ 0','при a &gt; 0','при a ≠ 0'],ans:1,
+  hint:'Квадрат любого числа неотрицателен, поэтому корень из отрицательного числа не существует. А √0 = 0 существует.'},
+ {q:'Сколько корней имеет уравнение x² = a при a &gt; 0?',opts:['ни одного','один','два','бесконечно много'],ans:2,
+  hint:'Например, x² = 9: подходит x = 3 и ещё одно число.'},
+ {q:'Чему равен √49?',opts:['7 и −7','7','−7','24,5'],ans:1,
+  hint:'Арифметический корень по определению <b>неотрицателен</b>.'}
+],
+tasks:[
+ {q:'Какое из чисел является иррациональным?',type:'mc',
+  opts:[R('16'),'0,(3)',R('7'),'−'+F('2','3')],ans:2,
+  hint:'Иррациональное число нельзя записать в виде дроби m/n. Квадратом какого целого числа является 16? А 7?',
+  sol:R('16')+' = 4 — рациональное. 0,(3) = 1/3 — периодическая дробь, рациональное. −2/3 — рациональное.<br>Число 7 не является квадратом рационального числа, поэтому '+R('7')+' иррационально.'},
+ {q:'Вычислите: '+R('0,49')+'.',type:'in',ans:['0.7'],
+  hint:'Какое неотрицательное число в квадрате даёт 0,49? Подумайте о 49 и о количестве знаков после запятой.',
+  sol:'0,7^2 = 0,49 и 0,7 ≥ 0, значит, '+R('0,49')+' = 0,7.'},
+ {q:'Решите уравнение x² = 25. Если корней несколько, запишите их через «;».',type:'in',ans:['5;-5'],
+  hint:'При a &gt; 0 уравнение x² = a имеет два корня, противоположных друг другу.',
+  sol:'x^2 = 25 ⇒ x = '+R('25')+' = 5 или x = −'+R('25')+' = −5.<br>Частая ошибка — потерять корень −5: (−5)² тоже равно 25.<br><b>Ответ:</b> 5; −5.'},
+ {q:'Решите уравнение x² = 7. Используйте кнопку √.',type:'in',ans:['√7;-√7'],sqrt:true,tag:'тот же приём',
+  hint:'Корень из 7 не извлекается нацело. Запишите ответ с помощью знака корня, и корней по-прежнему два.',
+  sol:'x = '+R('7')+' или x = −'+R('7')+'.<br><b>Ответ:</b> √7; −√7.'},
+ {q:'Решите уравнение x² = −9.',type:'mc',tag:'ловушка',
+  opts:['x = 3 и x = −3','x = −3','корней нет','x = 3'],ans:2,
+  hint:'Может ли квадрат числа быть отрицательным?',
+  sol:'x^2 ≥ 0 при любом x, поэтому равенство x^2 = −9 невозможно.<br>Проверка: 3^2 = 9 и (−3)^2 = 9, но не −9.<br><b>Ответ:</b> корней нет.'},
+ {q:'Какая из отмеченных точек координатной прямой соответствует числу '+R('40')+'?',type:'mc',
+  fig:numline(5,8,[{x:5.4,l:'A'},{x:6.3,l:'B'},{x:6.8,l:'C'},{x:7.3,l:'D'}],90),
+  opts:['A','B','C','D'],ans:1,
+  hint:'Найдите соседние квадраты: 36 &lt; 40 &lt; 49. Затем сравните 40 с 6,5² = 42,25.',
+  sol:'6^2 = 36 &lt; 40 &lt; 49 = 7^2 ⇒ 6 &lt; '+R('40')+' &lt; 7. Остаются точки B и C.<br>6,5^2 = 42,25 &gt; 40 ⇒ '+R('40')+' &lt; 6,5. Подходит B (≈ 6,3).<br>Проверка: 6,3^2 = 39,69 ≈ 40.'},
+ {q:'Площадь квадрата равна 2 м². Найдите длину его стороны (в метрах). Используйте кнопку √.',type:'in',ans:['√2'],sqrt:true,
+  fig:FIG_SQUARE,
+  hint:'Площадь квадрата S = a². Какое положительное число в квадрате даёт 2?',
+  sol:'a^2 = 2, a &gt; 0 (длина отрицательной не бывает) ⇒ a = '+R('2')+' ≈ 1,41 м.<br>Корень −√2 отбрасываем по смыслу задачи.'},
+ {q:'Какая из точек принадлежит графику функции y = '+R('x')+'?',type:'mc',
+  fig:plot({x:[-1,17],y:[-1,5],u:18,step:2,f:[{fn:x=>x<0?NaN:Math.sqrt(x),d:[[0,17]]}],lab:[{x:10,y:2.4,t:'y = √x'}]}),
+  opts:['(16; −4)','(−4; 2)','(16; 4)','(4; 16)'],ans:2,
+  hint:'Подставьте абсциссу в формулу: y = √x. Помните, что √x ≥ 0 и x ≥ 0.',
+  sol:R('16')+' = 4, поэтому точка (16; 4) лежит на графике.<br>(16; −4): ордината отрицательна, а √x ≥ 0. (−4; 2): x &lt; 0 не входит в область определения. (4; 16): '+R('4')+' = 2 ≠ 16.'},
+ {q:'Решите уравнение '+R('x')+' = −2.',type:'mc',tag:'тот же приём',
+  opts:['x = 4','x = −4','x = ±4','корней нет'],ans:3,
+  hint:'Какие значения может принимать арифметический квадратный корень?',
+  sol:R('x')+' ≥ 0 при всех допустимых x, поэтому равенство с отрицательным числом невозможно.<br>x = 4 не подходит: '+R('4')+' = 2, а не −2.<br><b>Ответ:</b> корней нет.'}
+]},
+/* ===================== §5 ===================== */
+{ch:'Глава II. Квадратные корни',title:'§5. Свойства арифметического квадратного корня',
+theory:`
+<div class="rule"><b>Корень из произведения:</b> ${R('ab')} = ${R('a')} · ${R('b')} (a ≥ 0, b ≥ 0).<br>
+<b>Корень из дроби:</b> ${R(F('a','b'))} = ${F(R('a'),R('b'))} (a ≥ 0, b &gt; 0).<br>
+Эти равенства работают в обе стороны: ${R('a')} · ${R('b')} = ${R('ab')}, ${F(R('a'),R('b'))} = ${R(F('a','b'))}.</div>
+<div class="ex"><b>Пример 1.</b> ${R('9 · 64')} = 3 · 8 = 24; &nbsp; ${R('2')} · ${R('32')} = ${R('64')} = 8; &nbsp; ${F(R('98'),R('2'))} = ${R('49')} = 7; &nbsp; ${R(F('25','36'))} = ${F('5','6')}.</div>
+<div class="warn"><b>Ловушка 1.</b> Для суммы такого свойства <b>нет</b>: ${R('9 + 16')} = ${R('25')} = 5, а ${R('9')} + ${R('16')} = 7.</div>
+<div class="warn"><b>Ловушка 2.</b> Смешанное число сначала переведите в неправильную дробь: ${R('2'+F('1','4'))} = ${R(F('9','4'))} = ${F('3','2')}.</div>
+<div class="rule"><b>Корень из квадрата:</b> ${R('a^2')} = |a| при любом a. Если a ≥ 0, то ${R('a^2')} = a, а если a &lt; 0, то ${R('a^2')} = −a.</div>
+<div class="ex"><b>Пример 2.</b> ${R('(−5)^2')} = |−5| = 5 (не −5!). &nbsp; При x &lt; 0: ${R('x^2')} = |x| = −x. Например, при x = −3 получаем 3 = −(−3).</div>
+<div class="ex"><b>Пример 3.</b> ${R('a^4')} = a^2 (модуль не нужен: a² ≥ 0). &nbsp; ${R('a^6')} = |a^3|; при a &lt; 0 это −a^3.</div>
+<div class="ex"><b>Пример 4.</b> ${R('(1 − '+R('2')+')^2')} = |1 − ${R('2')}| = ${R('2')} − 1, потому что ${R('2')} ≈ 1,41 &gt; 1.</div>`,
+checks:[
+ {q:'Чему равен √(a²) при любом a?',opts:['a','−a','|a|','a²'],ans:2,
+  hint:'Проверьте на a = −3: √((−3)²) = √9 = 3. Каким выражением от a это записывается?'},
+ {q:'Чему равен √(16 · 25)?',opts:['41','20','400','√41'],ans:1,
+  hint:'Корень из произведения равен произведению корней.'},
+ {q:'Верно ли равенство √(a + b) = √a + √b?',opts:['верно всегда','в общем случае неверно'],ans:1,
+  hint:'Проверьте на a = 9, b = 16.'}
+],
+tasks:[
+ {q:'Вычислите: '+R('0,04 · 81')+'.',type:'in',ans:['1.8'],
+  hint:'Извлеките корень из каждого множителя отдельно.',
+  sol:R('0,04')+' · '+R('81')+' = 0,2 · 9 = 1,8.'},
+ {q:'Вычислите: '+R('2')+' · '+R('18')+'.',type:'in',ans:['6'],
+  hint:'Ни 2, ни 18 не являются точными квадратами. Объедините их под одним корнем.',
+  sol:R('2')+' · '+R('18')+' = '+R('36')+' = 6.'},
+ {q:'Вычислите: '+F(R('75'),R('3'))+'.',type:'in',ans:['5'],
+  hint:'Частное корней равно корню из частного.',
+  sol:F(R('75'),R('3'))+' = '+R(F('75','3'))+' = '+R('25')+' = 5.'},
+ {q:'Вычислите: '+R('2'+F('7','9'))+'.',type:'mc',tag:'ловушка',
+  opts:[F('5','3'),'2 '+F(R('7'),'3'),F('3','5'),'1 '+F('1','3')],ans:0,
+  hint:'Переведите смешанное число в неправильную дробь: 2 7/9 = ?/9.',
+  sol:'2'+F('7','9')+' = '+F('25','9')+' ⇒ '+R(F('25','9'))+' = '+F('5','3')+' = 1'+F('2','3')+'.<br>Корень нельзя извлекать отдельно из целой и дробной части.'},
+ {q:'Вычислите: '+R('(−7)^2')+'.',type:'mc',tag:'ловушка: модуль',
+  opts:['−7','7','±7','49'],ans:1,
+  hint:'Сначала посчитайте, что стоит под корнем: (−7)² = ?',
+  sol:R('(−7)^2')+' = '+R('49')+' = 7. Иначе: '+R('a^2')+' = |a| = |−7| = 7.<br>Арифметический корень не может быть отрицательным.'},
+ {q:'Упростите выражение '+R('x^2')+', если x &lt; 0.',type:'mc',tag:'тот же приём',
+  opts:['x','−x','±x','x²'],ans:1,
+  hint:R('x^2')+' = |x|. Как раскрыть модуль отрицательного числа?',
+  sol:R('x^2')+' = |x|. При x &lt; 0 имеем |x| = −x. Это положительное число: при x = −4 получаем −(−4) = 4.<br><b>Ответ:</b> −x.'},
+ {q:'Упростите выражение '+R('a^6')+', если a &lt; 0.',type:'mc',tag:'тот же приём',
+  opts:['a³','−a³','a⁴','−a²'],ans:1,
+  hint:'a⁶ = (a³)², поэтому '+R('a^6')+' = |a³|. Какой знак у a³ при a &lt; 0?',
+  sol:R('a^6')+' = '+R('(a^3)^2')+' = |a^3|. При a &lt; 0 число a^3 &lt; 0, поэтому |a^3| = −a^3.<br>Проверка при a = −1: '+R('1')+' = 1 = −(−1)^3.'},
+ {q:'Упростите: '+R('('+R('5')+' − 3)^2')+'.',type:'mc',tag:'тот же приём',
+  opts:[R('5')+' − 3','3 − '+R('5'),R('5')+' + 3','2'],ans:1,
+  hint:'Результат равен |√5 − 3|. Что больше: √5 или 3?',
+  sol:R('(√5 − 3)^2')+' = |'+R('5')+' − 3|.<br>'+R('5')+' ≈ 2,24 &lt; 3, поэтому '+R('5')+' − 3 &lt; 0, и модуль равен 3 − '+R('5')+'.<br>Ответ '+R('5')+' − 3 отрицателен, а корень отрицательным не бывает.'}
+]},
+/* ===================== §6 ===================== */
+{ch:'Глава II. Квадратные корни',title:'§6. Применение свойств арифметического квадратного корня',
+theory:`
+<div class="rule"><b>Вынесение множителя из-под корня:</b> ${R('a^2b')} = a${R('b')} (a ≥ 0, b ≥ 0). Под корнем ищите множитель, являющийся точным квадратом: 4, 9, 16, 25, 36, 49…</div>
+<div class="ex"><b>Пример 1.</b> ${R('50')} = ${R('25 · 2')} = 5${R('2')}; &nbsp; ${R('48')} = ${R('16 · 3')} = 4${R('3')}.</div>
+<div class="rule"><b>Внесение множителя под корень:</b> a${R('b')} = ${R('a^2b')} (a ≥ 0). Отрицательный множитель под корень не вносят, минус остаётся снаружи: −2${R('3')} = −${R('12')}.</div>
+<div class="ex"><b>Пример 2. Сравнение.</b> 2${R('7')} и 3${R('3')}: внесём множители под корень. ${R('28')} и ${R('27')}, значит, 2${R('7')} &gt; 3${R('3')}.</div>
+<div class="rule"><b>Подобные слагаемые:</b> 3${R('2')} + 5${R('2')} = 8${R('2')}. Чтобы их увидеть, иногда сначала выносят множитель из-под корня.</div>
+<div class="ex"><b>Пример 3.</b> ${R('8')} + ${R('18')} = 2${R('2')} + 3${R('2')} = 5${R('2')}. При этом ${R('8')} + ${R('18')} ≠ ${R('26')}.</div>
+<div class="rule"><b>Формулы сокращённого умножения</b> работают и с корнями:<br>
+(${R('a')} − ${R('b')})(${R('a')} + ${R('b')}) = a − b; &nbsp; (${R('a')} + ${R('b')})^2 = a + 2${R('ab')} + b; &nbsp; (k${R('a')})^2 = k^2a.</div>
+<div class="rule"><b>Избавление от иррациональности в знаменателе:</b><br>
+${F('a',R('b'))} = ${F('a'+R('b'),'b')} (умножаем на ${R('b')}); &nbsp; ${F('1',R('a')+' − '+R('b'))} — умножаем на <b>сопряжённое</b> выражение ${R('a')} + ${R('b')}.</div>
+<div class="ex"><b>Пример 4.</b> ${F('4',R('2'))} = ${F('4'+R('2'),'2')} = 2${R('2')}. &nbsp; ${F('2',R('3')+' − 1')} = ${F('2('+R('3')+' + 1)','3 − 1')} = ${R('3')} + 1.</div>`,
+checks:[
+ {q:'Вынесите множитель из-под знака корня: √18 = ?',opts:['9√2','3√2','2√3','9'],ans:1,
+  hint:'18 = 9 · 2, а 9 — точный квадрат.'},
+ {q:'Внесите множитель под знак корня: 2√5 = ?',opts:['√10','√20','√25','√7'],ans:1,
+  hint:'Множитель возводится в квадрат: 2 = √4.'},
+ {q:`На что нужно умножить числитель и знаменатель дроби ${F('1',R('5')+' − 2')}, чтобы избавиться от корня в знаменателе?`,opts:['√5','√5 + 2','√5 − 2','5'],ans:1,
+  hint:'Нужна формула разности квадратов: (√5 − 2)(√5 + 2) = 5 − 4.'}
+],
+tasks:[
+ {q:'Вынесите множитель из-под знака корня: '+R('50')+'.',type:'in',ans:['5√2'],sqrt:true,
+  hint:'Разложите 50 на множители так, чтобы один из них был точным квадратом.',
+  sol:R('50')+' = '+R('25 · 2')+' = '+R('25')+' · '+R('2')+' = 5'+R('2')+'.'},
+ {q:'Вынесите множитель из-под знака корня: '+R('72')+'.',type:'in',ans:['6√2'],sqrt:true,tag:'тот же приём',
+  hint:'Ищите <b>наибольший</b> квадрат-делитель числа 72. Подходит не только 4 и 9.',
+  sol:R('72')+' = '+R('36 · 2')+' = 6'+R('2')+'.<br>Если взять 72 = 4 · 18, получится 2'+R('18')+'. Это ещё не до конца: '+R('18')+' = 3'+R('2')+', и снова выходит 6'+R('2')+'.'},
+ {q:'Внесите множитель под знак корня: 3'+R('2')+'. Запишите ответ в виде √n.',type:'in',ans:['√18'],sqrt:true,
+  hint:'3 = '+R('9')+'. Перемножьте подкоренные выражения.',
+  sol:'3'+R('2')+' = '+R('9')+' · '+R('2')+' = '+R('18')+'.'},
+ {q:'Внесите множитель под знак корня: −3'+R('2')+'.',type:'mc',tag:'ловушка: знак',
+  opts:[R('18'),'−'+R('18'),R('−18'),'−'+R('6')],ans:1,
+  hint:'Отрицательный множитель под корень не вносят. Внесите только 3, а минус оставьте снаружи.',
+  sol:'−3'+R('2')+' = −(3'+R('2')+') = −'+R('18')+'.<br>'+R('18')+' положителен, а исходное число отрицательно. Выражение '+R('−18')+' вообще не имеет смысла.'},
+ {q:'Сравните числа 2'+R('7')+' и 3'+R('3')+'.',type:'mc',
+  opts:['2√7 &gt; 3√3','2√7 &lt; 3√3','2√7 = 3√3'],ans:0,
+  hint:'Внесите множители под корень и сравните подкоренные выражения.',
+  sol:'2'+R('7')+' = '+R('28')+', 3'+R('3')+' = '+R('27')+'. Так как 28 &gt; 27, то 2'+R('7')+' &gt; 3'+R('3')+'.'},
+ {q:'Упростите: '+R('12')+' + '+R('27')+' − '+R('48')+'.',type:'in',ans:['√3','1√3'],sqrt:true,
+  hint:'Вынесите множители: в каждом числе есть множитель 3 и точный квадрат.',
+  sol:R('12')+' = 2'+R('3')+', '+R('27')+' = 3'+R('3')+', '+R('48')+' = 4'+R('3')+'.<br>2'+R('3')+' + 3'+R('3')+' − 4'+R('3')+' = '+R('3')+'.'},
+ {q:'Вычислите: (2'+R('3')+')².',type:'in',ans:['12'],tag:'ловушка',
+  hint:'В квадрат возводится <b>каждый</b> множитель: (2√3)² = 2² · (√3)².',
+  sol:'(2'+R('3')+')^2 = 2^2 · ('+R('3')+')^2 = 4 · 3 = 12.<br>Ответ 6 получается, если возвести в квадрат только корень.'},
+ {q:'Упростите: ('+R('3')+' + 1)².',type:'mc',tag:'тот же приём',
+  opts:['4','4 + 2√3','2 + 2√3','4 + √3'],ans:1,
+  hint:'(a + b)² = a² + 2ab + b². Удвоенное произведение не теряйте.',
+  sol:'('+R('3')+')^2 + 2 · '+R('3')+' · 1 + 1^2 = 3 + 2'+R('3')+' + 1 = 4 + 2'+R('3')+'.<br>Ответ 4 получается, если забыть 2ab.'},
+ {q:'Освободитесь от иррациональности в знаменателе: '+F('6',R('3'))+'.',type:'in',ans:['2√3'],sqrt:true,
+  hint:'Умножьте числитель и знаменатель на √3. В знаменателе получится 3.',
+  sol:F('6',R('3'))+' = '+F('6'+R('3'),R('3')+' · '+R('3'))+' = '+F('6'+R('3'),'3')+' = 2'+R('3')+'.'},
+ {q:'Освободитесь от иррациональности в знаменателе: '+F('1',R('5')+' − 2')+'.',type:'mc',tag:'тот же приём',
+  opts:[R('5')+' − 2',R('5')+' + 2',F(R('5')+' + 2','3'),F(R('5'),'5')+' − 2'],ans:1,
+  hint:'Умножьте на сопряжённое выражение √5 + 2 и примените формулу разности квадратов в знаменателе.',
+  sol:F(R('5')+' + 2','('+R('5')+' − 2)('+R('5')+' + 2)')+' = '+F(R('5')+' + 2','5 − 4')+' = '+R('5')+' + 2.'}
+]},
+/* ===================== §7 ===================== */
+{ch:'Глава III. Уравнения и системы уравнений',title:'§7. Квадратное уравнение и его корни',
+theory:`
+<p><b>Квадратное уравнение</b>: ax^2 + bx + c = 0, где a ≠ 0. Здесь a — первый коэффициент, b — второй, c — свободный член.</p>
+<div class="rule"><b>Неполные уравнения:</b><br>
+• b = 0: ax^2 + c = 0 ⇒ x^2 = −${F('c','a')} (два корня, один или ни одного);<br>
+• c = 0: ax^2 + bx = 0 ⇒ x(ax + b) = 0 ⇒ x = 0 или x = −${F('b','a')} (<b>всегда два корня</b>);<br>
+• b = c = 0: ax^2 = 0 ⇒ x = 0.</div>
+<div class="warn"><b>Ловушка.</b> В уравнении x^2 = 5x <b>нельзя делить на x</b>: так теряется корень x = 0. Перенесите всё в одну часть и вынесите x за скобку: x(x − 5) = 0 ⇒ x = 0 или x = 5.</div>
+<div class="rule"><b>Дискриминант</b> D = b^2 − 4ac.<br>
+• D &gt; 0 — два корня: x = ${F('−b ± '+R('D'),'2a')};<br>• D = 0 — один корень x = ${F('−b','2a')};<br>• D &lt; 0 — корней нет.</div>
+<div class="ex"><b>Пример 1.</b> 2x^2 − 5x + 2 = 0. Здесь a = 2, b = −5, c = 2.<br>
+D = (−5)^2 − 4 · 2 · 2 = 25 − 16 = 9 &gt; 0.<br>x = ${F('5 ± 3','4')} ⇒ x₁ = 2, x₂ = 0,5.</div>
+<div class="rule"><b>Теорема Виета.</b> Для приведённого уравнения x^2 + px + q = 0 выполняется:
+x₁ + x₂ = <b>−p</b>, x₁ · x₂ = <b>q</b>.<br>
+Обратная теорема: если m + n = −p и mn = q, то m и n — корни уравнения x^2 + px + q = 0.</div>
+<div class="ex"><b>Пример 2.</b> x^2 − 7x + 12 = 0: сумма корней 7, произведение 12 ⇒ корни 3 и 4.</div>
+<div class="rule"><b>Решение задач:</b> обозначьте неизвестное за x, составьте уравнение, решите его и <b>проверьте смысл</b> корней. Например, длина не может быть отрицательной.</div>`,
+checks:[
+ {q:'Чему равен дискриминант уравнения ax² + bx + c = 0?',opts:['b² − 4ac','b² + 4ac','b − 4ac','4ac − b²'],ans:0,
+  hint:'Формулу нужно знать наизусть: «бэ квадрат минус четыре а цэ».'},
+ {q:'Сколько корней у квадратного уравнения, если D &lt; 0?',opts:['два','один','ни одного'],ans:2,
+  hint:'Из отрицательного числа корень не извлекается.'},
+ {q:'Чему равна сумма корней приведённого уравнения x² + px + q = 0?',opts:['p','−p','q','−q'],ans:1,
+  hint:'Теорема Виета: сумма корней равна второму коэффициенту, взятому с противоположным знаком.'}
+],
+tasks:[
+ {q:'Решите уравнение 3x² − 12 = 0. Корни запишите через «;».',type:'in',ans:['2;-2'],
+  hint:'Это неполное уравнение (b = 0). Перенесите 12 вправо и разделите на 3.',
+  sol:'3x^2 = 12 ⇒ x^2 = 4 ⇒ x = ±2.<br><b>Ответ:</b> 2; −2.'},
+ {q:'Решите уравнение x² − 5x = 0.',type:'in',ans:['0;5'],tag:'ловушка',
+  hint:'Не делите на x! Вынесите x за скобку: x(x − 5) = 0.',
+  sol:'x(x − 5) = 0 ⇒ x = 0 или x = 5.<br>Если разделить на x, получится только x = 5, и корень 0 потеряется.<br><b>Ответ:</b> 0; 5.'},
+ {q:'Решите уравнение 4x² = 9x.',type:'in',ans:['0;2.25','0;9/4'],tag:'тот же приём',
+  hint:'Перенесите 9x влево и вынесите x за скобку.',
+  sol:'4x^2 − 9x = 0 ⇒ x(4x − 9) = 0 ⇒ x = 0 или x = '+F('9','4')+' = 2,25.<br><b>Ответ:</b> 0; 2,25.'},
+ {q:'Решите уравнение x² − 3 = 0. Используйте кнопку √.',type:'in',ans:['√3;-√3'],sqrt:true,
+  hint:'x² = 3. Корень из 3 не извлекается нацело, поэтому запишите ответ через √.',
+  sol:'x^2 = 3 ⇒ x = '+R('3')+' или x = −'+R('3')+'.'},
+ {q:'Найдите дискриминант уравнения 2x² − 3x − 5 = 0.',type:'in',ans:['49'],
+  hint:'a = 2, b = −3, c = −5. Следите за знаками: −4ac = −4 · 2 · (−5).',
+  sol:'D = (−3)^2 − 4 · 2 · (−5) = 9 + 40 = 49.'},
+ {q:'Решите уравнение 2x² − 3x − 5 = 0.',type:'in',ans:['2.5;-1','5/2;-1'],
+  hint:'D = 49 (из предыдущего задания), √D = 7. Подставьте в x = (−b ± √D)/(2a).',
+  sol:'x = '+F('3 ± 7','4')+' ⇒ x₁ = '+F('10','4')+' = 2,5; &nbsp; x₂ = '+F('−4','4')+' = −1.<br><b>Ответ:</b> 2,5; −1.'},
+ {q:'Сколько корней имеет уравнение 2x² + x + 3 = 0?',type:'mc',
+  opts:['два','один','ни одного'],ans:2,
+  hint:'Посчитайте D = b² − 4ac и посмотрите на знак.',
+  sol:'D = 1^2 − 4 · 2 · 3 = 1 − 24 = −23 &lt; 0 ⇒ корней нет.'},
+ {q:'Не решая уравнение x² − 7x + 10 = 0, найдите сумму и произведение его корней.',type:'mc',
+  opts:['сумма −7, произведение 10','сумма 7, произведение 10','сумма 7, произведение −10','сумма 10, произведение 7'],ans:1,
+  hint:'По теореме Виета сумма корней равна −p, произведение равно q. Здесь p = −7.',
+  sol:'p = −7, q = 10 ⇒ x₁ + x₂ = 7, x₁x₂ = 10. Это корни 2 и 5.'},
+ {q:'Один из корней уравнения x² + px − 6 = 0 равен 2. Найдите второй корень.',type:'in',ans:['-3'],tag:'тот же приём: Виет',
+  hint:'Произведение корней равно свободному члену: 2 · x₂ = −6.',
+  sol:'x₁ · x₂ = −6 ⇒ 2 · x₂ = −6 ⇒ x₂ = −3.<br>Заодно p: x₁ + x₂ = −p ⇒ −1 = −p ⇒ p = 1.<br><b>Ответ:</b> −3.'},
+ {q:'Какое приведённое квадратное уравнение имеет корни 2 и −5?',type:'mc',tag:'тот же приём: Виет',
+  opts:['x² − 3x − 10 = 0','x² + 3x + 10 = 0','x² + 3x − 10 = 0','x² − 3x + 10 = 0'],ans:2,
+  hint:'Сумма корней равна −p, произведение равно q. Найдите сумму и произведение чисел 2 и −5.',
+  sol:'Сумма 2 + (−5) = −3 ⇒ p = 3. Произведение 2 · (−5) = −10 ⇒ q = −10.<br><b>Ответ:</b> x^2 + 3x − 10 = 0.'},
+ {q:'Длина прямоугольника на 3 см больше ширины, а площадь равна 40 см². Найдите ширину (в см).',type:'in',ans:['5'],
+  fig:FIG_RECT,
+  hint:'Ширина x, длина x + 3, площадь x(x + 3) = 40. Отрицательный корень не подходит.',
+  sol:'x(x + 3) = 40 ⇒ x^2 + 3x − 40 = 0.<br>D = 9 + 160 = 169, '+R('169')+' = 13 ⇒ x = '+F('−3 ± 13','2')+' ⇒ x = 5 или x = −8.<br>Ширина положительна, поэтому x = 5 см (длина 8 см, 5 · 8 = 40 ✓).'}
+]},
+/* ===================== §8 ===================== */
+{ch:'Глава III. Уравнения и системы уравнений',title:'§8. Квадратный трёхчлен',
+theory:`
+<p><b>Квадратный трёхчлен</b> — многочлен ax^2 + bx + c, где a ≠ 0. Его <b>корни</b> — корни уравнения ax^2 + bx + c = 0.</p>
+<div class="rule"><b>Разложение на множители:</b> если x₁ и x₂ — корни трёхчлена, то
+ax^2 + bx + c = <b>a</b>(x − x₁)(x − x₂).<br>Если D &lt; 0, трёхчлен на линейные множители не раскладывается.</div>
+<div class="ex"><b>Пример 1.</b> 2x^2 − 5x + 2: корни 2 и 0,5 (см. §7).<br>
+2x^2 − 5x + 2 = 2(x − 2)(x − 0,5) = (x − 2)(2x − 1). Двойку удобно внести во вторую скобку.</div>
+<div class="warn"><b>Ловушка 1.</b> Не забывайте множитель <b>a</b>: 3x^2 − 3x − 6 ≠ (x − 2)(x + 1), правильно 3(x − 2)(x + 1).</div>
+<div class="warn"><b>Ловушка 2.</b> В скобках стоят корни с <b>противоположным знаком</b>: корень −5 даёт скобку (x + 5).</div>
+<div class="ex"><b>Пример 2. Сокращение дроби.</b> ${F('x^2 − 3x + 2','x − 1')}: корни числителя 1 и 2 ⇒ ${F('(x − 1)(x − 2)','x − 1')} = x − 2.</div>`,
+checks:[
+ {q:'x₁ и x₂ — корни трёхчлена ax² + bx + c. Как он раскладывается на множители?',opts:['(x − x₁)(x − x₂)','a(x − x₁)(x − x₂)','a(x + x₁)(x + x₂)','(x + x₁)(x + x₂)'],ans:1,
+  hint:'Раскройте скобки: при x² должен получиться коэффициент a.'},
+ {q:'Можно ли разложить на линейные множители трёхчлен x² + x + 5?',opts:['можно','нельзя'],ans:1,
+  hint:'Посчитайте D = 1 − 4 · 1 · 5.'}
+],
+tasks:[
+ {q:'Найдите корни квадратного трёхчлена x² − x − 12.',type:'in',ans:['4;-3'],
+  hint:'Решите x² − x − 12 = 0. По теореме Виета: сумма 1, произведение −12.',
+  sol:'D = 1 + 48 = 49 ⇒ x = '+F('1 ± 7','2')+' ⇒ 4 и −3. Проверка по Виету: 4 + (−3) = 1, 4 · (−3) = −12 ✓.'},
+ {q:'Разложите на множители: x² + 4x − 5.',type:'mc',tag:'ловушка: знаки',
+  opts:['(x − 5)(x + 1)','(x + 5)(x − 1)','(x + 5)(x + 1)','(x − 5)(x − 1)'],ans:1,
+  hint:'Найдите корни (сумма −4, произведение −5) и подставьте в (x − x₁)(x − x₂).',
+  sol:'Корни: 1 и −5 (1 + (−5) = −4, 1 · (−5) = −5).<br>(x − 1)(x − (−5)) = (x − 1)(x + 5).'},
+ {q:'Разложите на множители: 3x² − 3x − 6.',type:'mc',tag:'ловушка: множитель a',
+  opts:['(x − 2)(x + 1)','3(x − 2)(x + 1)','3(x + 2)(x − 1)','(3x − 2)(x + 1)'],ans:1,
+  hint:'Корни у 3x² − 3x − 6 такие же, как у x² − x − 2. Не забудьте множитель a = 3 впереди.',
+  sol:'3x^2 − 3x − 6 = 3(x^2 − x − 2). Корни x^2 − x − 2: 2 и −1.<br>Итог: 3(x − 2)(x + 1).'},
+ {q:'Разложите на множители: 2x² + 3x − 2.',type:'mc',tag:'тот же приём',
+  opts:['(x − 0,5)(x + 2)','(2x + 1)(x − 2)','(2x − 1)(x + 2)','2(x + 0,5)(x − 2)'],ans:2,
+  hint:'D = 9 + 16 = 25. Найдите корни, запишите a(x − x₁)(x − x₂) и внесите 2 в скобку с дробным корнем.',
+  sol:'x = '+F('−3 ± 5','4')+' ⇒ x₁ = 0,5, x₂ = −2.<br>2(x − 0,5)(x + 2) = (2x − 1)(x + 2).'},
+ {q:'Сократите дробь: '+F('x^2 − 5x + 6','x − 3')+'.',type:'mc',
+  opts:['x − 2','x + 2','x − 3',F('1','x − 2')],ans:0,
+  hint:'Разложите числитель: корни трёхчлена x² − 5x + 6 — числа 2 и 3.',
+  sol:F('(x − 2)(x − 3)','x − 3')+' = x − 2.'},
+ {q:'Сократите дробь: '+F('x^2 − 1','2x^2 − x − 1')+'.',type:'mc',tag:'тот же приём',
+  opts:[F('x − 1','2x − 1'),F('x + 1','2x + 1'),F('1','2'),F('x + 1','2x − 1')],ans:1,
+  hint:'Числитель — разность квадратов. Знаменатель разложите через корни: D = 1 + 8 = 9.',
+  sol:'2x^2 − x − 1: x = '+F('1 ± 3','4')+' ⇒ 1 и −0,5 ⇒ 2(x − 1)(x + 0,5) = (x − 1)(2x + 1).<br>'+F('(x − 1)(x + 1)','(x − 1)(2x + 1)')+' = '+F('x + 1','2x + 1')+'.'}
+]},
+/* ===================== §9 ===================== */
+{ch:'Глава III. Уравнения и системы уравнений',title:'§9. Дробные рациональные уравнения',
+theory:`
+<p><b>Дробное рациональное уравнение</b> — уравнение, в котором есть деление на выражение с переменной, например ${F('2','x')} = x − 1.</p>
+<div class="rule"><b>Алгоритм решения:</b><br>
+1) найти общий знаменатель всех дробей;<br>
+2) умножить обе части на него и получить целое уравнение;<br>
+3) решить целое уравнение;<br>
+4) <b>исключить</b> корни, при которых общий знаменатель равен нулю.</div>
+<div class="ex"><b>Пример 1.</b> ${F('x^2','x − 3')} = ${F('9','x − 3')}. Умножим на x − 3: x^2 = 9 ⇒ x = 3 или x = −3.<br>
+При x = 3 знаменатель равен нулю, это <b>посторонний корень</b>. <b>Ответ:</b> −3.</div>
+<div class="rule"><b>Частный случай:</b> ${F('A','B')} = 0 ⇔ A = 0 и B ≠ 0 (как в §1).</div>
+<div class="ex"><b>Пример 2.</b> ${F('3','x')} + ${F('1','x − 2')} = 2, общий знаменатель x(x − 2):<br>
+3(x − 2) + x = 2x(x − 2) ⇒ 4x − 6 = 2x^2 − 4x ⇒ 2x^2 − 8x + 6 = 0 ⇒ x^2 − 4x + 3 = 0 ⇒ x = 1 или x = 3.<br>
+Ни один корень не обращает x(x − 2) в нуль. <b>Ответ:</b> 1; 3.</div>
+<div class="rule"><b>Задачи на движение и работу:</b> время = ${F('путь','скорость')}. Составьте уравнение из условия о разнице времён. Отбросьте корни без смысла, например отрицательную скорость.</div>`,
+checks:[
+ {q:'Зачем после решения дробного уравнения нужна проверка корней?',opts:['чтобы найти дискриминант','корень целого уравнения может обращать знаменатель в нуль','чтобы корней стало больше','проверка не нужна'],ans:1,
+  hint:'При умножении на выражение с переменной могут появиться «лишние» корни.'},
+ {q:`Уравнение ${F('x − 5','x + 1')} = 0 равносильно условию:`,opts:['x − 5 = 0 и x + 1 ≠ 0','x + 1 = 0','x − 5 = 0 или x + 1 = 0'],ans:0,
+  hint:'Дробь равна нулю, когда числитель равен нулю, а знаменатель — нет.'}
+],
+tasks:[
+ {q:'Решите уравнение '+F('x^2 − 4','x − 2')+' = 0.',type:'in',ans:['-2'],tag:'ловушка',
+  hint:'Числитель равен нулю при x = ±2. Какой из этих корней обнуляет знаменатель?',
+  sol:'x^2 − 4 = 0 ⇒ x = 2 или x = −2. При x = 2 знаменатель равен нулю, исключаем.<br><b>Ответ:</b> −2.'},
+ {q:'Решите уравнение '+F('x','x − 3')+' = '+F('3','x − 3')+'.',type:'mc',tag:'тот же приём',
+  opts:['x = 3','x = 0','x = −3','корней нет'],ans:3,
+  hint:'Умножьте на x − 3 и проверьте, допустим ли полученный корень.',
+  sol:'x = 3, но при x = 3 знаменатель x − 3 = 0. Корень посторонний.<br><b>Ответ:</b> корней нет.'},
+ {q:'Решите уравнение '+F('x^2','x + 4')+' = '+F('16','x + 4')+'.',type:'in',ans:['4'],tag:'тот же приём',
+  hint:'x² = 16 даёт два кандидата. Один из них запрещён знаменателем.',
+  sol:'x^2 = 16 ⇒ x = ±4. При x = −4 знаменатель x + 4 = 0, исключаем.<br><b>Ответ:</b> 4.'},
+ {q:'Решите уравнение '+F('x + 1','x − 1')+' = 2.',type:'in',ans:['3'],
+  hint:'Умножьте обе части на x − 1 (x ≠ 1).',
+  sol:'x + 1 = 2(x − 1) ⇒ x + 1 = 2x − 2 ⇒ x = 3. При x = 3 знаменатель 3 − 1 ≠ 0.<br><b>Ответ:</b> 3.'},
+ {q:'Решите уравнение '+F('2','x')+' = x − 1.',type:'in',ans:['2;-1'],
+  hint:'Умножьте обе части на x (x ≠ 0) и решите квадратное уравнение.',
+  sol:'2 = x(x − 1) ⇒ x^2 − x − 2 = 0 ⇒ x = 2 или x = −1 (Виет: сумма 1, произведение −2).<br>Оба ≠ 0, подходят. <b>Ответ:</b> 2; −1.'},
+ {q:'Решите уравнение '+F('1','x − 2')+' + '+F('1','x + 2')+' = '+F('4','x^2 − 4')+'.',type:'mc',tag:'тот же приём',
+  opts:['x = 2','x = −2','x = 0','корней нет'],ans:3,
+  hint:'Общий знаменатель (x − 2)(x + 2) = x² − 4. Решите целое уравнение и проверьте корень.',
+  sol:'(x + 2) + (x − 2) = 4 ⇒ 2x = 4 ⇒ x = 2.<br>Но при x = 2 знаменатели x − 2 и x^2 − 4 равны нулю. Корень посторонний.<br><b>Ответ:</b> корней нет.'},
+ {q:'Велосипедист проехал 30 км. Если бы его скорость была на 5 км/ч больше, он затратил бы на дорогу на 1 ч меньше. Найдите скорость велосипедиста (км/ч).',type:'in',ans:['10'],
+  hint:'Скорость x, время '+F('30','x')+'. При скорости x + 5 время '+F('30','x + 5')+'. Разность времён равна 1 ч.',
+  sol:F('30','x')+' − '+F('30','x + 5')+' = 1. Умножим на x(x + 5):<br>30(x + 5) − 30x = x(x + 5) ⇒ 150 = x^2 + 5x ⇒ x^2 + 5x − 150 = 0.<br>D = 25 + 600 = 625, x = '+F('−5 ± 25','2')+' ⇒ x = 10 или x = −15.<br>Скорость положительна ⇒ 10 км/ч. Проверка: 3 ч и 2 ч, разница 1 ч ✓.'}
+]},
+/* ===================== §10 ===================== */
+{ch:'Глава III. Уравнения и системы уравнений',title:'§10. Уравнения с двумя переменными и их системы',
+theory:`
+<p><b>Решение уравнения с двумя переменными</b> — пара чисел (x; y), которая обращает уравнение в верное равенство. Например, (2; −1) — решение уравнения x^2 + y = 3: 4 + (−1) = 3.</p>
+<div class="rule"><b>Графики уравнений:</b><br>
+• y = kx + b — прямая; &nbsp; • y = ax^2 + … — парабола;<br>
+• x^2 + y^2 = r^2 — окружность с центром (0; 0) и радиусом <b>r</b> (не r²!); &nbsp; • xy = k — гипербола.</div>
+<div class="rule"><b>Решение системы</b> — пара (x; y), которая удовлетворяет <b>каждому</b> уравнению. <b>Графически</b> решения — это координаты точек пересечения графиков.</div>
+<div class="rule"><b>Система двух линейных уравнений:</b><br>
+• прямые пересекаются — одно решение;<br>
+• прямые параллельны (одинаковый наклон k, разные b) — решений нет;<br>
+• прямые совпадают — бесконечно много решений.<br>
+Для системы a₁x + b₁y = c₁, a₂x + b₂y = c₂ сравнивают отношения: если ${F('a₁','a₂')} = ${F('b₁','b₂')} = ${F('c₁','c₂')}, прямые совпадают, а если ${F('a₁','a₂')} = ${F('b₁','b₂')} ≠ ${F('c₁','c₂')}, решений нет.</div>
+<div class="ex"><b>Пример. Способ подстановки.</b> ${SYS('x + y = 5','xy = 6')}<br>
+Выразим y = 5 − x и подставим: x(5 − x) = 6 ⇒ x^2 − 5x + 6 = 0 ⇒ x = 2 или x = 3.<br>
+Тогда y = 3 или y = 2. <b>Ответ:</b> (2; 3), (3; 2). Решение системы — это <b>пары</b>, а не отдельные числа.</div>
+<div class="ex"><b>Способ сложения.</b> ${SYS('x + y = 7','x − y = 3')} Сложим уравнения: 2x = 10 ⇒ x = 5, тогда y = 2.</div>`,
+checks:[
+ {q:'Что называют решением системы двух уравнений с двумя переменными?',opts:['любое число x','пару (x; y), которая удовлетворяет каждому уравнению','пару, которая удовлетворяет хотя бы одному уравнению'],ans:1,
+  hint:'Система — это требование выполнить все уравнения одновременно.'},
+ {q:'Графики уравнений системы — две параллельные прямые. Сколько решений у системы?',opts:['одно','ни одного','два','бесконечно много'],ans:1,
+  hint:'Решения — это точки пересечения графиков. Сколько общих точек у параллельных прямых?'},
+ {q:'Что является графиком уравнения x² + y² = 16?',opts:['парабола','окружность с центром (0; 0) и радиусом 4','окружность радиусом 16','прямая'],ans:1,
+  hint:'x² + y² = r². Чему равно r, если r² = 16?'}
+],
+tasks:[
+ {q:'Является ли пара (2; −1) решением уравнения x² + y = 3?',type:'mc',
+  opts:['Да','Нет'],ans:0,
+  hint:'Подставьте x = 2, y = −1 и проверьте равенство.',
+  sol:'2^2 + (−1) = 4 − 1 = 3 ✓. <b>Ответ:</b> да.'},
+ {q:'На рисунке изображён график уравнения. Какого?',type:'mc',
+  fig:plot({x:[-6,6],y:[-6,6],u:22,p:[{fx:t=>5*Math.cos(t),fy:t=>5*Math.sin(t),t:[0,2*Math.PI]}],pts:[{x:5,y:0,l:'',c:'#1d6f78'},{x:0,y:5,c:'#1d6f78'}]}),
+  opts:['x² + y² = 5','x² + y² = 25','y = x² + 5','x + y = 5'],ans:1,
+  hint:'Это окружность с центром в начале координат. Найдите по клеткам её радиус r и вспомните формулу x² + y² = r².',
+  sol:'Окружность проходит через (5; 0) и (0; 5), поэтому r = 5.<br>Уравнение x^2 + y^2 = r^2 = 25.<br>x^2 + y^2 = 5 — это окружность радиуса '+R('5')+' ≈ 2,2.'},
+ {q:'На рисунке построены графики уравнений y = x² и y = x + 2. Найдите решения системы этих уравнений.',type:'mc',
+  fig:plot({x:[-3,4],y:[-1,9],u:24,f:[{fn:x=>x*x},{fn:x=>x+2,c:'#8e44ad'}],pts:[{x:-1,y:1,l:'A',dx:-18},{x:2,y:4,l:'B',dx:9,dy:4}],lab:[{x:2.75,y:8.5,t:'y = x²',a:'end'},{x:1.3,y:0.45,t:'y = x + 2',c:'#8e44ad'}]}),
+  opts:['(1; −1) и (4; 2)','(−1; 1) и (2; 4)','(0; 2)','(−2; 0) и (0; 2)'],ans:1,
+  hint:'Решения — координаты точек пересечения A и B. Первое число — x (по горизонтали), второе — y.',
+  sol:'A(−1; 1): 1 = (−1)^2 ✓ и 1 = −1 + 2 ✓. B(2; 4): 4 = 2^2 ✓ и 4 = 2 + 2 ✓.<br>Алгебраически: x^2 = x + 2 ⇒ x^2 − x − 2 = 0 ⇒ x = −1 или x = 2.<br>Ответ (1; −1) и (4; 2) получается, если перепутать x и y.'},
+ {q:'На рисунке изображены графики уравнений системы '+SYS('y = 2x + 1','y = 2x − 3')+'. Сколько решений имеет система?',type:'mc',tag:'ловушка',
+  fig:plot({x:[-4,4],y:[-6,6],u:22,f:[{fn:x=>2*x+1},{fn:x=>2*x-3,c:'#8e44ad'}],lab:[{x:-3.8,y:3.4,t:'y = 2x + 1'},{x:1.6,y:-4.6,t:'y = 2x − 3',c:'#8e44ad'}]}),
+  opts:['одно','ни одного','два','бесконечно много'],ans:1,
+  hint:'Сравните угловые коэффициенты (числа перед x) и свободные члены.',
+  sol:'У обеих прямых k = 2, а b разные (1 и −3). Прямые параллельны и не пересекаются.<br>Алгебраически: 2x + 1 = 2x − 3 ⇒ 1 = −3 — неверно.<br><b>Ответ:</b> решений нет.'},
+ {q:'Сколько решений имеет система '+SYS('2x − y = 3','4x − 2y = 6')+'?',type:'mc',tag:'тот же приём',
+  opts:['одно','ни одного','два','бесконечно много'],ans:3,
+  hint:'Умножьте первое уравнение на 2. Что получится?',
+  sol:'Второе уравнение — это первое, умноженное на 2. Прямые совпадают.<br>Отношения: '+F('2','4')+' = '+F('−1','−2')+' = '+F('3','6')+'.<br><b>Ответ:</b> бесконечно много.'},
+ {q:'Решите систему '+SYS('x + y = 5','xy = 6')+'.',type:'mc',
+  opts:['(2; 3)','(2; 3) и (3; 2)','(1; 4) и (4; 1)','(−2; −3) и (−3; −2)'],ans:1,
+  hint:'Выразите y = 5 − x и подставьте во второе уравнение.',
+  sol:'x(5 − x) = 6 ⇒ x^2 − 5x + 6 = 0 ⇒ x = 2 или x = 3.<br>x = 2 ⇒ y = 3; x = 3 ⇒ y = 2.<br>Пара (3; 2) — <b>другое</b> решение, его нельзя терять.'},
+ {q:'Решите систему '+SYS('y = x − 1','x + y = 7')+'.',type:'mc',
+  opts:['(4; 3)','(3; 4)','(3; 2)','(4; −3)'],ans:0,
+  hint:'Подставьте y = x − 1 во второе уравнение.',
+  sol:'x + (x − 1) = 7 ⇒ 2x = 8 ⇒ x = 4, y = 4 − 1 = 3.<br>Проверка (3; 4): y = x − 1 ⇒ 4 ≠ 2. Порядок в паре важен: сначала x, потом y.'},
+ {q:'Сумма двух чисел равна 12, а их произведение равно 35. Найдите эти числа (через «;»).',type:'in',ans:['5;7'],
+  hint:'Составьте систему x + y = 12, xy = 35 или сразу примените обратную теорему Виета: числа — корни t² − 12t + 35 = 0.',
+  sol:'t^2 − 12t + 35 = 0: D = 144 − 140 = 4, t = '+F('12 ± 2','2')+' ⇒ 7 и 5.<br>Проверка: 5 + 7 = 12, 5 · 7 = 35 ✓.'}
+]}
+];
+
+/* ---------- состояние ---------- */
+const KEY='makarychev8-trainer-v1';
+let S={checks:{},tasks:{},tries:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- проверка ввода ---------- */
+function normPart(p){
+  p=p.replace(/^[a-zа-я]\d?=/,'');
+  if(/^±/.test(p)) return null;
+  let m;
+  if(/^-?\d+(\.\d+)?$/.test(p)) return String(+(+p).toFixed(9));
+  if((m=p.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/))) return String(+(m[1]/m[2]).toFixed(9));
+  return p;
+}
+function canon(s){
+  s=s.toLowerCase().replace(/\s+/g,'').replace(/[−–—]/g,'-').replace(/,/g,'.').replace(/х/g,'x')
+     .replace(/[*·]/g,'').replace(/sqrt/g,'√').replace(/корень/g,'√').replace(/√\(([^()]+)\)/g,'√$1');
+  let parts=s.split(';').filter(Boolean);
+  let out=[];
+  parts.forEach(p=>{p=p.replace(/^[a-zа-я]\d?=/,'');
+    if(p.startsWith('±')){const b=p.slice(1);out.push(normPart(b),normPart('-'+b));}
+    else out.push(normPart(p));});
+  return out.sort().join(';');
+}
+
+/* ---------- отрисовка ---------- */
+let total=0;
+function taskHTML(t,ti,k,isCheck){
+  const id=(isCheck?'c':'t')+ti+'_'+k;
+  const solved=isCheck?S.checks[id]:S.tasks[id];
+  let h=`<div class="card ${solved?'solved':''}" id="${id}" data-kind="${isCheck?'c':'t'}" data-ti="${ti}" data-k="${k}">`;
+  h+=`<div class="tnum">${isCheck?'Контрольный вопрос '+(k+1):'Задание '+(k+1)}${t.tag?`<span class="tag">${t.tag}</span>`:''}<span class="badge">${solved?'✓ решено':''}</span></div>`;
+  h+=`<div class="q">${fmt(t.q)}</div>`;
+  if(t.fig) h+=t.fig;
+  if(isCheck||t.type==='mc'){
+    h+=`<div class="opts">`+t.opts.map((o,i)=>`<button class="opt${solved&&i===t.ans?' right':''}" data-i="${i}">${fmt(o)}</button>`).join('')+`</div>`;
+  }else{
+    h+=`<div class="inrow"><input type="text" autocomplete="off" spellcheck="false" placeholder="${t.ph||'ваш ответ'}" ${solved?'class="right"':''}>`+
+       (t.sqrt?`<button class="btn sqrtbtn" title="Вставить знак корня">√</button>`:'')+
+       `<button class="btn go">Проверить</button></div>`;
+    h+=`<div class="fmtnote">${t.ans[0].includes(';')?'Несколько ответов пишите через «;», например 2; −3. ':''}${t.sqrt?'Знак корня — кнопкой √ (√7 или 5√2). ':''}Десятичную дробь можно писать через запятую.</div>`;
+  }
+  h+=`<div class="acts"><button class="btn hbtn">💡 Подсказка</button>${isCheck?'':'<button class="btn sbtn">📖 Подробное решение</button>'}</div>`;
+  h+=`<div class="fb"></div>`;
+  h+=`<div class="box hint"><div class="h">Подсказка</div>${fmt(t.hint)}</div>`;
+  if(!isCheck) h+=`<div class="box sol"><div class="h">Подробное решение</div>${fmt(t.sol)}</div>`;
+  return h+`</div>`;
+}
+function render(){
+  let html='',toc='';total=0;
+  TOPICS.forEach((T,ti)=>{
+    total+=T.tasks.length;
+    const open=T.checks.every((c,k)=>S.checks['c'+ti+'_'+k]);
+    toc+=`<li><a href="#topic${ti}">${T.title}</a></li>`;
+    html+=`<section class="topic" id="topic${ti}"><div class="chap">${T.ch}</div><h2>${T.title}</h2>`;
+    html+=`<h3>Теория и примеры</h3><div class="theory">${fmt(T.theory)}</div>`;
+    html+=`<div class="checks"><h3>Контрольные вопросы</h3>`+T.checks.map((c,k)=>taskHTML(c,ti,k,true)).join('')+`</div>`;
+    html+=`<h3>Задания (${T.tasks.length})</h3>`;
+    html+=`<div class="lock" id="lock${ti}" style="${open?'display:none':''}">🔒 Задания откроются, когда вы верно ответите на все контрольные вопросы этой темы.</div>`;
+    html+=`<div class="unlocked-msg" id="umsg${ti}">🔓 Задания открыты, можно решать!</div>`;
+    html+=`<div class="tasks ${open?'':'locked'}" id="tasks${ti}">`+T.tasks.map((t,k)=>taskHTML(t,ti,k,false)).join('')+`</div></section>`;
+  });
+  document.getElementById('app').innerHTML=html;
+  document.getElementById('toc').innerHTML=toc;
+  progress();
+}
+function progress(){
+  const solved=Object.keys(S.tasks).length;
+  const first=Object.values(S.tasks).filter(v=>v==='first').length;
+  document.getElementById('ptext').textContent=`Решено: ${solved} из ${total}`;
+  document.getElementById('ftext').textContent=solved?`с первой попытки: ${first}`:'';
+  document.getElementById('pfill').style.width=(total?solved/total*100:0)+'%';
+  const fin=document.getElementById('final');
+  if(solved===total){
+    const pct=Math.round(first/total*100);
+    fin.innerHTML=`<h3 style="margin-top:0">🎉 Все задания решены!</h3><p>С первой попытки: <b>${first} из ${total}</b> (${pct}%). `+
+      (pct>=85?'Отличная подготовка к аттестации.':pct>=60?'Хороший результат. Повторите темы, где пришлось перерешивать, особенно задания с пометкой «ловушка».':'Стоит ещё раз пройти теорию и задания с пометкой «ловушка». Нажмите «Сбросить прогресс» и попробуйте снова.')+`</p>`;
+  }else fin.innerHTML=`<b>Итог.</b> Осталось решить: ${total-solved}. Прогресс сохраняется в этом браузере.`;
+}
+
+/* ---------- обработка ответов ---------- */
+function getItem(card){
+  const T=TOPICS[+card.dataset.ti],k=+card.dataset.k;
+  return card.dataset.kind==='c'?T.checks[k]:T.tasks[k];
+}
+function feedback(card,ok,item){
+  const fb=card.querySelector('.fb');
+  if(ok){
+    fb.className='fb ok';
+    fb.innerHTML=`<div class="h">✓ Верно!</div>`+(card.dataset.kind==='t'?fmt(item.sol):'');
+    card.querySelector('.box.hint').classList.remove('show');
+  }else{
+    fb.className='fb bad';
+    fb.innerHTML=`<div class="h">✗ Пока неверно. Подсказка:</div>${fmt(item.hint)}`;
+  }
+}
+function markSolved(card){
+  const id=card.id,kind=card.dataset.kind,ti=+card.dataset.ti;
+  card.classList.add('solved');card.querySelector('.badge').textContent='✓ решено';
+  if(kind==='t'){
+    if(!S.tasks[id]) S.tasks[id]=(S.tries[id]?'later':'first');
+  }else{
+    S.checks[id]=1;
+    const T=TOPICS[ti];
+    if(T.checks.every((c,k)=>S.checks['c'+ti+'_'+k])){
+      const box=document.getElementById('tasks'+ti);
+      if(box.classList.contains('locked')){
+        box.classList.remove('locked');
+        document.getElementById('lock'+ti).style.display='none';
+        document.getElementById('umsg'+ti).style.display='block';
+      }
+    }
+  }
+  save();progress();
+}
+function wrongTry(card){
+  if(card.dataset.kind==='t'&&!S.tasks[card.id]){S.tries[card.id]=(S.tries[card.id]||0)+1;save();}
+}
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('button');if(!btn)return;
+  const card=btn.closest('.card');
+  if(btn.id==='reset'){
+    if(confirm('Сбросить весь прогресс?')){S={checks:{},tasks:{},tries:{}};save();render();window.scrollTo(0,0);}
+    return;
+  }
+  if(!card)return;
+  const item=getItem(card);
+  if(btn.classList.contains('opt')){
+    const i=+btn.dataset.i;
+    if(i===item.ans){
+      card.querySelectorAll('.opt').forEach(o=>o.classList.remove('wrong'));
+      btn.classList.add('right');feedback(card,true,item);markSolved(card);
+    }else{
+      btn.classList.add('wrong');feedback(card,false,item);wrongTry(card);
+    }
+  }else if(btn.classList.contains('hbtn')){
+    card.querySelector('.box.hint').classList.toggle('show');
+  }else if(btn.classList.contains('sbtn')){
+    card.querySelector('.box.sol').classList.toggle('show');
+  }else if(btn.classList.contains('sqrtbtn')){
+    const inp=card.querySelector('input');
+    const a=inp.selectionStart??inp.value.length,b=inp.selectionEnd??inp.value.length;
+    inp.value=inp.value.slice(0,a)+'√'+inp.value.slice(b);
+    inp.focus();inp.setSelectionRange(a+1,a+1);
+  }else if(btn.classList.contains('go')){
+    checkInput(card,item);
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.matches('.inrow input')){
+    const card=e.target.closest('.card');checkInput(card,getItem(card));
+  }
+});
+function checkInput(card,item){
+  const inp=card.querySelector('input');
+  if(!inp.value.trim()){inp.focus();return;}
+  const got=canon(inp.value);
+  const ok=item.ans.some(a=>canon(a)===got);
+  inp.classList.remove('right','wrong');inp.classList.add(ok?'right':'wrong');
+  feedback(card,ok,item);
+  if(ok)markSolved(card);else wrongTry(card);
+}
+render();
+</script>
+</body>
+</html>
