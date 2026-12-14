@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренажёр: выражения, уравнения, формулы</title>
+<meta name="claude:search" content="Интерактивный тренажёр по математике для 5 класса: числовые выражения, выражения с переменными, уравнения и формулы. Ученик читает объяснения с картинками и аналогиями, разбирает примеры по шагам, решает подготовительные примеры, после чего открываются задания от простых к сложным с проверкой, подсказкой и подробным решением. В конце — проверка общего результата. Похоже на рабочую тетрадь или школьный онлайн-тренажёр.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12151c);--ink:light-dark(#1b2130,#e8ecf4);--mut:light-dark(#5b6475,#a3acbd);--card:light-dark(#f5f7fb,#1b2029);--line:light-dark(#dbe1ec,#2f3747);--ok:light-dark(#2b8a3e,#69db7c);--okbg:light-dark(#ebfbee,#16281b);--bad:light-dark(#d6336c,#ff8fab);--badbg:light-dark(#fff0f6,#2e1620);--note:light-dark(#edf3ff,#182338);--warn:light-dark(#fff4e6,#2c2214);--tip:light-dark(#fff9db,#2a2612);--blue:#1f3c88;--c:#1f3c88}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.15;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #ffd43b;outline-offset:2px}
+.m{font-weight:800;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:14px;min-height:52px}
+.bar b{font-size:15px;white-space:nowrap}
+.track{flex:1;height:12px;border-radius:6px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.hero{background:var(--blue);color:#fff;padding:34px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,46px);font-weight:900;letter-spacing:-.5px}
+.hero p{margin:12px 0 0;font-size:18px;opacity:.95}
+.hero .src{font-size:14px;opacity:.8;margin-top:6px}
+.board{width:100%;height:auto;display:block}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.how div{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.35}
+.how b{display:block;font-size:22px;color:#ffd43b}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="bar"><div class="wrap"><b id="progTxt">Решено 0 заданий</b><div class="track"><i id="progBar"></i></div></div></div>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Готовимся к контрольной: выражения, уравнения, формулы</h1>
+   <p>Четыре темы учебника — §15–18. Сначала объяснения и разбор примеров, потом задания: от простых к сложным.</p>
+   <div class="src">Математика, 5 класс, часть 1 (Герасимов, Пирютко, Лобанов)</div>
+  </div>
+  <svg class="board" viewBox="0 0 420 250" role="img" aria-label="Школьная доска с примерами">
+   <rect x="6" y="6" width="408" height="222" rx="14" fill="#8a5a2b"/>
+   <rect x="18" y="18" width="384" height="198" rx="8" fill="#1f4d3d"/>
+   <g fill="#f8f9fa" font-family="Caveat, cursive" font-size="27">
+    <text x="36" y="58">2 · (x − 5) : 10 = 3</text>
+    <text x="36" y="102">x = 20 ✓</text>
+    <text x="232" y="102" fill="#ffd43b">s = v · t</text>
+    <text x="36" y="146">v по теч. = vс + vт</text>
+    <text x="36" y="190">P = 2 · (a + b)</text>
+    <text x="250" y="190" fill="#ffd43b">S = a · b</text>
+   </g>
+   <rect x="300" y="218" width="70" height="10" rx="3" fill="#f1f3f5"/>
+   <rect x="60" y="220" width="30" height="8" rx="3" fill="#ffd43b"/>
+  </svg>
+ </div>
+ <div class="wrap">
+  <div class="how">
+   <div><b>1</b>Читай каждое объяснение и нажимай «Понятно»</div>
+   <div><b>2</b>Реши подготовительные примеры</div>
+   <div><b>3</b>Откроются задания: «Проверить», «Подсказка», «Решение»</div>
+   <div><b>4</b>В самом конце — «Проверить общий результат»</div>
+  </div>
+ </div>
+</header>
+
+<style>
+.topic{padding-bottom:30px}
+.thero{background:var(--c);color:#fff;padding:26px 0 22px;margin-top:10px}
+.thero .num{font-size:15px;font-weight:800;opacity:.85}
+.thero h2{font-size:clamp(28px,4.6vw,42px);font-weight:900;margin-top:4px}
+.thero p{margin:8px 0 0;font-size:17px;opacity:.95;max-width:720px}
+.sub{font-size:22px;font-weight:900;margin:26px 0 6px;color:var(--c)}
+:root[data-theme=dark] .sub{filter:brightness(1.5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sub{filter:brightness(1.5)}}
+.subp{color:var(--mut);margin:0 0 8px;font-size:15.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0}
+.card h4{font-size:21px;font-weight:900;margin-bottom:8px;display:flex;gap:10px;align-items:baseline}
+.card h4 .ck{display:none;color:var(--ok);font-size:16px;white-space:nowrap}
+.card.got h4 .ck{display:inline}
+.card p{margin:8px 0}
+.note,.warn,.tip{border-radius:12px;padding:10px 14px;margin:10px 0}
+.note{background:var(--note)}.warn{background:var(--warn)}.tip{background:var(--tip)}
+.b-ok,.b-next{min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--c);font-weight:800;margin-top:10px}
+.b-ok{background:var(--c);color:#fff}
+.b-ok:disabled{opacity:.45;cursor:not-allowed}
+.card.got .b-ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.b-next{background:var(--bg);color:var(--ink);margin-right:8px}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;animation:pop .3s}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pic{display:block;width:100%;max-width:440px;height:auto;margin:12px auto}
+.ord{display:inline-block;padding-top:1.15em;font-size:1.3em;font-weight:800;white-space:nowrap}
+.ord i{font-style:normal;position:relative;display:inline-block;margin:0 .12em;color:var(--c)}
+.ord i::before{content:attr(data-n);position:absolute;left:50%;top:-1.3em;transform:translateX(-50%);background:var(--c);color:#fff;border-radius:50%;width:1.35em;height:1.35em;font-size:.62em;line-height:1.35em;text-align:center}
+.ladder{display:grid;gap:6px;margin:12px 0}
+.ladder div{background:var(--bg);border:2px solid var(--c);border-radius:10px;padding:8px 12px;font-weight:700}
+.ladder div b{display:inline-block;background:var(--c);color:#fff;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;margin-right:8px}
+.ladder div:nth-child(2){margin-left:5%}.ladder div:nth-child(3){margin-left:10%}.ladder div:nth-child(4){margin-left:15%}
+.names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.names div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:15px}
+.names b{display:block;font-size:22px;color:var(--c)}
+@media(max-width:560px){.names{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nest{border:3px solid var(--c);border-radius:14px;padding:22px 10px 10px;position:relative;margin:16px 0 8px;text-align:center;font-size:20px;font-weight:800;background:var(--bg)}
+.nest>.lab{position:absolute;top:-13px;left:12px;background:var(--c);color:#fff;font-size:13px;font-weight:800;padding:2px 10px;border-radius:20px;white-space:nowrap}
+.nest .nest{display:inline-block;margin:10px 4px 4px;padding:18px 12px 8px;border-style:dashed;font-size:19px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.rules div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15.5px;line-height:1.45}
+.rules .eq{font-size:19px;font-weight:900;color:var(--c);display:block}
+@media(max-width:600px){.rules{grid-template-columns:1fr}}
+.wtab{width:100%;border-collapse:collapse;margin:10px 0;font-size:16px}
+.wtab td,.wtab th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.wtab th{background:var(--bg)}
+.pk{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:7px;background:var(--c);color:#fff;font-weight:900;margin:2px}
+.sq{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;font-size:14.5px;text-align:center;margin:8px 0}
+.sq span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px}
+.vbox{display:inline-block;border:3px dashed var(--c);border-radius:10px;padding:2px 12px;font-weight:900;color:var(--c)}
+.bars{margin:12px 0;display:grid;gap:6px}
+.bars div{border-radius:8px;padding:6px 10px;color:#fff;font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden}
+</style>
+
+<style>
+.gate{border:2px dashed var(--c);border-radius:16px;padding:14px 18px;margin:22px 0 10px;background:var(--card)}
+.gate h3{font-size:20px;font-weight:900;margin-bottom:6px}
+.gate ul{margin:0;padding:0;list-style:none}
+.gate li{padding:3px 0;font-weight:700}
+.gate li.y{color:var(--ok)}
+.gate.open{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.list.locked{opacity:.38;filter:grayscale(.6);pointer-events:none;user-select:none}
+.task{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0;background:var(--bg)}
+.task.solved{border-color:var(--ok)}
+.thead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.tnum{font-weight:900;font-size:18px}
+.lvl{font-size:13px;font-weight:800;border-radius:20px;padding:2px 10px;background:var(--card);border:1px solid var(--line)}
+.lvl.l1::before{content:"● ○ ○  "}.lvl.l2::before{content:"● ● ○  "}.lvl.l3::before{content:"● ● ●  "}
+.done-badge{display:none;margin-left:auto;color:var(--ok);font-weight:900}
+.task.solved .done-badge{display:inline}
+.q{font-size:18px}
+.q .big{font-size:22px;font-weight:900;display:block;margin:6px 0}
+.parts{display:grid;gap:10px;margin:10px 0}
+.pn{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700}
+.pn input{font:inherit;font-size:19px;font-weight:800;width:9em;max-width:100%;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px}
+.pn input.ok{border-color:var(--ok);background:var(--okbg)}
+.pn input.bad{border-color:var(--bad);background:var(--badbg)}
+.plab{font-weight:700;margin-bottom:4px}
+.opts{display:grid;gap:6px}
+.opt{text-align:left;min-height:46px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:17px}
+.opt.sel{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.btns button{min-height:44px;padding:8px 16px;border-radius:10px;font-weight:800;border:2px solid transparent}
+.b-check{background:var(--c);color:#fff}
+.b-hint{background:light-dark(#fff3bf,#3a3113);color:var(--ink);border-color:light-dark(#fcc419,#8a6d0b)!important}
+.b-sol{background:light-dark(#e7f5ff,#13263a);color:var(--ink);border-color:light-dark(#74c0fc,#1c5f99)!important}
+.task.solved .b-check{background:var(--ok)}
+.fb{font-weight:800;margin-top:8px;min-height:1px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.hint,.sol{border-radius:12px;padding:10px 14px;margin-top:10px;line-height:1.55}
+.hint{background:var(--tip)}
+.sol{background:var(--note)}
+.sol ol{margin:6px 0;padding-left:22px}
+</style>
+
+<main id="app"></main>
+
+<style>
+.final{background:var(--blue);color:#fff;padding:34px 0 40px;margin-top:20px}
+.final h2{font-size:clamp(28px,4.5vw,40px);font-weight:900}
+.final p{opacity:.92}
+.bigbtn{min-height:56px;padding:12px 26px;border-radius:14px;border:0;background:#ffd43b;color:#1b2130;font-size:20px;font-weight:900;margin-top:8px}
+.res{background:var(--bg);color:var(--ink);border-radius:18px;padding:20px 22px;margin-top:20px}
+.res .score{font-size:clamp(34px,7vw,56px);font-weight:900;line-height:1}
+.res .verdict{font-size:19px;font-weight:800;margin:10px 0}
+.trow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4em;gap:10px;align-items:center;margin:8px 0;font-weight:700;font-size:15.5px}
+.trow .tr{height:14px;border-radius:7px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.trow .tr i{display:block;height:100%}
+.miss{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.miss button{min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;padding:6px 12px;font-size:15px}
+.reset{background:transparent;border:2px solid rgba(255,255,255,.6);color:#fff;border-radius:12px;min-height:44px;padding:8px 16px;font-weight:800;margin-top:26px}
+@media(max-width:560px){.trow{grid-template-columns:minmax(0,1fr) 4em}.trow .tr{grid-column:1/-1;order:3}}
+</style>
+<section class="final">
+ <div class="wrap">
+  <h2>Итог: как ты подготовился?</h2>
+  <p>Нажми кнопку — тренажёр проверит все задания (и те ответы, которые ты вписал, но забыл проверить) и покажет, что ещё стоит повторить.</p>
+  <button class="bigbtn" id="finalBtn">Проверить общий результат</button>
+  <div id="result"></div>
+  <button class="reset" id="resetBtn">Начать заново</button>
+ </div>
+</section>
+
+<script>
+{
+const M=s=>'<span class="m">'+s+'</span>';
+const KEY='trainer5_p15_18_v1';
+let S={u:{},st:{},s:{},v:{}};
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S={u:o.u||{},st:o.st||{},s:o.s||{},v:o.v||{}}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ================= ДАННЫЕ ================= */
+const T=[
+/* ---------- §15 ---------- */
+{id:'t1',n:'§ 15',title:'Числовые выражения',c:'#d9480f',
+lead:'Учимся считать по порядку, читать выражения «по-математически» и составлять их по словам и по задаче.',
+cards:[
+{id:'c1a',t:'Что такое числовое выражение',h:`
+<p>Посмотри на запись ${M('25 + 7 · 2')}. В ней есть <b>числа</b> (25, 7, 2) и <b>знаки действий</b> (+ и ·). Ещё в таких записях бывают <b>скобки</b>.</p>
+<div class="note"><b>Числовое выражение</b> — это запись из чисел, знаков действий и скобок.<br><b>Значение выражения</b> — число, которое получится, если выполнить все действия.</div>
+<p><b>Аналогия.</b> Выражение — это <b>рецепт</b>: в нём написано, что делать и в каком порядке. Значение — <b>готовое блюдо</b>, которое получится в конце.</p>
+<p>Значение выражения ${M('25 + 7 · 2')} равно <b>39</b>: сначала ${M('7 · 2 = 14')}, потом ${M('25 + 14 = 39')}.</p>
+<div class="warn"><b>Не путай.</b> ${M('25 + 7 · 2')} — это выражение. А ${M('25 + 7 · 2 = 39')} — это уже <b>равенство</b>, в нём есть знак «=».</div>`},
+{id:'c1b',t:'Порядок действий — самое главное',h:`
+<p>Если перепутать порядок, ответ будет неверным — как если сначала надеть ботинки, а потом носки. Поэтому порядок строго такой (это «лесенка», идём сверху вниз):</p>
+<div class="ladder">
+<div><b>1</b>Действия в скобках ( )</div>
+<div><b>2</b>Степени: 5<sup>2</sup>, 2<sup>3</sup></div>
+<div><b>3</b>Умножение · и деление : — по порядку слева направо</div>
+<div><b>4</b>Сложение + и вычитание − — по порядку слева направо</div>
+</div>
+<p>Пример. Подпишем номера действий над знаками:</p>
+<p style="text-align:center"><span class="ord">120 <i data-n="3">−</i> 40 <i data-n="1">:</i> 8 <i data-n="2">·</i> 3 <i data-n="4">+</i> 6</span></p>
+<p>1) ${M('40 : 8 = 5')} &nbsp; 2) ${M('5 · 3 = 15')} &nbsp; 3) ${M('120 − 15 = 105')} &nbsp; 4) ${M('105 + 6 = 111')}</p>
+<div class="tip"><b>Совет.</b> Перед тем как считать, подпиши карандашом номера действий над знаками. Так ты точно не запутаешься.</div>
+<div class="warn"><b>Ловушка со степенью.</b> 5<sup>2</sup> — это ${M('5 · 5 = 25')}, а НЕ ${M('5 · 2 = 10')}! Маленькая цифра наверху показывает, <b>сколько раз</b> число умножают само на себя: 2<sup>3</sup> = ${M('2 · 2 · 2 = 8')}.</div>
+<p><b>Квадраты</b>, которые полезно помнить:</p>
+<div class="sq"><span>1<sup>2</sup>=1</span><span>2<sup>2</sup>=4</span><span>3<sup>2</sup>=9</span><span>4<sup>2</sup>=16</span><span>5<sup>2</sup>=25</span><span>6<sup>2</sup>=36</span><span>7<sup>2</sup>=49</span><span>8<sup>2</sup>=64</span><span>9<sup>2</sup>=81</span><span>10<sup>2</sup>=100</span><span>12<sup>2</sup>=144</span><span>15<sup>2</sup>=225</span></div>
+<p><b>Кубы:</b> 2<sup>3</sup>=8, 3<sup>3</sup>=27, 4<sup>3</sup>=64, 5<sup>3</sup>=125, 10<sup>3</sup>=1000.</p>`},
+{id:'c1c',t:'Как прочитать выражение',h:`
+<p>У результата каждого действия есть своё имя:</p>
+<div class="names">
+<div><b>+</b>сумма</div><div><b>−</b>разность</div><div><b>·</b>произведение</div>
+<div><b>:</b>частное</div><div><b>a<sup>2</sup></b>квадрат числа</div><div><b>a<sup>3</sup></b>куб числа</div>
+</div>
+<div class="note"><b>Главное правило:</b> читать выражение начинают с <b>последнего</b> действия.</div>
+<p><b>Аналогия — матрёшка.</b> Самая большая, внешняя матрёшка — это последнее действие. Открываем её — внутри матрёшки поменьше (действия, которые выполнялись раньше).</p>
+<p>Выражение ${M('120 − (73 + 4)')}. Порядок: 1) сложение в скобках, 2) вычитание. Последнее — вычитание, значит, это <b>разность</b>:</p>
+<div class="nest"><span class="lab">РАЗНОСТЬ (последнее действие)</span>120 − <div class="nest"><span class="lab">СУММА</span>73 + 4</div></div>
+<p>Читаем снаружи внутрь: «<b>разность</b> числа 120 и <b>суммы</b> чисел 73 и 4».</p>
+<p>Ещё примеры:</p>
+<p>${M('(100 − 20) · 3')} — произведение разности чисел 100 и 20 и числа 3.<br>
+${M('720 : 24 + 270 · 3')} — сумма частного чисел 720 и 24 и произведения чисел 270 и 3.<br>
+${M('25<sup>2</sup> − 8<sup>3</sup>')} — разность квадрата числа 25 и куба числа 8.</p>`},
+{id:'c1d',t:'Как составить выражение по словам и по задаче',h:`
+<p>Теперь наоборот: даны слова — нужно записать выражение. <b>Первое слово — это последнее действие.</b></p>
+<p>«<b>Произведение</b> числа 200 и <b>суммы</b> чисел 7 и 6».</p>
+<p>1) «Произведение» — последнее действие умножение: ${M('200 · ( … )')}.<br>2) «Сумма чисел 7 и 6» — это ${M('(7 + 6)')}.<br>Итог: ${M('200 · (7 + 6) = 200 · 13 = 2600')}.</p>
+<div class="warn"><b>Не забывай скобки!</b> Если сумму или разность нужно умножить или разделить, её берут в скобки. Без скобок ${M('200 · 7 + 6 = 1406')} — совсем другое число.</div>
+<p><b>Задачу тоже можно решить одним выражением.</b> «В первой книге 224 страницы, а во второй — в 4 раза меньше. На сколько страниц больше в первой книге?»</p>
+<p>Во второй книге ${M('224 : 4')} страниц. «На сколько больше» — значит, вычитаем:<br>${M('224 − 224 : 4 = 224 − 56 = 168')} (стр.).</p>
+<div class="tip"><b>Запомни:</b> «на сколько больше/меньше» → вычитание; «во сколько раз больше/меньше» → деление.</div>`},
+{id:'c1e',t:'Разбор примеров',h:`<p>Открывай шаги по одному и следи за каждым действием.</p>`,steps:[
+`<b>Пример 1.</b> Найдём значение ${M('2200 + 32 · (24 · 17 − 264 : 33)')}.<br>Порядок: сначала скобки. Внутри скобок умножение и деление делаются раньше вычитания. Значит: 1) ${M('24 · 17')}, 2) ${M('264 : 33')}, 3) вычитание в скобках, 4) умножение на 32, 5) сложение с 2200.`,
+`1) ${M('24 · 17 = 408')} &nbsp; 2) ${M('264 : 33 = 8')}<br>3) ${M('408 − 8 = 400')} — скобка посчитана.`,
+`4) ${M('32 · 400 = 12 800')}<br>5) ${M('2200 + 12 800 = 15 000')}. <b>Ответ: 15 000.</b>`,
+`<b>Пример 2.</b> ${M('5<sup>2</sup> − 3<sup>2</sup> + 12 : 4')}. Скобок нет, поэтому сначала степени: ${M('5<sup>2</sup> = 25')}, ${M('3<sup>2</sup> = 9')}. Получаем ${M('25 − 9 + 12 : 4')}.`,
+`Дальше деление: ${M('12 : 4 = 3')}. Потом слева направо: ${M('25 − 9 = 16')}, ${M('16 + 3 = 19')}. <b>Ответ: 19.</b>`,
+`<b>Пример 3 (задача).</b> «В электричку вошло 520 пассажиров. На остановке 216 человек вышло, а 106 вошло. Сколько пассажиров стало?»<br>Вышли — уменьшаем, вошли — увеличиваем: ${M('520 − 216 + 106')}.`,
+`Считаем слева направо: ${M('520 − 216 = 304')}, ${M('304 + 106 = 410')}. <b>Ответ: 410 пассажиров.</b>`]}
+],
+prep:[
+{id:'p1a',q:`Какое действие в выражении ${M('20 − 3 · 4')} выполняют <b>первым</b>?`,p:[{t:'c',o:['вычитание: 20 − 3','умножение: 3 · 4']}],a:[1],
+h:'Вспомни лесенку порядка действий: умножение стоит выше, чем сложение и вычитание.',
+s:'Скобок и степеней нет. Умножение и деление выполняют раньше сложения и вычитания. Поэтому первым — <b>умножение</b> 3 · 4 = 12, а потом 20 − 12 = 8.'},
+{id:'p1b',q:`Вычисли: <span class="big">20 − 3 · 4</span>`,p:[{t:'n',pre:'Ответ:'}],a:[8],
+h:'Сначала умножение 3 · 4, потом вычитание.',
+s:'1) 3 · 4 = 12; 2) 20 − 12 = <b>8</b>. Если сначала вычесть (20 − 3 = 17) и умножить (17 · 4 = 68), получится неверно.'},
+{id:'p1c',q:`Как правильно прочитать выражение ${M('45 : (11 − 2)')}?`,p:[{t:'c',o:['разность числа 45 и частного чисел 11 и 2','частное числа 45 и разности чисел 11 и 2','частное чисел 45 и 11, уменьшенное на 2']}],a:[1],
+h:'Найди последнее действие. Сначала считают скобку (11 − 2), а что потом?',
+s:'1) В скобках вычитание: 11 − 2 (это <b>разность</b>). 2) Потом деление 45 на эту разность — оно последнее, значит, всё выражение — <b>частное</b>. Читаем: «частное числа 45 и разности чисел 11 и 2».'}
+],
+tasks:[
+{id:'a1',l:1,q:`Вычисли: <span class="big">48 + 12 : 4</span>`,p:[{t:'n',pre:'Ответ:'}],a:[51],
+h:'Деление выполняется раньше сложения.',
+s:'<ol><li>12 : 4 = 3</li><li>48 + 3 = <b>51</b></li></ol>Частая ошибка: сначала сложить 48 + 12 = 60 и разделить на 4. Так можно делать только если есть скобки: (48 + 12) : 4.'},
+{id:'a2',l:1,q:`Вычисли: <span class="big">(48 + 12) : 4</span>`,p:[{t:'n',pre:'Ответ:'}],a:[15],
+h:'Теперь есть скобки — с них и начинай.',
+s:'<ol><li>В скобках: 48 + 12 = 60</li><li>60 : 4 = <b>15</b></li></ol>Сравни с прошлым заданием: те же числа, но скобки изменили порядок — и ответ другой.'},
+{id:'a3',l:1,q:`Как прочитать выражение ${M('10 · 4 + 36')}?`,p:[{t:'c',o:['произведение числа 10 и суммы чисел 4 и 36','сумма произведения чисел 10 и 4 и числа 36','сумма чисел 10, 4 и 36']}],a:[1],
+h:'Какое действие здесь последнее? Умножение делают раньше сложения.',
+s:'Порядок: 1) 10 · 4 (произведение), 2) + 36. Последнее — сложение, значит, это <b>сумма</b>. Что складываем? Произведение чисел 10 и 4 и число 36. Ответ: «сумма произведения чисел 10 и 4 и числа 36». Первый вариант означал бы 10 · (4 + 36) — там нужны скобки.'},
+{id:'a4',l:2,q:`Вычисли: <span class="big">12 · 5 − 60 : 15</span>`,p:[{t:'n',pre:'Ответ:'}],a:[56],
+h:'Есть два действия второй ступени: умножение и деление. Сделай оба, а вычитание — в самом конце.',
+s:'<ol><li>12 · 5 = 60</li><li>60 : 15 = 4</li><li>60 − 4 = <b>56</b></li></ol>'},
+{id:'a5',l:2,q:`Вычисли: <span class="big">4<sup>2</sup> + 2<sup>3</sup> · 3</span>`,p:[{t:'n',pre:'Ответ:'}],a:[40],
+h:'Сначала степени: 4<sup>2</sup> = 4 · 4, 2<sup>3</sup> = 2 · 2 · 2. Потом умножение, в конце сложение.',
+s:'<ol><li>4<sup>2</sup> = 4 · 4 = 16</li><li>2<sup>3</sup> = 2 · 2 · 2 = 8</li><li>8 · 3 = 24</li><li>16 + 24 = <b>40</b></li></ol>Ошибка, которую часто делают: 4<sup>2</sup> = 8. Нет! 4<sup>2</sup> = 4 · 4 = 16.'},
+{id:'a6',l:2,q:`Выбери выражение «<b>частное суммы чисел 36 и 22 и числа 2</b>» и найди его значение.`,p:[{t:'c',lab:'Выражение:',o:['36 + 22 : 2','(36 + 22) : 2','36 : (22 + 2)']},{t:'n',pre:'Значение:'}],a:[1,29],
+h:'Первое слово «частное» — значит, последнее действие деление. Что делим? Сумму чисел 36 и 22 — её нужно взять в скобки.',
+s:'«Частное» → последнее действие деление. Делимое — «сумма чисел 36 и 22», делитель — 2. Сумму берём в скобки: <b>(36 + 22) : 2</b>.<ol><li>36 + 22 = 58</li><li>58 : 2 = <b>29</b></li></ol>'},
+{id:'a7',l:2,q:`Составь выражение «<b>сумма квадратов чисел 12 и 15</b>» и найди его значение.`,p:[{t:'n',pre:'Значение:'}],a:[369],
+h:'Это 12<sup>2</sup> + 15<sup>2</sup>. Квадрат — число, умноженное само на себя.',
+s:'Выражение: 12<sup>2</sup> + 15<sup>2</sup>.<ol><li>12<sup>2</sup> = 12 · 12 = 144</li><li>15<sup>2</sup> = 15 · 15 = 225</li><li>144 + 225 = <b>369</b></li></ol>'},
+{id:'a8',l:2,q:`Туристы прошли пешком 20 км со скоростью 5 км/ч и проехали на автобусе 275 км со скоростью 55 км/ч. Сколько времени туристы были в пути? Выбери выражение и найди ответ.`,p:[{t:'c',lab:'Выражение:',o:['20 · 5 + 275 · 55','20 : 5 + 275 : 55','(20 + 275) : (5 + 55)']},{t:'n',pre:'Ответ:',unit:'ч'}],a:[1,9],
+h:'Время = путь : скорость. Найди время пешком, время на автобусе и сложи.',
+s:'Время пешком: 20 : 5 = 4 (ч). Время на автобусе: 275 : 55 = 5 (ч). Всего: <b>20 : 5 + 275 : 55</b> = 4 + 5 = <b>9 ч</b>.<br>Третий вариант неверный: скорости на разных участках складывать нельзя.'},
+{id:'a9',l:3,q:`В хранилище привезли апельсины: на 5 машинах по 120 ящиков и на 7 машинах по 130 ящиков. Сколько всего ящиков привезли? Составь выражение и найди ответ.`,p:[{t:'n',pre:'Ответ:',unit:'ящиков'}],a:[1510],
+h:'«5 машин по 120 ящиков» — это 5 · 120. Так же найди второе количество и сложи.',
+s:'Выражение: <b>5 · 120 + 7 · 130</b>.<ol><li>5 · 120 = 600 (ящ.) — на первых машинах</li><li>7 · 130 = 910 (ящ.) — на вторых машинах</li><li>600 + 910 = <b>1510</b> (ящ.)</li></ol>'},
+{id:'a10',l:3,q:`Вычисли: <span class="big">15 · (35 · 22 − 690) − 60 · 14</span>`,p:[{t:'n',pre:'Ответ:'}],a:[360],
+h:'Сначала скобка: внутри неё умножение раньше вычитания. Потом два умножения, в конце вычитание.',
+s:'<ol><li>35 · 22 = 770</li><li>770 − 690 = 80 (скобка готова)</li><li>15 · 80 = 1200</li><li>60 · 14 = 840</li><li>1200 − 840 = <b>360</b></li></ol>'},
+{id:'a11',l:3,q:`Вычисли: <span class="big">(65 + 1440 : 32) · (419 − 383)</span>`,p:[{t:'n',pre:'Ответ:'}],a:[3960],
+h:'Две скобки. В первой сначала деление, потом сложение. Потом перемножь результаты скобок.',
+s:'<ol><li>1440 : 32 = 45</li><li>65 + 45 = 110 (первая скобка)</li><li>419 − 383 = 36 (вторая скобка)</li><li>110 · 36 = <b>3960</b></li></ol>'}
+]},
+/* ---------- §16 ---------- */
+{id:'t2',n:'§ 16',title:'Выражения с переменными',c:'#a61e4d',
+lead:'Буква вместо числа: подставляем значения, упрощаем выражения и составляем их по задаче.',
+cards:[
+{id:'c2a',t:'Что такое переменная',h:`
+<p>Пакет сока стоит 3 р., печенье — 2 р. Сколько заплатить за печенье и <b>несколько</b> пакетов сока?</p>
+<p>За 1 пакет: ${M('2 + 3 · 1 = 5')} р. За 2 пакета: ${M('2 + 3 · 2 = 8')} р. За 3 пакета: ${M('2 + 3 · 3 = 11')} р.</p>
+<p>Меняется только количество пакетов. Обозначим его буквой <b>k</b> — получим одно выражение на все случаи: ${M('2 + 3 · k')}.</p>
+<div class="note"><b>Переменная</b> — буква, вместо которой можно подставлять разные числа.<br><b>Выражение с переменной</b> — запись из чисел, букв, знаков действий и скобок.</div>
+<p><b>Аналогия.</b> Буква — это <span class="vbox">k</span> <b>пустая коробочка</b>. В неё кладут число. Сегодня в коробке 2, завтра 5, а «рецепт» один и тот же.</p>
+<table class="wtab"><tr><th>k</th><td>1</td><td>2</td><td>3</td><td>5</td></tr><tr><th>2 + 3 · k</th><td>5</td><td>8</td><td>11</td><td>17</td></tr></table>
+<div class="tip"><b>Важно:</b> знак умножения перед буквой можно не писать. ${M('3k')} означает ${M('3 · k')}, а ${M('9k + 10m')} означает ${M('9 · k + 10 · m')}.</div>`},
+{id:'c2b',t:'Как найти значение выражения с переменной',h:`
+<p><b>Два шага:</b></p>
+<p>1) Перепиши выражение, но вместо буквы впиши её число.<br>2) Вычисли по обычному порядку действий.</p>
+<p>Найдём ${M('1050 − m : 7')} при ${M('m = 105')}:<br>${M('1050 − 105 : 7 = 1050 − 15 = 1035')}.</p>
+<p>Если букв две — подставляем обе. ${M('a : 5 + 16 · k')} при ${M('a = 245')}, ${M('k = 8')}:<br>${M('245 : 5 + 16 · 8 = 49 + 128 = 177')}.</p>
+<div class="warn"><b>Ловушка.</b> ${M('3k')} при ${M('k = 5')} — это ${M('3 · 5 = 15')}, а НЕ 35! Когда подставляешь число, спрятанный знак «·» снова появляется.</div>`},
+{id:'c2c',t:'Как упростить выражение',h:`
+<p><b>Аналогия.</b> Пусть <span class="pk">x</span> — пакет, в котором неизвестно сколько конфет. Но все пакеты одинаковые.</p>
+<p><span class="pk">x</span><span class="pk">x</span> &nbsp;+&nbsp; <span class="pk">x</span><span class="pk">x</span><span class="pk">x</span><span class="pk">x</span><span class="pk">x</span><span class="pk">x</span><span class="pk">x</span> &nbsp;=&nbsp; 9 пакетов</p>
+<p>2 пакета да 7 пакетов — это 9 пакетов: ${M('2 · x + 7 · x = 9x')}. Это распределительный закон: ${M('(2 + 7) · x = 9x')}.</p>
+<p>Так же вычитаем: ${M('10a − 3a = 7a')}.</p>
+<div class="warn"><b>Внимание:</b> одна буква — это <b>один</b> пакет: ${M('t = 1 · t')}. Поэтому ${M('9t − t = 8t')}, а ${M('x + x = 2x')}.</div>
+<p><b>Второй случай — только умножение.</b> ${M('4 · x · 6')}: переставим множители, чтобы числа стояли рядом: ${M('4 · 6 · x = 24x')}. <b>Числа перемножаем, буква остаётся.</b> Ещё: ${M('10 · 3 · x = 30x')}, ${M('0 · 2 · m = 0')}.</p>
+<div class="warn"><b>Так нельзя:</b> ${M('2x + 7')} не равно ${M('9x')}! Складывать можно только «одинаковые пакеты» — с одной и той же буквой.</div>`},
+{id:'c2d',t:'Составляем выражение по задаче',h:`
+<p>Слова в задаче подсказывают действие:</p>
+<table class="wtab">
+<tr><th>Слова в задаче</th><th>Действие</th></tr>
+<tr><td>на 5 больше</td><td>+ 5</td></tr>
+<tr><td>на 5 меньше</td><td>− 5</td></tr>
+<tr><td>в 3 раза больше</td><td>· 3</td></tr>
+<tr><td>в 3 раза меньше</td><td>: 3</td></tr>
+<tr><td>всего, вместе</td><td>сложить</td></tr>
+<tr><td>k ящиков по 9 кг</td><td>9 · k</td></tr>
+<tr><td>разложили поровну, по 8 в каждую</td><td>разделить на 8</td></tr>
+</table>
+<p>Пример. В 5 «А» — <b>x</b> учеников, в 5 «Б» — на 2 больше. Сколько учеников в двух классах?<br>В 5 «Б»: ${M('x + 2')}. Всего: ${M('x + (x + 2)')}.</p>
+<p>Пример. Фермер разложил яблоки в <b>k</b> ящиков по 9 кг и в <b>m</b> ящиков по 10 кг. Всего яблок: ${M('9k + 10m')} кг.</p>
+<div class="tip"><b>Проверка числом.</b> Не уверен в выражении? Подставь простое число. Пусть x = 20: в 5 «Б» будет 22, всего 42. По выражению: 20 + (20 + 2) = 42 ✓.</div>`},
+{id:'c2e',t:'Разбор примеров',h:`<p>Открывай шаги по одному.</p>`,steps:[
+`<b>Пример 1.</b> Найдём ${M('(x − y) : 56')} при ${M('x = 40 000')}, ${M('y = 23 144')}.<br>Подставляем числа вместо букв: ${M('(40 000 − 23 144) : 56')}.`,
+`Скобка: ${M('40 000 − 23 144 = 16 856')}. Деление: ${M('16 856 : 56 = 301')}. <b>Ответ: 301.</b>`,
+`<b>Пример 2.</b> Упростим ${M('14a + 6a')} и ${M('14 · 5 · a')}.<br>${M('14a + 6a = (14 + 6) · a = 20a')} — «14 пакетов да 6 пакетов».<br>${M('14 · 5 · a = 70 · a = 70a')} — числа перемножили, буква осталась.`,
+`<b>Пример 3 (задача).</b> «Школьник купил 4 тетради по <b>n</b> р. и дал кассиру <b>m</b> р. Сколько рублей сдачи он получил?»<br>4 тетради по n р. стоят ${M('4 · n = 4n')} р.`,
+`Сдача = сколько дал − сколько стоит покупка: ${M('m − 4n')}.<br>Проверим числами: n = 2, m = 10. Тетради стоят 8 р., сдача 10 − 8 = 2 р. По выражению: 10 − 4 · 2 = 2 ✓. <b>Ответ: m − 4n.</b>`]}
+],
+prep:[
+{id:'p2a',q:`Найди значение выражения ${M('3 · m')} при ${M('m = 5')}.`,p:[{t:'n',pre:'Ответ:'}],a:[15],
+h:'Вместо m впиши 5. Получится 3 · 5.',
+s:'3 · m при m = 5: 3 · 5 = <b>15</b>. Не 35 — между 3 и m спрятан знак умножения.'},
+{id:'p2b',q:`Упрости выражение: ${M('7a + 2a')}`,p:[{t:'n',pre:'7a + 2a =',unit:'a'}],a:[9],
+h:'7 пакетов да 2 пакета — сколько пакетов?',
+s:'7a + 2a = (7 + 2) · a = <b>9a</b>. В поле нужно вписать 9.'},
+{id:'p2c',q:`Какое из выражений — <b>выражение с переменной</b>?`,p:[{t:'c',o:['200 + 9 · 32','2 · k + 13','823 − 57 : 3']}],a:[1],
+h:'Ищи выражение, в котором есть буква.',
+s:'В выражении <b>2 · k + 13</b> есть буква k — это переменная. Остальные два состоят только из чисел — это числовые выражения.'}
+],
+tasks:[
+{id:'b1',l:1,q:`Найди значение выражения ${M('5217 + a : 9')}, если ${M('a = 1926')}.`,p:[{t:'n',pre:'Ответ:'}],a:[5431],
+h:'Подставь 1926 вместо a. Деление делается раньше сложения.',
+s:'5217 + 1926 : 9.<ol><li>1926 : 9 = 214</li><li>5217 + 214 = <b>5431</b></li></ol>'},
+{id:'b2',l:1,q:`Найди значение выражения ${M('3 · m + 720')}, если ${M('m = 504')}.`,p:[{t:'n',pre:'Ответ:'}],a:[2232],
+h:'3 · 504, а потом прибавь 720.',
+s:'3 · 504 + 720.<ol><li>3 · 504 = 1512</li><li>1512 + 720 = <b>2232</b></li></ol>'},
+{id:'b3',l:1,q:`Упрости выражения.`,p:[{t:'n',pre:'21k + 7k =',unit:'k'},{t:'n',pre:'18n − n =',unit:'n'}],a:[28,17],
+h:'Складывай или вычитай числа перед буквами. Помни: одна буква n — это 1 · n.',
+s:'21k + 7k = (21 + 7) · k = <b>28k</b>.<br>18n − n = 18n − 1n = (18 − 1) · n = <b>17n</b>. Частая ошибка — ответ 18n: будто n «просто исчезла». Нет, отняли один пакет.'},
+{id:'b4',l:1,q:`Упрости выражения.`,p:[{t:'n',pre:'14 · a · 6 =',unit:'a'},{t:'n',pre:'45 · 3 · b =',unit:'b'}],a:[84,135],
+h:'Здесь только умножение. Перемножь числа, буква останется.',
+s:'14 · a · 6 = (14 · 6) · a = <b>84a</b>.<br>45 · 3 · b = (45 · 3) · b = <b>135b</b>.'},
+{id:'b5',l:2,q:`Найди значение выражения ${M('10 000 − z · 17')}, если ${M('z = 42')}.`,p:[{t:'n',pre:'Ответ:'}],a:[9286],
+h:'Сначала умножение 42 · 17, потом вычитание из 10 000.',
+s:'10 000 − 42 · 17.<ol><li>42 · 17 = 714</li><li>10 000 − 714 = <b>9286</b></li></ol>'},
+{id:'b6',l:2,q:`Запиши выражение: «к числу 100 прибавить произведение числа 15 и переменной a». Найди его значение при ${M('a = 6')}.`,p:[{t:'c',lab:'Выражение:',o:['(100 + 15) · a','100 + 15 · a','100 · 15 + a']},{t:'n',pre:'Значение при a = 6:'}],a:[1,190],
+h:'«Прибавить произведение» — последнее действие сложение, а произведение — это 15 · a.',
+s:'К 100 прибавляем произведение 15 · a: <b>100 + 15 · a</b>.<br>При a = 6: 100 + 15 · 6 = 100 + 90 = <b>190</b>.'},
+{id:'b7',l:2,q:`В коробки разложили <b>y</b> фломастеров, по 8 фломастеров в каждую. Сколько коробок понадобилось? Найди ответ при ${M('y = 96')}.`,p:[{t:'c',lab:'Выражение:',o:['y · 8','y − 8','y : 8','8 : y']},{t:'n',pre:'При y = 96:',unit:'коробок'}],a:[2,12],
+h:'Разложили поровну по 8 — значит, узнаём, сколько раз по 8 помещается во всём количестве. Это деление.',
+s:'Все фломастеры делим на количество в одной коробке: <b>y : 8</b>.<br>При y = 96: 96 : 8 = <b>12</b> коробок.'},
+{id:'b8',l:2,q:`В первой коробке <b>x</b> карандашей, во второй — в 3 раза больше. Сколько карандашей в двух коробках?`,p:[{t:'c',lab:'Выражение:',o:['x + 3','x + 3 · x','3 · x','x · 3 + 3']},{t:'n',pre:'Упрости: x + 3x =',unit:'x'},{t:'n',pre:'Сколько всего при x = 12?',unit:'кар.'}],a:[1,4,48],
+h:'Во второй коробке «в 3 раза больше» — это 3 · x. Всего = первая + вторая.',
+s:'Во второй коробке 3 · x. Всего: <b>x + 3 · x</b>. Упрощаем: x + 3x = 1x + 3x = <b>4x</b>.<br>При x = 12: 4 · 12 = <b>48</b> карандашей (проверка: 12 + 36 = 48 ✓).'},
+{id:'b9',l:3,q:`Найди значение выражения ${M('(x − y) : 56')} при ${M('x = 45 000')}, ${M('y = 26 856')}.`,p:[{t:'n',pre:'Ответ:'}],a:[324],
+h:'Подставь оба числа. Сначала вычитание в скобках, потом деление на 56.',
+s:'(45 000 − 26 856) : 56.<ol><li>45 000 − 26 856 = 18 144</li><li>18 144 : 56 = <b>324</b></li></ol>'},
+{id:'b10',l:3,q:`Автомобилисту нужно проехать <b>k</b> км. Он едет со скоростью <b>d</b> км/ч. Сколько километров ему останется проехать после 3 часов в пути? Найди ответ при ${M('k = 300')}, ${M('d = 90')}.`,p:[{t:'c',lab:'Выражение:',o:['(k − 3) · d','k − 3 · d','k − d','3 · d − k']},{t:'n',pre:'При k = 300, d = 90:',unit:'км'}],a:[1,30],
+h:'За 3 часа со скоростью d он проедет 3 · d км. Останется: весь путь минус проеханное.',
+s:'За 3 ч он проедет 3 · d км (путь = скорость · время). Останется <b>k − 3 · d</b>.<br>При k = 300, d = 90: 300 − 3 · 90 = 300 − 270 = <b>30</b> км.'},
+{id:'b11',l:3,q:`Найди значение выражения ${M('(k − 1081 : s) · 400')} при ${M('k = 80')}, ${M('s = 47')}.`,p:[{t:'n',pre:'Ответ:'}],a:[22800],
+h:'Подставь числа: (80 − 1081 : 47) · 400. В скобках деление раньше вычитания.',
+s:'(80 − 1081 : 47) · 400.<ol><li>1081 : 47 = 23</li><li>80 − 23 = 57</li><li>57 · 400 = <b>22 800</b></li></ol>'}
+]},
+/* ---------- §17 ---------- */
+{id:'t3',n:'§ 17',title:'Уравнение',c:'#0b7285',
+lead:'Ищем «секретное число». Учим правила нахождения неизвестного и решаем уравнения в несколько действий.',
+cards:[
+{id:'c3a',t:'Что такое уравнение и его корень',h:`
+<p><b>Аналогия — весы.</b> Весы в равновесии: слева коробка с неизвестным весом <b>x</b> и гиря 7, справа гиря 12.</p>
+<svg class="pic" viewBox="0 0 360 200" role="img" aria-label="Весы в равновесии: слева x и 7, справа 12">
+<polygon points="160,178 200,178 180,64" fill="#adb5bd"/>
+<rect x="40" y="56" width="280" height="8" rx="4" fill="#495057"/><circle cx="180" cy="60" r="9" fill="#495057"/>
+<g stroke="#868e96" stroke-width="2"><line x1="80" y1="60" x2="40" y2="122"/><line x1="80" y1="60" x2="120" y2="122"/><line x1="280" y1="60" x2="240" y2="122"/><line x1="280" y1="60" x2="320" y2="122"/></g>
+<rect x="46" y="88" width="34" height="34" rx="5" fill="#0b7285"/><text x="63" y="111" fill="#fff" text-anchor="middle" font-weight="900" font-size="20">x</text>
+<path d="M88 122 L93 94 H111 L116 122Z" fill="#495057"/><text x="102" y="116" fill="#fff" text-anchor="middle" font-weight="900" font-size="16">7</text>
+<path d="M256 122 L263 88 H297 L304 122Z" fill="#495057"/><text x="280" y="114" fill="#fff" text-anchor="middle" font-weight="900" font-size="18">12</text>
+<path d="M30 122 Q80 150 130 122Z" fill="#ced4da"/><path d="M230 122 Q280 150 330 122Z" fill="#ced4da"/>
+<g font-size="15" font-weight="800" fill="currentColor" text-anchor="middle"><text x="80" y="176">левая часть: x + 7</text><text x="284" y="176">правая часть: 12</text></g>
+</svg>
+<p>Это записывают так: ${M('x + 7 = 12')}. Сколько весит коробка? Уберём 7 — останется ${M('x = 12 − 7 = 5')}.</p>
+<div class="note"><b>Уравнение</b> — равенство, в котором есть переменная (буква).<br><b>Корень уравнения</b> — число, при подстановке которого получается верное равенство.<br><b>Решить уравнение</b> — найти все его корни (или показать, что их нет).</div>
+<p><b>Проверка:</b> подставим 5 вместо x: ${M('5 + 7 = 12')} — верно ✓. Значит, 5 — корень. А вот 6 — не корень: ${M('6 + 7 = 13')}, а не 12.</p>
+<div class="tip"><b>Всегда делай проверку!</b> Подставь найденное число в уравнение — так ты сам увидишь, правильно ли решил.</div>`},
+{id:'c3b',t:'Шесть правил: как найти неизвестное',h:`
+<p>Каждое правило легко вспомнить по маленькому примеру:</p>
+<div class="rules">
+<div><span class="eq">x + 5 = 8</span><b>Неизвестное слагаемое</b>: из суммы вычесть известное слагаемое.<br>x = 8 − 5 = 3</div>
+<div><span class="eq">x − 3 = 7</span><b>Неизвестное уменьшаемое</b>: к разности прибавить вычитаемое.<br>x = 7 + 3 = 10</div>
+<div><span class="eq">10 − x = 4</span><b>Неизвестное вычитаемое</b>: из уменьшаемого вычесть разность.<br>x = 10 − 4 = 6</div>
+<div><span class="eq">x · 4 = 12</span><b>Неизвестный множитель</b>: произведение разделить на известный множитель.<br>x = 12 : 4 = 3</div>
+<div><span class="eq">x : 3 = 5</span><b>Неизвестное делимое</b>: частное умножить на делитель.<br>x = 5 · 3 = 15</div>
+<div><span class="eq">12 : x = 4</span><b>Неизвестный делитель</b>: делимое разделить на частное.<br>x = 12 : 4 = 3</div>
+</div>
+<div class="warn"><b>Самая частая ошибка</b> — перепутать два случая с минусом:<br>${M('x − 3 = 7')} → x стоит <b>первым</b> (уменьшаемое) → <b>прибавляем</b>: x = 10.<br>${M('10 − x = 4')} → x стоит <b>вторым</b> (вычитаемое) → <b>вычитаем</b>: x = 6.<br>С делением так же: ${M('x : 3 = 5')} → умножаем; ${M('12 : x = 4')} → делим.</div>
+<div class="tip"><b>Забыл правило?</b> Придумай пример из маленьких чисел: ${M('6 : 2 = 3')}. Как из 2 и 3 получить 6? Умножить. Значит, делимое = делитель · частное.</div>`},
+{id:'c3c',t:'Сложные уравнения: снимаем обёртки',h:`
+<p>В уравнении ${M('2 · (x − 5) : 10 = 3')} несколько действий. Что делать?</p>
+<p><b>Аналогия — подарок в нескольких коробках.</b> Чтобы добраться до x, снимаем обёртки снаружи внутрь. Самая внешняя обёртка — <b>последнее действие</b>.</p>
+<div class="nest"><span class="lab">3) последнее: деление на 10</span><div class="nest"><span class="lab">2) умножение на 2</span>2 · <div class="nest"><span class="lab">1) первое</span>x − 5</div></div> : 10</div>
+<p><b>Алгоритм:</b></p>
+<p>1) Расставь номера действий в левой части.<br>2) Найди <b>последнее</b> действие.<br>3) Всё, что содержит x, — это неизвестный компонент этого действия. Найди его по правилу.<br>4) Получилось уравнение проще — повторяй, пока не найдёшь x.<br>5) Сделай проверку.</p>
+<div class="tip"><b>Совет.</b> Часть с x можно мысленно закрыть ладошкой и назвать её «коробкой». Например, ${M('2 · (x − 5) : 10 = 3')} превращается в «коробка : 10 = 3». Коробка — неизвестное делимое, значит, коробка = 3 · 10 = 30.</div>`},
+{id:'c3d',t:'Разбор примеров',h:`<p>Открывай шаги по одному.</p>`,steps:[
+`<b>Пример 1.</b> ${M('2 · (x − 5) : 10 = 3')}<br>Последнее действие — деление на 10. Всё выражение ${M('2 · (x − 5)')} — неизвестное <b>делимое</b>. Делимое = частное · делитель:<br>${M('2 · (x − 5) = 3 · 10')}, ${M('2 · (x − 5) = 30')}.`,
+`Теперь последнее действие — умножение. ${M('(x − 5)')} — неизвестный <b>множитель</b>:<br>${M('x − 5 = 30 : 2')}, ${M('x − 5 = 15')}.`,
+`x — неизвестное <b>уменьшаемое</b>: ${M('x = 15 + 5 = 20')}.`,
+`<b>Проверка:</b> ${M('2 · (20 − 5) : 10 = 2 · 15 : 10 = 30 : 10 = 3')} ✓. <b>Ответ: 20.</b>`,
+`<b>Пример 2.</b> ${M('222 − (560 : x + 27) = 188')}<br>Последнее действие — вычитание, скобка стоит <b>второй</b> — это неизвестное <b>вычитаемое</b>:<br>${M('560 : x + 27 = 222 − 188')}, ${M('560 : x + 27 = 34')}.`,
+`Последнее действие — сложение. ${M('560 : x')} — неизвестное <b>слагаемое</b>:<br>${M('560 : x = 34 − 27')}, ${M('560 : x = 7')}.`,
+`x — неизвестный <b>делитель</b>: ${M('x = 560 : 7 = 80')}.<br><b>Проверка:</b> 560 : 80 = 7; 7 + 27 = 34; 222 − 34 = 188 ✓. <b>Ответ: 80.</b>`]}
+],
+prep:[
+{id:'p3a',q:`Какое число является <b>корнем</b> уравнения ${M('x + 7 = 12')}?`,p:[{t:'c',o:['19','5','7']}],a:[1],
+h:'Подставь каждое число вместо x и посмотри, где получится 12.',
+s:'Проверяем: 19 + 7 = 26 — нет; <b>5 + 7 = 12</b> — да; 7 + 7 = 14 — нет. Корень — <b>5</b>.'},
+{id:'p3b',q:`Реши уравнение: <span class="big">x − 15 = 20</span>`,p:[{t:'n',pre:'x ='}],a:[35],
+h:'x стоит первым — это неизвестное уменьшаемое. К разности прибавь вычитаемое.',
+s:'x — уменьшаемое. x = 20 + 15 = <b>35</b>. Проверка: 35 − 15 = 20 ✓.'},
+{id:'p3c',q:`Реши уравнение: <span class="big">6 · x = 42</span>`,p:[{t:'n',pre:'x ='}],a:[7],
+h:'x — неизвестный множитель. Произведение раздели на известный множитель.',
+s:'x = 42 : 6 = <b>7</b>. Проверка: 6 · 7 = 42 ✓.'}
+],
+tasks:[
+{id:'c1',l:1,q:`Реши уравнение: <span class="big">579 + x = 833</span>`,p:[{t:'n',pre:'x ='}],a:[254],
+h:'x — неизвестное слагаемое: из суммы вычти известное слагаемое.',
+s:'x = 833 − 579 = <b>254</b>. Проверка: 579 + 254 = 833 ✓.'},
+{id:'c2',l:1,q:`Реши уравнение: <span class="big">634 − x = 267</span>`,p:[{t:'n',pre:'x ='}],a:[367],
+h:'x стоит после минуса — это вычитаемое. Из уменьшаемого вычти разность.',
+s:'x — вычитаемое. x = 634 − 267 = <b>367</b>. Проверка: 634 − 367 = 267 ✓.'},
+{id:'c3',l:1,q:`Реши уравнение: <span class="big">x : 3 = 218</span>`,p:[{t:'n',pre:'x ='}],a:[654],
+h:'x — делимое. Частное умножь на делитель.',
+s:'x = 218 · 3 = <b>654</b>. Проверка: 654 : 3 = 218 ✓.'},
+{id:'c4',l:1,q:`Реши уравнение: <span class="big">784 : x = 7</span>`,p:[{t:'n',pre:'x ='}],a:[112],
+h:'x — делитель. Делимое раздели на частное.',
+s:'x = 784 : 7 = <b>112</b>. Проверка: 784 : 112 = 7 ✓.'},
+{id:'c5',l:1,q:`Реши уравнение: <span class="big">x · 8 = 936</span>`,p:[{t:'n',pre:'x ='}],a:[117],
+h:'x — неизвестный множитель.',
+s:'x = 936 : 8 = <b>117</b>. Проверка: 117 · 8 = 936 ✓.'},
+{id:'c6',l:2,q:`Реши уравнение: <span class="big">327 + (x − 148) = 600</span>`,p:[{t:'n',pre:'x ='}],a:[421],
+h:'Последнее действие — сложение. Скобка (x − 148) — неизвестное слагаемое. Найди её, потом x.',
+s:'<ol><li>Скобка — неизвестное слагаемое: x − 148 = 600 − 327 = 273</li><li>x — уменьшаемое: x = 273 + 148 = <b>421</b></li></ol>Проверка: 421 − 148 = 273; 327 + 273 = 600 ✓.'},
+{id:'c7',l:2,q:`Реши уравнение: <span class="big">700 − (900 − m) = 233</span>`,p:[{t:'n',pre:'m ='}],a:[433],
+h:'Скобка стоит после минуса — это вычитаемое. Найди скобку, потом m (в скобке m тоже вычитаемое).',
+s:'<ol><li>Скобка — вычитаемое: 900 − m = 700 − 233 = 467</li><li>m — вычитаемое: m = 900 − 467 = <b>433</b></li></ol>Проверка: 900 − 433 = 467; 700 − 467 = 233 ✓.'},
+{id:'c8',l:2,q:`Реши уравнение: <span class="big">26 · (x + 427) = 15 756</span>`,p:[{t:'n',pre:'x ='}],a:[179],
+h:'Скобка (x + 427) — неизвестный множитель. Раздели 15 756 на 26.',
+s:'<ol><li>Скобка — множитель: x + 427 = 15 756 : 26 = 606</li><li>x — слагаемое: x = 606 − 427 = <b>179</b></li></ol>Проверка: 179 + 427 = 606; 26 · 606 = 15 756 ✓.'},
+{id:'c9',l:3,q:`Реши уравнение: <span class="big">6 · x + 27 665 = 30 533</span>`,p:[{t:'n',pre:'x ='}],a:[478],
+h:'Порядок: сначала 6 · x, потом сложение. Последнее — сложение, значит 6 · x — неизвестное слагаемое.',
+s:'<ol><li>6 · x — слагаемое: 6 · x = 30 533 − 27 665 = 2868</li><li>x — множитель: x = 2868 : 6 = <b>478</b></li></ol>Проверка: 6 · 478 = 2868; 2868 + 27 665 = 30 533 ✓.'},
+{id:'c10',l:3,q:`Реши уравнение: <span class="big">35 : (x − 12) + 1 = 8</span>`,p:[{t:'n',pre:'x ='}],a:[17],
+h:'Последнее действие — «+ 1». Значит, 35 : (x − 12) = 8 − 1. Дальше скобка — неизвестный делитель.',
+s:'<ol><li>35 : (x − 12) — слагаемое: 35 : (x − 12) = 8 − 1 = 7</li><li>Скобка — делитель: x − 12 = 35 : 7 = 5</li><li>x — уменьшаемое: x = 5 + 12 = <b>17</b></li></ol>Проверка: 17 − 12 = 5; 35 : 5 = 7; 7 + 1 = 8 ✓.'},
+{id:'c11',l:3,q:`Реши уравнение: <span class="big">(y − 9) : 24 · 40 = 480</span>`,p:[{t:'n',pre:'y ='}],a:[297],
+h:'Порядок слева: 1) y − 9, 2) : 24, 3) · 40. Последнее — умножение на 40. Снимай «обёртки» по одной.',
+s:'<ol><li>Последнее — умножение. (y − 9) : 24 — множитель: (y − 9) : 24 = 480 : 40 = 12</li><li>Скобка — делимое: y − 9 = 12 · 24 = 288</li><li>y — уменьшаемое: y = 288 + 9 = <b>297</b></li></ol>Проверка: 297 − 9 = 288; 288 : 24 = 12; 12 · 40 = 480 ✓.'}
+]},
+/* ---------- §18 ---------- */
+{id:'t4',n:'§ 18',title:'Формулы',c:'#1864ab',
+lead:'Путь, скорость и время; движение по реке; периметр и площадь; сближение и удаление.',
+cards:[
+{id:'c4a',t:'Что такое формула. Путь, скорость, время',h:`
+<p><b>Формула</b> — это правило, записанное с помощью букв. Как короткая шпаргалка.</p>
+<p>Правило «чтобы найти путь, нужно скорость умножить на время» записывают так: ${M('s = v · t')}<br>s — путь (км), v — скорость (км/ч), t — время (ч).</p>
+<svg class="pic" style="max-width:240px" viewBox="0 0 220 175" role="img" aria-label="Треугольник: s сверху, v и t снизу">
+<polygon points="110,10 210,162 10,162" fill="none" stroke="#1864ab" stroke-width="5" stroke-linejoin="round"/>
+<line x1="44" y1="110" x2="176" y2="110" stroke="#1864ab" stroke-width="4"/><line x1="110" y1="110" x2="110" y2="162" stroke="#1864ab" stroke-width="4"/>
+<g font-weight="900" text-anchor="middle" fill="currentColor"><text x="110" y="92" font-size="36">s</text><text x="76" y="150" font-size="32">v</text><text x="144" y="150" font-size="32">t</text></g>
+</svg>
+<p><b>Волшебный треугольник.</b> Закрой пальцем то, что ищешь, — увидишь формулу:</p>
+<p>закрыл <b>s</b> → видно ${M('v · t')}, значит ${M('s = v · t')};<br>закрыл <b>v</b> → видно s над t, значит ${M('v = s : t')};<br>закрыл <b>t</b> → видно s над v, значит ${M('t = s : v')}.</p>
+<p>Пример: машина ехала 3 ч со скоростью 60 км/ч. Путь ${M('s = 60 · 3 = 180')} км.</p>`},
+{id:'c4b',t:'Движение по реке',h:`
+<p><b>Собственная скорость</b> лодки v<sub>с</sub> — скорость в стоячей воде (например, в озере).<br><b>Скорость течения</b> v<sub>т</sub> — с этой скоростью река несёт плот без вёсел.</p>
+<svg class="pic" viewBox="0 0 420 210" role="img" aria-label="Река: лодка по течению плывёт быстрее, против течения медленнее">
+<defs><marker id="ahW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffffff"/></marker><marker id="ahD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b2545"/></marker></defs>
+<rect x="0" y="0" width="420" height="22" fill="#b2f2bb"/><rect x="0" y="22" width="420" height="166" fill="#74c0fc"/><rect x="0" y="188" width="420" height="22" fill="#b2f2bb"/>
+<g stroke="#ffffff" stroke-width="3" marker-end="url(#ahW)" opacity=".9"><line x1="20" y1="105" x2="70" y2="105"/><line x1="130" y1="105" x2="180" y2="105"/><line x1="240" y1="105" x2="290" y2="105"/><line x1="350" y1="105" x2="400" y2="105"/></g>
+<text x="210" y="125" text-anchor="middle" font-size="14" font-weight="800" fill="#0b2545">течение реки: 2 км/ч</text>
+<g transform="translate(40,44)"><path d="M0 18 H64 L54 32 H10Z" fill="#fff" stroke="#0b2545" stroke-width="2"/><path d="M30 18 V0 L48 16Z" fill="#ffd43b" stroke="#0b2545" stroke-width="2"/></g>
+<line x1="112" y1="64" x2="160" y2="64" stroke="#0b2545" stroke-width="4" marker-end="url(#ahD)"/>
+<text x="170" y="70" font-size="15" font-weight="900" fill="#0b2545">по течению: 10 + 2 = 12 км/ч</text>
+<g transform="translate(316,140)"><path d="M0 18 H64 L54 32 H10Z" fill="#fff" stroke="#0b2545" stroke-width="2"/><path d="M34 18 V0 L16 16Z" fill="#ffd43b" stroke="#0b2545" stroke-width="2"/></g>
+<line x1="306" y1="160" x2="262" y2="160" stroke="#0b2545" stroke-width="4" marker-end="url(#ahD)"/>
+<text x="252" y="166" text-anchor="end" font-size="15" font-weight="900" fill="#0b2545">против: 10 − 2 = 8 км/ч</text>
+</svg>
+<p><b>Аналогия — движущаяся дорожка в аэропорту.</b> Идёшь по ходу дорожки — она тебя подталкивает, ты быстрее. Идёшь против — она мешает, ты медленнее. Река делает с лодкой то же самое.</p>
+<div class="note"><b>По течению</b> (река помогает): v<sub>по т</sub> = v<sub>с</sub> + v<sub>т</sub><br><b>Против течения</b> (река мешает): v<sub>пр. т</sub> = v<sub>с</sub> − v<sub>т</sub></div>
+<p><b>Обратные задачи</b> — по тем же формулам:<br>v<sub>с</sub> = v<sub>по т</sub> − v<sub>т</sub> &nbsp;&nbsp;·&nbsp;&nbsp; v<sub>с</sub> = v<sub>пр. т</sub> + v<sub>т</sub><br>v<sub>т</sub> = v<sub>по т</sub> − v<sub>с</sub> &nbsp;&nbsp;·&nbsp;&nbsp; v<sub>т</sub> = v<sub>с</sub> − v<sub>пр. т</sub></p>
+<p><b>Если известны обе скорости — по течению и против.</b> Разница между ними — это <b>два</b> течения (одно прибавили, другое отняли):</p>
+<div class="bars"><div style="background:#1864ab;width:70%">против: 10 − 2 = 8</div><div style="background:#0b7285;width:100%">по течению: 10 + 2 = 12 &nbsp;(на 2 + 2 = 4 больше)</div></div>
+<p>Поэтому ${M('v<sub>т</sub> = (v<sub>по т</sub> − v<sub>пр. т</sub>) : 2')} = (12 − 8) : 2 = 2 км/ч, а собственная скорость ${M('v<sub>с</sub> = 12 − 2 = 10')} км/ч.</p>`},
+{id:'c4c',t:'Периметр и площадь',h:`
+<svg class="pic" viewBox="0 0 300 200" role="img" aria-label="Прямоугольник 5 на 3 клетки: периметр 16, площадь 15">
+<rect x="50" y="34" width="180" height="108" fill="#1864ab" opacity=".18"/>
+<g stroke="#1864ab" stroke-width="1.2" opacity=".6"><line x1="86" y1="34" x2="86" y2="142"/><line x1="122" y1="34" x2="122" y2="142"/><line x1="158" y1="34" x2="158" y2="142"/><line x1="194" y1="34" x2="194" y2="142"/><line x1="50" y1="70" x2="230" y2="70"/><line x1="50" y1="106" x2="230" y2="106"/></g>
+<rect x="50" y="34" width="180" height="108" fill="none" stroke="#e8590c" stroke-width="5"/>
+<g font-weight="900" fill="currentColor" font-size="17"><text x="140" y="24" text-anchor="middle">a = 5</text><text x="240" y="94">b = 3</text>
+<text x="140" y="170" text-anchor="middle" fill="#e8590c">забор: P = 2 · (5 + 3) = 16</text><text x="140" y="193" text-anchor="middle">плитки: S = 5 · 3 = 15</text></g>
+</svg>
+<p><b>Периметр</b> — длина «забора» вокруг фигуры (оранжевая линия). У прямоугольника две длины и две ширины:<br>${M('P = 2 · (a + b)')}.</p>
+<p><b>Площадь</b> — сколько квадратиков-плиток помещается внутри. В ряду a плиток, рядов b:<br>${M('S = a · b')}.</p>
+<div class="note"><b>Квадрат</b> (все стороны равны a):<br>${M('P = 4 · a')}, &nbsp; ${M('S = a · a = a<sup>2</sup>')}.</div>
+<div class="warn"><b>Две ловушки.</b><br>1) Стороны должны быть в <b>одних единицах</b>. Если a = 45 см, b = 2 дм, сначала переведи: 2 дм = 20 см.<br>2) Периметр измеряют в см, м, а площадь — в <b>квадратных</b> единицах: см², м².</div>`},
+{id:'c4d',t:'Сближение и удаление',h:`
+<p>Когда движутся <b>двое</b>, важно, как меняется расстояние между ними за 1 час.</p>
+<svg class="pic" viewBox="0 0 420 170" role="img" aria-label="Навстречу скорости складываются, вдогонку вычитаются">
+<defs><marker id="ahB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1864ab"/></marker><marker id="ahR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e8590c"/></marker></defs>
+<text x="10" y="20" font-size="15" font-weight="900" fill="currentColor">Навстречу друг другу</text>
+<line x1="20" y1="50" x2="400" y2="50" stroke="#adb5bd" stroke-width="3"/>
+<circle cx="30" cy="50" r="9" fill="#1864ab"/><line x1="44" y1="50" x2="110" y2="50" stroke="#1864ab" stroke-width="5" marker-end="url(#ahB)"/><text x="50" y="40" font-size="14" font-weight="800" fill="#1864ab">5 км/ч</text>
+<circle cx="390" cy="50" r="9" fill="#e8590c"/><line x1="376" y1="50" x2="310" y2="50" stroke="#e8590c" stroke-width="5" marker-end="url(#ahR)"/><text x="318" y="40" font-size="14" font-weight="800" fill="#e8590c">4 км/ч</text>
+<text x="210" y="76" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">сближаются на 5 + 4 = 9 км каждый час</text>
+<text x="10" y="112" font-size="15" font-weight="900" fill="currentColor">Вдогонку (в одну сторону)</text>
+<line x1="20" y1="142" x2="400" y2="142" stroke="#adb5bd" stroke-width="3"/>
+<circle cx="30" cy="142" r="9" fill="#1864ab"/><line x1="44" y1="142" x2="120" y2="142" stroke="#1864ab" stroke-width="5" marker-end="url(#ahB)"/><text x="50" y="132" font-size="14" font-weight="800" fill="#1864ab">11 км/ч</text>
+<circle cx="250" cy="142" r="9" fill="#e8590c"/><line x1="264" y1="142" x2="300" y2="142" stroke="#e8590c" stroke-width="5" marker-end="url(#ahR)"/><text x="262" y="132" font-size="14" font-weight="800" fill="#e8590c">5 км/ч</text>
+<text x="210" y="166" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">догоняет на 11 − 5 = 6 км каждый час</text>
+</svg>
+<div class="note"><b>Навстречу</b> или <b>в противоположные стороны</b> — скорости <b>складываем</b>: v<sub>1</sub> + v<sub>2</sub>.<br><b>Вдогонку</b> или <b>один отстаёт от другого</b> — скорости <b>вычитаем</b>: v<sub>1</sub> − v<sub>2</sub>.</div>
+<p>Пример. Два пешехода вышли из одного пункта в противоположные стороны со скоростями 5 км/ч и 4 км/ч. Каждый час расстояние растёт на 5 + 4 = 9 км. Через 3 ч между ними ${M('9 · 3 = 27')} км.</p>`},
+{id:'c4e',t:'Разбор примеров',h:`<p>Открывай шаги по одному.</p>`,steps:[
+`<b>Пример 1 (из учебника).</b> Рыбак прошёл 24 км на моторной лодке против течения со скоростью 8 км/ч. Сколько километров он пройдёт за это же время по течению, если собственная скорость лодки 10 км/ч?<br>Сначала найдём <b>время</b>: ${M('t = s : v = 24 : 8 = 3')} (ч).`,
+`Скорость течения: ${M('v<sub>т</sub> = v<sub>с</sub> − v<sub>пр. т</sub> = 10 − 8 = 2')} (км/ч).`,
+`Скорость по течению: ${M('v<sub>по т</sub> = 10 + 2 = 12')} (км/ч).<br>Путь: ${M('s = 12 · 3 = 36')} (км). <b>Ответ: 36 км.</b>`,
+`<b>Пример 2.</b> Прямоугольник: a = 45 см, b = 2 дм. Найти периметр и площадь.<br>Единицы разные! Переводим: ${M('2 дм = 20 см')}.`,
+`${M('P = 2 · (45 + 20) = 2 · 65 = 130')} (см).<br>${M('S = 45 · 20 = 900')} (см²). <b>Ответ: 130 см, 900 см².</b>`,
+`<b>Пример 3.</b> Скорость катера по течению 19 км/ч, против течения 15 км/ч. Найти скорость течения и собственную скорость.<br>${M('v<sub>т</sub> = (19 − 15) : 2 = 4 : 2 = 2')} (км/ч).`,
+`${M('v<sub>с</sub> = 19 − 2 = 17')} (км/ч). Проверка: против течения 17 − 2 = 15 ✓. <b>Ответ: 2 км/ч и 17 км/ч.</b>`]}
+],
+prep:[
+{id:'p4a',q:`Поезд едет 2 ч со скоростью 60 км/ч. Какой путь он проедет?`,p:[{t:'n',pre:'s =',unit:'км'}],a:[120],
+h:'s = v · t.',
+s:'s = v · t = 60 · 2 = <b>120</b> км.'},
+{id:'p4b',q:`Собственная скорость лодки 10 км/ч, скорость течения 2 км/ч. С какой скоростью лодка плывёт <b>по течению</b>?`,p:[{t:'n',pre:'v по т =',unit:'км/ч'}],a:[12],
+h:'По течению река помогает — скорости складываем.',
+s:'v<sub>по т</sub> = v<sub>с</sub> + v<sub>т</sub> = 10 + 2 = <b>12</b> км/ч.'},
+{id:'p4c',q:`Сторона квадрата 5 см. Найди его периметр.`,p:[{t:'n',pre:'P =',unit:'см'}],a:[20],
+h:'У квадрата 4 равные стороны: P = 4 · a.',
+s:'P = 4 · a = 4 · 5 = <b>20</b> см.'}
+],
+tasks:[
+{id:'d1',l:1,q:`Автомобиль проехал 240 км за 3 ч. С какой скоростью он ехал?`,p:[{t:'n',pre:'v =',unit:'км/ч'}],a:[80],
+h:'Закрой v в треугольнике: v = s : t.',
+s:'v = s : t = 240 : 3 = <b>80</b> км/ч.'},
+{id:'d2',l:1,q:`Собственная скорость лодки 15 км/ч, скорость течения реки 3 км/ч. Найди скорость лодки по течению и против течения.`,p:[{t:'n',pre:'по течению:',unit:'км/ч'},{t:'n',pre:'против течения:',unit:'км/ч'}],a:[18,12],
+h:'По течению — прибавляем течение, против — вычитаем.',
+s:'По течению: 15 + 3 = <b>18</b> км/ч. Против течения: 15 − 3 = <b>12</b> км/ч.'},
+{id:'d3',l:1,q:`Стороны прямоугольника a = 12 см и b = 15 см. Найди периметр и площадь.`,p:[{t:'n',pre:'P =',unit:'см'},{t:'n',pre:'S =',unit:'см²'}],a:[54,180],
+h:'P = 2 · (a + b), S = a · b.',
+s:'P = 2 · (12 + 15) = 2 · 27 = <b>54</b> см.<br>S = 12 · 15 = <b>180</b> см².'},
+{id:'d4',l:1,q:`Сторона квадрата 25 см. Найди периметр и площадь.`,p:[{t:'n',pre:'P =',unit:'см'},{t:'n',pre:'S =',unit:'см²'}],a:[100,625],
+h:'P = 4 · a, S = a · a.',
+s:'P = 4 · 25 = <b>100</b> см.<br>S = 25 · 25 = <b>625</b> см².'},
+{id:'d5',l:2,q:`Скорость катера против течения 36 км/ч, скорость течения 3 км/ч. Найди собственную скорость катера.`,p:[{t:'n',pre:'vс =',unit:'км/ч'}],a:[39],
+h:'Против течения река «отняла» 3 км/ч. Верни их обратно.',
+s:'v<sub>пр. т</sub> = v<sub>с</sub> − v<sub>т</sub>, значит v<sub>с</sub> = v<sub>пр. т</sub> + v<sub>т</sub> = 36 + 3 = <b>39</b> км/ч. Проверка: 39 − 3 = 36 ✓.'},
+{id:'d6',l:2,q:`Скорость катера по течению 38 км/ч, его собственная скорость 35 км/ч. Найди скорость течения.`,p:[{t:'n',pre:'vт =',unit:'км/ч'}],a:[3],
+h:'По течению = собственная + течение. На сколько 38 больше 35?',
+s:'v<sub>т</sub> = v<sub>по т</sub> − v<sub>с</sub> = 38 − 35 = <b>3</b> км/ч.'},
+{id:'d7',l:2,q:`Собственная скорость теплохода 23 км/ч, скорость течения 5 км/ч. Сколько времени теплоход затратит на путь 112 км по течению?`,p:[{t:'n',pre:'t =',unit:'ч'}],a:[4],
+h:'Сначала найди скорость по течению, потом t = s : v.',
+s:'<ol><li>v<sub>по т</sub> = 23 + 5 = 28 км/ч</li><li>t = 112 : 28 = <b>4</b> ч</li></ol>'},
+{id:'d8',l:2,q:`Стороны прямоугольника a = 3 дм и b = 18 см. Найди периметр и площадь в сантиметрах.`,p:[{t:'n',pre:'P =',unit:'см'},{t:'n',pre:'S =',unit:'см²'}],a:[96,540],
+h:'Сначала переведи дециметры в сантиметры: 1 дм = 10 см.',
+s:'3 дм = 30 см.<br>P = 2 · (30 + 18) = 2 · 48 = <b>96</b> см.<br>S = 30 · 18 = <b>540</b> см².<br>Если забыть перевести, получится 2 · (3 + 18) = 42 — это неверно.'},
+{id:'d9',l:2,q:`Скорость катера по течению 26 км/ч, против течения — 20 км/ч. Найди скорость течения и собственную скорость катера.`,p:[{t:'n',pre:'скорость течения:',unit:'км/ч'},{t:'n',pre:'собственная:',unit:'км/ч'}],a:[3,23],
+h:'Разница скоростей по течению и против — это два течения. Раздели разницу на 2.',
+s:'<ol><li>26 − 20 = 6 км/ч — это два течения</li><li>v<sub>т</sub> = 6 : 2 = <b>3</b> км/ч</li><li>v<sub>с</sub> = 26 − 3 = <b>23</b> км/ч</li></ol>Проверка: 23 − 3 = 20 ✓.'},
+{id:'d10',l:3,q:`От одной пристани до другой теплоход проходит 120 км против течения за 12 ч, а обратно — за 10 ч. Какова скорость течения реки?`,p:[{t:'n',pre:'vт =',unit:'км/ч'}],a:[1],
+h:'Найди две скорости: против течения (120 : 12) и по течению (обратно, 120 : 10). Потом — разница пополам.',
+s:'<ol><li>Против течения: 120 : 12 = 10 км/ч</li><li>Обратно — значит, по течению: 120 : 10 = 12 км/ч</li><li>v<sub>т</sub> = (12 − 10) : 2 = <b>1</b> км/ч</li></ol>'},
+{id:'d11',l:3,q:`Из двух городов, расстояние между которыми 470 км, одновременно навстречу друг другу вышли два поезда. Скорость одного 48 км/ч. Найди скорость второго, если они встретились через 5 ч.`,p:[{t:'n',pre:'v₂ =',unit:'км/ч'}],a:[46],
+h:'Навстречу: за 5 ч вместе они проехали все 470 км. Найди скорость сближения 470 : 5.',
+s:'<ol><li>Скорость сближения: 470 : 5 = 94 км/ч</li><li>Навстречу скорости складываются: 48 + v₂ = 94</li><li>v₂ = 94 − 48 = <b>46</b> км/ч</li></ol>'},
+{id:'d12',l:3,q:`Велосипедист и пешеход отправились одновременно в одном направлении из двух пунктов, расстояние между которыми 24 км. Велосипедист едет вдогонку со скоростью 11 км/ч, пешеход идёт со скоростью 5 км/ч. Через сколько часов велосипедист догонит пешехода?`,p:[{t:'n',pre:'t =',unit:'ч'}],a:[4],
+h:'Вдогонку — скорости вычитаем. На сколько км в час сокращается расстояние?',
+s:'<ol><li>Скорость сближения: 11 − 5 = 6 км/ч</li><li>t = 24 : 6 = <b>4</b> ч</li></ol>'},
+{id:'d13',l:3,q:`Собственная скорость лодки 18 км/ч, скорость течения 2 км/ч. Лодка шла 2 ч по течению и 4 ч против течения. Какой путь она прошла всего?`,p:[{t:'n',pre:'s =',unit:'км'}],a:[104],
+h:'Найди путь по течению и путь против течения отдельно, потом сложи.',
+s:'<ol><li>По течению: 18 + 2 = 20 км/ч; путь 20 · 2 = 40 км</li><li>Против течения: 18 − 2 = 16 км/ч; путь 16 · 4 = 64 км</li><li>Всего: 40 + 64 = <b>104</b> км</li></ol>'}
+]}
+];
+
+/* ================= ДВИЖОК ================= */
+const TASK={},TOPIC={};
+T.forEach(tp=>{TOPIC[tp.id]=tp;tp.prep.forEach(t=>{TASK[t.id]=t;t.tp=tp;t.kind='prep'});tp.tasks.forEach((t,i)=>{TASK[t.id]=t;t.tp=tp;t.kind='main';t.no=i+1})});
+const MAIN=T.flatMap(tp=>tp.tasks);
+const LV=['','лёгкое','среднее','посложнее'];
+
+const partHTML=(t,p,i)=>p.t==='n'
+ ?`<label class="pn">${p.pre?`<span>${p.pre}</span>`:''}<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-t="${t.id}" data-i="${i}" aria-label="${p.pre||'Ответ'}">${p.unit?`<span>${p.unit}</span>`:''}</label>`
+ :`<div class="pc">${p.lab?`<div class="plab">${p.lab}</div>`:''}<div class="opts">${p.o.map((o,j)=>`<button type="button" class="opt" data-a="opt" data-t="${t.id}" data-i="${i}" data-j="${j}">${o}</button>`).join('')}</div></div>`;
+
+const taskHTML=(t,label)=>`<div class="task" id="${t.id}">
+<div class="thead"><span class="tnum">${label}</span>${t.l?`<span class="lvl l${t.l}">${LV[t.l]}</span>`:''}<span class="done-badge">Решено ✓</span></div>
+<div class="q">${t.q}</div><div class="parts">${t.p.map((p,i)=>partHTML(t,p,i)).join('')}</div>
+<div class="btns"><button type="button" class="b-check" data-a="check" data-t="${t.id}">Проверить</button><button type="button" class="b-hint" data-a="hint" data-t="${t.id}">Подсказка</button><button type="button" class="b-sol" data-a="sol" data-t="${t.id}">Решение</button></div>
+<div class="fb" aria-live="polite"></div><div class="hint" hidden><b>Подсказка.</b> ${t.h}</div><div class="sol" hidden><b>Подробное решение.</b> ${t.s}</div></div>`;
+
+const cardHTML=c=>`<article class="card" id="${c.id}"><h4>${c.t}<span class="ck">Понятно ✓</span></h4><div class="cb">${c.h}</div>${c.steps?`<div class="steps">${c.steps.map((s,i)=>`<div class="step" data-k="${i}" hidden>${s}</div>`).join('')}</div><button type="button" class="b-next" data-a="next" data-c="${c.id}">Показать следующий шаг</button>`:''}<button type="button" class="b-ok" data-a="ok" data-c="${c.id}">Понятно</button></article>`;
+
+const topicHTML=tp=>`<section class="topic" id="${tp.id}" style="--c:${tp.c}">
+<div class="thero"><div class="wrap"><div class="num">Тема ${tp.n}</div><h2>${tp.title}</h2><p>${tp.lead}</p></div></div>
+<div class="wrap">
+<h3 class="sub">Сначала разберёмся</h3><p class="subp">Прочитай каждое объяснение и нажми «Понятно». В разборе примеров сначала открой все шаги.</p>
+${tp.cards.map(cardHTML).join('')}
+<h3 class="sub">Подготовительные примеры</h3><p class="subp">Самые простые примеры. Реши их правильно — и откроются задания темы.</p>
+${tp.prep.map((t,i)=>taskHTML(t,'Пример '+(i+1))).join('')}
+<div class="gate" id="gate-${tp.id}"></div>
+<h3 class="sub">Задания: от простого к сложному</h3>
+<div class="list locked" id="list-${tp.id}">${tp.tasks.map(t=>taskHTML(t,'Задание '+t.no)).join('')}</div>
+</div></section>`;
+
+const app=document.getElementById('app');
+const wasOpen={};
+
+function renderAll(){
+ app.innerHTML=T.map(topicHTML).join('');
+ T.forEach(tp=>{wasOpen[tp.id]=isOpen(tp);tp.cards.forEach(syncCard);[...tp.prep,...tp.tasks].forEach(syncTask);syncGate(tp,true)});
+ syncProg();
+}
+function isOpen(tp){return tp.cards.every(c=>S.u[c.id])&&tp.prep.every(t=>S.s[t.id]&&S.s[t.id].ok)}
+
+function syncCard(c){
+ const el=document.getElementById(c.id);if(!el)return;
+ if(c.steps){
+  const n=Math.max(1,Math.min(S.st[c.id]||1,c.steps.length));
+  el.querySelectorAll('.step').forEach((s,i)=>{s.hidden=i>=n});
+  const nb=el.querySelector('.b-next');nb.hidden=n>=c.steps.length;
+  const ob=el.querySelector('.b-ok');
+  if(n<c.steps.length&&!S.u[c.id]){ob.disabled=true;ob.textContent='Понятно (сначала открой все шаги)'}else{ob.disabled=false;ob.textContent=S.u[c.id]?'Понятно ✓':'Понятно'}
+ }else{el.querySelector('.b-ok').textContent=S.u[c.id]?'Понятно ✓':'Понятно'}
+ el.classList.toggle('got',!!S.u[c.id]);
+}
+
+function syncTask(t){
+ const el=document.getElementById(t.id);if(!el)return;
+ const v=S.v[t.id]||[],r=S.s[t.id]||{};
+ t.p.forEach((p,i)=>{
+  if(p.t==='n'){const inp=el.querySelector(`input[data-i="${i}"]`);if(v[i]!=null&&inp.value!==String(v[i]))inp.value=v[i];inp.disabled=!!r.ok;if(r.ok)inp.className='ok'}
+  else el.querySelectorAll(`.opt[data-i="${i}"]`).forEach(b=>{const j=+b.dataset.j;b.classList.toggle('sel',v[i]===j);if(r.ok){b.disabled=true;b.classList.toggle('right',j===t.a[i])}});
+ });
+ el.classList.toggle('solved',!!r.ok);
+ const cb=el.querySelector('.b-check');cb.textContent=r.ok?'Верно ✓':'Проверить';cb.disabled=!!r.ok;
+ if(r.ok&&!el.querySelector('.fb').textContent){const f=el.querySelector('.fb');f.className='fb ok';f.textContent='Решено правильно!'}
+}
+
+function syncGate(tp,init){
+ const g=document.getElementById('gate-'+tp.id),list=document.getElementById('list-'+tp.id);
+ const cu=tp.cards.filter(c=>S.u[c.id]).length,pu=tp.prep.filter(t=>S.s[t.id]&&S.s[t.id].ok).length;
+ const open=cu===tp.cards.length&&pu===tp.prep.length;
+ g.classList.toggle('open',open);
+ list.classList.toggle('locked',!open);
+ if(open)list.removeAttribute('inert');else list.setAttribute('inert','');
+ g.innerHTML=open
+  ?`<h3>Задания открыты!</h3><p style="margin:0">Решай по порядку. Если трудно — нажми «Подсказка». Если совсем не получается — открой «Решение», разберись и впиши ответ сам.</p>`
+  :`<h3>Задания пока закрыты</h3><ul><li class="${cu===tp.cards.length?'y':''}">${cu===tp.cards.length?'✓':'○'} Объяснения: нажато «Понятно» ${cu} из ${tp.cards.length}</li><li class="${pu===tp.prep.length?'y':''}">${pu===tp.prep.length?'✓':'○'} Подготовительные примеры: решено ${pu} из ${tp.prep.length}</li></ul>`;
+ if(open&&!wasOpen[tp.id]&&!init){wasOpen[tp.id]=true;setTimeout(()=>g.scrollIntoView({block:'center'}),150)}
+ wasOpen[tp.id]=open;
+}
+
+function syncProg(){
+ const d=MAIN.filter(t=>S.s[t.id]&&S.s[t.id].ok).length;
+ document.getElementById('progTxt').textContent=`Решено ${d} из ${MAIN.length}`;
+ document.getElementById('progBar').style.width=(100*d/MAIN.length)+'%';
+}
+
+const PRAISE=['Верно! Молодец!','Правильно! Так держать!','Отлично, всё верно!','Точно! Ты разобрался.','Верно! Супер!'];
+const clean=s=>String(s==null?'':s).replace(/[\s  ]/g,'');
+
+function check(id){
+ const t=TASK[id],el=document.getElementById(id),fb=el.querySelector('.fb');
+ const v=S.v[id]||[];const r=S.s[id]||(S.s[id]={});
+ if(r.ok)return true;
+ let empty=false,bad=false,all=true;
+ t.p.forEach((p,i)=>{
+  if(p.t==='n'){const x=clean(v[i]);if(x===''){empty=true;all=false}else if(!/^\d+$/.test(x)){bad=true;all=false}}
+  else if(v[i]==null){empty=true;all=false}
+ });
+ if(empty){fb.className='fb bad';fb.textContent=t.p.length>1?'Заполни все ответы, потом нажми «Проверить».':(t.p[0].t==='c'?'Сначала выбери один из вариантов.':'Сначала впиши ответ.');return false}
+ r.n=(r.n||0)+1;
+ t.p.forEach((p,i)=>{
+  if(p.t==='n'){const inp=el.querySelector(`input[data-i="${i}"]`);const x=clean(v[i]);const ok=/^\d+$/.test(x)&&+x===t.a[i];inp.className=ok?'ok':'bad';if(!ok)all=false}
+  else{const ok=v[i]===t.a[i];el.querySelectorAll(`.opt[data-i="${i}"]`).forEach(b=>{b.classList.remove('right','wrong');if(+b.dataset.j===v[i])b.classList.add(ok?'right':'wrong')});if(!ok)all=false}
+ });
+ if(all){r.ok=1;if(r.n===1&&!r.sol)r.ft=1;fb.className='fb ok';fb.textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)]}
+ else{
+  fb.className='fb bad';
+  let m=bad?'Впиши только число цифрами — без букв, точек и запятых. ':'Пока неверно. ';
+  if(t.p.length>1)m+='Красным отмечено то, что нужно исправить. ';
+  m+=r.n>=4?'Открой «Решение», разберись и впиши ответ ещё раз.':r.n>=2?'Нажми «Подсказка» — она поможет.':'Проверь вычисления и попробуй ещё раз.';
+  fb.textContent=m;
+ }
+ save();syncTask(t);
+ if(t.kind==='prep')syncGate(t.tp);else syncProg();
+ return all;
+}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;
+ const a=b.dataset.a;
+ if(a==='next'){const c=T.flatMap(x=>x.cards).find(x=>x.id===b.dataset.c);S.st[c.id]=Math.min((S.st[c.id]||1)+1,c.steps.length);save();syncCard(c);const st=document.querySelectorAll('#'+c.id+' .step')[S.st[c.id]-1];if(st)st.scrollIntoView({block:'nearest'});return}
+ if(a==='ok'){const c=T.flatMap(x=>x.cards).find(x=>x.id===b.dataset.c);S.u[c.id]=1;save();syncCard(c);syncGate(T.find(x=>x.cards.includes(c)));return}
+ const id=b.dataset.t,t=TASK[id];if(!t)return;
+ const el=document.getElementById(id);
+ if(a==='opt'){if(S.s[id]&&S.s[id].ok)return;(S.v[id]||(S.v[id]=[]))[+b.dataset.i]=+b.dataset.j;el.querySelectorAll(`.opt[data-i="${b.dataset.i}"]`).forEach(x=>x.classList.remove('right','wrong'));el.querySelector('.fb').textContent='';save();syncTask(t);return}
+ if(a==='check'){check(id);return}
+ if(a==='hint'){const h=el.querySelector('.hint');h.hidden=!h.hidden;b.textContent=h.hidden?'Подсказка':'Скрыть подсказку';if(!h.hidden){(S.s[id]||(S.s[id]={})).h=1;save()}return}
+ if(a==='sol'){const s=el.querySelector('.sol');s.hidden=!s.hidden;b.textContent=s.hidden?'Решение':'Скрыть решение';if(!s.hidden){const r=S.s[id]||(S.s[id]={});if(!r.ok)r.sol=1;save()}return}
+});
+document.addEventListener('input',e=>{
+ const i=e.target.closest('input[data-t]');if(!i)return;
+ (S.v[i.dataset.t]||(S.v[i.dataset.t]=[]))[+i.dataset.i]=i.value;i.className='';
+ const fb=document.getElementById(i.dataset.t).querySelector('.fb');if(fb.classList.contains('bad'))fb.textContent='';
+ save();
+});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Enter')return;const i=e.target.closest('input[data-t]');if(!i)return;e.preventDefault();check(i.dataset.t);
+});
+
+/* ---------- итог ---------- */
+document.getElementById('finalBtn').addEventListener('click',()=>{
+ MAIN.forEach(t=>{const r=S.s[t.id];if(r&&r.ok)return;if(!isOpen(t.tp))return;const v=S.v[t.id]||[];if(t.p.every((p,i)=>p.t==='n'?clean(v[i])!=='':v[i]!=null))check(t.id)});
+ const N=MAIN.length,ok=MAIN.filter(t=>S.s[t.id]&&S.s[t.id].ok);
+ const ft=ok.filter(t=>S.s[t.id].ft).length,viaSol=ok.filter(t=>S.s[t.id].sol);
+ const miss=MAIN.filter(t=>!(S.s[t.id]&&S.s[t.id].ok));
+ const pct=Math.round(100*ok.length/N);
+ const verdict=pct>=90?'Отлично! Ты хорошо готов к контрольной. Перед ней просто пробеги глазами объяснения ещё раз.'
+  :pct>=70?'Хорошо! Большая часть получается. Дорешай задания из списка ниже — и будешь готов.'
+  :pct>=40?'Неплохое начало. Вернись к нерешённым заданиям, перечитай объяснения к ним и пользуйся подсказками.'
+  :'Не спеши. Иди по темам по порядку: объяснения → примеры → задания. Каждое решённое задание — шаг к хорошей оценке.';
+ const rows=T.map(tp=>{const d=tp.tasks.filter(t=>S.s[t.id]&&S.s[t.id].ok).length;return `<div class="trow"><span>${tp.n} ${tp.title}</span><div class="tr"><i style="width:${100*d/tp.tasks.length}%;background:${tp.c}"></i></div><span>${d} / ${tp.tasks.length}</span></div>`}).join('');
+ const btn=t=>`<button type="button" data-go="${t.id}">${t.tp.n}, задание ${t.no}${isOpen(t.tp)?'':' (тема закрыта)'}</button>`;
+ document.getElementById('result').innerHTML=`<div class="res">
+<div class="score">${ok.length} из ${N}</div><div style="color:var(--mut);font-weight:700">заданий решено правильно (${pct}%)</div>
+<div class="verdict">${verdict}</div>${rows}
+<p>С первой попытки, без подсмотра решения: <b>${ft}</b>.${viaSol.length?` Решено после просмотра решения: <b>${viaSol.length}</b>.`:''}</p>
+${miss.length?`<p style="margin-bottom:0"><b>Ещё не решены</b> (нажми, чтобы перейти):</p><div class="miss">${miss.map(btn).join('')}</div>`:'<p><b>Все задания решены!</b></p>'}
+${viaSol.length?`<p style="margin-bottom:0"><b>Стоит перерешать самостоятельно</b> (ты смотрел решение):</p><div class="miss">${viaSol.map(btn).join('')}</div>`:''}
+</div>`;
+});
+document.getElementById('result').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=TASK[b.dataset.go];const tgt=isOpen(t.tp)?document.getElementById(t.id):document.getElementById('gate-'+t.tp.id);tgt.scrollIntoView({block:'center'})});
+
+const rb=document.getElementById('resetBtn');let armed=false;
+rb.addEventListener('click',()=>{
+ if(!armed){armed=true;rb.textContent='Точно стереть весь прогресс? Нажми ещё раз';setTimeout(()=>{armed=false;rb.textContent='Начать заново'},5000);return}
+ S={u:{},st:{},s:{},v:{}};save();armed=false;rb.textContent='Начать заново';document.getElementById('result').innerHTML='';renderAll();window.scrollTo(0,0);
+});
+
+renderAll();
+}
+</script>
+</body>
+</html>
