@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренажёр по физике, 8 класс: § 1–45</title>
+<style>
+:root{
+  --paper:#fbf8f2; --ink:#1f2328; --muted:#5d6470; --line:#e3ddd0;
+  --accent:#8a3b2e; --accent2:#2f5d8a; --ok:#2e7d4f; --okbg:#e8f4ec;
+  --bad:#b23b3b; --badbg:#fbeaea; --hintbg:#fff6dc; --card:#ffffff;
+  --theory:#f3efe6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:17px/1.55 "PT Serif","Georgia","Times New Roman",serif}
+.ui,button,input,.bar{font-family:"PT Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 80px}
+header.top{padding:38px 0 10px}
+header.top h1{font-size:30px;line-height:1.2;margin:0 0 8px;color:var(--accent)}
+header.top p{margin:6px 0;color:var(--muted)}
+.bar{position:sticky;top:0;z-index:20;background:rgba(251,248,242,.96);backdrop-filter:blur(4px);
+  border-bottom:1px solid var(--line);padding:8px 18px}
+.bar .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:14px;font-size:14px}
+.prog{flex:1;height:8px;background:#ebe5d8;border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--ok));transition:width .4s}
+.bar button{font-size:13px;padding:4px 10px}
+h2.topic{font-size:24px;margin:56px 0 4px;color:var(--accent);line-height:1.25}
+.paras{font-family:"PT Sans","Segoe UI",system-ui,sans-serif;font-size:14px;color:var(--muted);margin-bottom:14px}
+.theory{background:var(--theory);border-left:4px solid var(--accent);padding:14px 20px;border-radius:4px}
+.theory h3{font-size:18px;margin:16px 0 6px}
+.theory h3:first-child{margin-top:4px}
+.theory p{margin:8px 0}
+.theory ul{margin:6px 0;padding-left:22px}
+.example{background:#fff;border:1px dashed #c9bfa9;border-radius:6px;padding:10px 14px;margin:12px 0}
+.example b.lbl{color:var(--accent2);font-family:"PT Sans","Segoe UI",sans-serif;font-size:14px;letter-spacing:.03em;text-transform:uppercase}
+.key{background:#fff;border:1px solid #d8cfbd;border-radius:6px;padding:6px 12px;margin:10px 0;display:inline-block}
+.f{font-style:italic;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.3px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+table.t{border-collapse:collapse;margin:8px 0;font-size:15px;background:#fff}
+table.t td,table.t th{border:1px solid #d6ccb8;padding:3px 8px;text-align:center}
+table.t th{background:#f1ebde;font-weight:600}
+.block-title{font-family:"PT Sans","Segoe UI",sans-serif;font-weight:700;font-size:15px;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--muted);margin:26px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:12px 0;position:relative;transition:opacity .3s,filter .3s}
+.card.check{border-left:4px solid var(--accent2)}
+.card.solved{border-color:#b9dcc6}
+.card .num{font-family:"PT Sans","Segoe UI",sans-serif;font-weight:700;color:var(--accent2);margin-right:6px}
+.card.solved .num::after{content:" ✓";color:var(--ok)}
+.q{margin:0 0 10px}
+.fig{text-align:center;margin:8px 0 12px}
+.fig svg{max-width:100%;height:auto}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font:inherit;font-size:16px;padding:8px 12px;border:1px solid #d3cab8;border-radius:6px;background:#fdfcf9;cursor:pointer;color:var(--ink);transition:background .15s,border-color .15s}
+.opt:hover{background:#f4efe3}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);text-decoration:line-through;text-decoration-color:rgba(178,59,59,.5)}
+.opt:disabled{cursor:default}
+.numrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.numrow input{font-size:18px;padding:7px 10px;width:170px;border:1px solid #c9bfa9;border-radius:6px}
+.numrow input.okin{border-color:var(--ok);background:var(--okbg)}
+.numrow input.badin{border-color:var(--bad);background:var(--badbg)}
+.numrow .unit{color:var(--muted)}
+button{cursor:pointer;border-radius:6px;border:1px solid #c9bfa9;background:#fff;padding:6px 12px;font-size:14px;color:var(--ink)}
+button:hover{background:#f4efe3}
+button.go{background:var(--accent2);border-color:var(--accent2);color:#fff}
+button.go:hover{background:#264d73}
+button.sq{font-size:18px;font-weight:700;width:44px;padding:4px 0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.box{margin-top:10px;padding:10px 14px;border-radius:6px;font-size:16px;display:none}
+.box.show{display:block;animation:fade .25s}
+.box.hint{background:var(--hintbg);border:1px solid #ecd9a0}
+.box.sol{background:#eef3f9;border:1px solid #c6d6e8}
+.box.exp{background:var(--okbg);border:1px solid #b9dcc6}
+.box.err{background:var(--badbg);border:1px solid #eac2c2}
+.box b.h{font-family:"PT Sans","Segoe UI",sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+@keyframes fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.tasks.locked .card{filter:blur(2.5px) grayscale(.6);opacity:.45;pointer-events:none;user-select:none}
+.lockmsg{font-family:"PT Sans","Segoe UI",sans-serif;background:#efe9dc;border:1px solid #d8cfbd;border-radius:8px;padding:10px 14px;margin:10px 0;color:#6b5a3a}
+.lockmsg.open{background:var(--okbg);border-color:#b9dcc6;color:var(--ok)}
+.final{margin-top:60px;padding:18px 20px;border:2px solid var(--accent2);border-radius:10px;background:#fff}
+svg text{font-family:"PT Sans","Segoe UI",Arial,sans-serif}
+@media (max-width:600px){body{font-size:16px}h2.topic{font-size:21px}header.top h1{font-size:24px}.numrow input{width:130px}}
+</style>
+</head>
+<body>
+<div class="bar ui"><div class="in">
+  <span id="stat">Решено 0 из 0</span>
+  <div class="prog"><i id="progi"></i></div>
+  <button id="reset" title="Стереть сохранённый прогресс">Сбросить</button>
+</div></div>
+<div class="wrap">
+<header class="top">
+  <h1>Физика, 8 класс: тренажёр по § 1–45</h1>
+  <p>По учебнику И. М. Пёрышкина, А. И. Иванова «Физика. 8 класс. Базовый уровень». Тепловые явления и электрические явления до параллельного соединения проводников.</p>
+  <p class="ui" style="font-size:15px">Как работать: прочитайте теорию и разберите пример → ответьте на контрольные вопросы (они открывают задания темы) → решайте задания. Неверный ответ — появится подсказка, верный — объяснение. Кнопка <b>√</b> рядом с полем ввода вставляет знак корня: например, <b>√2</b> или <b>2√3</b>. Дробную часть можно отделять запятой. Прогресс сохраняется в этом браузере.</p>
+</header>
+<main id="app"></main>
+<div class="final ui" id="final"></div>
+</div>
+<script>
+// ===== helpers =====
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const NS='xmlns="http://www.w3.org/2000/svg"';
+const C={ink:'#1f2328',mut:'#6b7280',red:'#c0392b',blue:'#2f5d8a',grn:'#2e7d4f',org:'#d9822b',water:'#bcd9ef',wline:'#5b93c2'};
+
+// --- graph ---
+function graph(o){
+  const W=o.w||380,H=o.h||250,L=48,R=18,T=18,B=40;
+  const pw=W-L-R, ph=H-T-B;
+  const X=x=>L+(x-o.x0)/(o.x1-o.x0)*pw, Y=y=>T+(o.y1-y)/(o.y1-o.y0)*ph;
+  let s=`<svg ${NS} viewBox="0 0 ${W} ${H}" width="${W}">`;
+  for(let x=o.x0;x<=o.x1+1e-9;x+=o.dx){s+=`<line x1="${X(x)}" y1="${T}" x2="${X(x)}" y2="${T+ph}" stroke="#e5e0d5"/>`;
+    s+=`<text x="${X(x)}" y="${T+ph+15}" font-size="11" text-anchor="middle" fill="${C.mut}">${+x.toFixed(2)}</text>`;}
+  for(let y=o.y0;y<=o.y1+1e-9;y+=o.dy){s+=`<line x1="${L}" y1="${Y(y)}" x2="${L+pw}" y2="${Y(y)}" stroke="#e5e0d5"/>`;
+    s+=`<text x="${L-6}" y="${Y(y)+4}" font-size="11" text-anchor="end" fill="${C.mut}">${+y.toFixed(2)}</text>`;}
+  const ax=o.y0<0?Y(0):T+ph;
+  s+=`<line x1="${L}" y1="${T+ph}" x2="${L}" y2="${T-6}" stroke="${C.ink}" stroke-width="1.4"/><path d="M${L-4},${T-2} L${L},${T-10} L${L+4},${T-2}" fill="none" stroke="${C.ink}" stroke-width="1.4"/>`;
+  s+=`<line x1="${L}" y1="${ax}" x2="${L+pw+8}" y2="${ax}" stroke="${C.ink}" stroke-width="1.4"/><path d="M${L+pw+4},${ax-4} L${L+pw+12},${ax} L${L+pw+4},${ax+4}" fill="none" stroke="${C.ink}" stroke-width="1.4"/>`;
+  s+=`<text x="${L+pw+4}" y="${H-6}" font-size="12" text-anchor="end" fill="${C.ink}">${o.xl}</text>`;
+  s+=`<text x="${L+6}" y="${T-6}" font-size="12" fill="${C.ink}">${o.yl}</text>`;
+  (o.lines||[]).forEach(l=>{
+    s+=`<polyline points="${l.p.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="${l.c||C.red}" stroke-width="2.6" stroke-linejoin="round"/>`;
+    (l.dots||[]).forEach(d=>{s+=`<circle cx="${X(d[0])}" cy="${Y(d[1])}" r="3.5" fill="${l.c||C.red}"/><text x="${X(d[0])+(d[3]||5)}" y="${Y(d[1])+(d[4]||-7)}" font-size="13" font-weight="700" fill="${C.ink}">${d[2]}</text>`;});
+    if(l.lab) s+=`<text x="${X(l.lab[0])}" y="${Y(l.lab[1])}" font-size="13" font-weight="700" fill="${l.c||C.red}">${l.lab[2]}</text>`;
+  });
+  return s+'</svg>';
+}
+
+// --- circuit parts (horizontal unless v) ---
+const wire=(pts)=>`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${C.ink}" stroke-width="2"/>`;
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.5" fill="${C.ink}"/>`;
+function resH(x,y,lab){return `<rect x="${x-22}" y="${y-8}" width="44" height="16" fill="#fff" stroke="${C.ink}" stroke-width="2"/>`+(lab?`<text x="${x}" y="${y-14}" font-size="13" text-anchor="middle">${lab}</text>`:'');}
+function meter(x,y,ch,col){return `<circle cx="${x}" cy="${y}" r="13" fill="#fff" stroke="${col||C.ink}" stroke-width="2"/><text x="${x}" y="${y+5}" font-size="14" font-weight="700" text-anchor="middle" fill="${col||C.ink}">${ch}</text>`;}
+function lamp(x,y){return `<circle cx="${x}" cy="${y}" r="12" fill="#fff" stroke="${C.ink}" stroke-width="2"/><line x1="${x-8.5}" y1="${y-8.5}" x2="${x+8.5}" y2="${y+8.5}" stroke="${C.ink}" stroke-width="2"/><line x1="${x+8.5}" y1="${y-8.5}" x2="${x-8.5}" y2="${y+8.5}" stroke="${C.ink}" stroke-width="2"/>`;}
+// battery vertical at x, centred y: long (+) plate on top
+function batV(x,y,lab){return `<line x1="${x-14}" y1="${y-4}" x2="${x+14}" y2="${y-4}" stroke="${C.ink}" stroke-width="2"/><line x1="${x-7}" y1="${y+4}" x2="${x+7}" y2="${y+4}" stroke="${C.ink}" stroke-width="5"/><text x="${x+18}" y="${y-6}" font-size="12">+</text><text x="${x+12}" y="${y+14}" font-size="13">−</text>`+(lab?`<text x="${x-20}" y="${y+5}" font-size="13" text-anchor="end">${lab}</text>`:'');}
+// battery horizontal: long plate left (+)
+function batH(x,y){return `<line x1="${x-4}" y1="${y-14}" x2="${x-4}" y2="${y+14}" stroke="${C.ink}" stroke-width="2"/><line x1="${x+4}" y1="${y-7}" x2="${x+4}" y2="${y+7}" stroke="${C.ink}" stroke-width="5"/>`;}
+function keyH(x,y,closed){return dot(x-14,y)+dot(x+14,y)+`<line x1="${x-14}" y1="${y}" x2="${x+12}" y2="${closed?y:y-14}" stroke="${C.ink}" stroke-width="2"/>`;}
+
+// ===== figures =====
+const FIG={};
+FIG.capill=`<svg ${NS} viewBox="0 0 340 200" width="340">
+<rect x="20" y="110" width="300" height="70" fill="${C.water}" stroke="${C.ink}" stroke-width="2"/>
+<line x1="20" y1="110" x2="320" y2="110" stroke="${C.wline}" stroke-width="2"/>
+${[[90,3,'1'],[170,7,'2'],[250,13,'3']].map(([x,r,n])=>`<rect x="${x-r-2}" y="20" width="${2*r+4}" height="150" fill="#fff" fill-opacity=".55" stroke="${C.ink}" stroke-width="1.6"/><rect x="${x-r}" y="110" width="${2*r}" height="58" fill="${C.water}"/><text x="${x}" y="15" font-size="14" font-weight="700" text-anchor="middle">${n}</text><text x="${x}" y="70" font-size="16" text-anchor="middle" fill="${C.mut}">?</text>`).join('')}
+<text x="170" y="196" font-size="12" text-anchor="middle" fill="${C.mut}">Стеклянные трубки разного диаметра в воде</text></svg>`;
+
+FIG.icetube=`<svg ${NS} viewBox="-24 0 344 230" width="344">
+<path d="M120,20 L120,190 Q140,215 160,190 L160,20" fill="${C.water}" stroke="${C.ink}" stroke-width="2"/>
+<rect x="121" y="20" width="38" height="12" fill="#fff"/>
+<path d="M128,172 L150,168 L154,186 L132,192 Z" fill="#eef7ff" stroke="${C.blue}" stroke-width="1.5"/>
+<rect x="114" y="196" width="52" height="5" fill="${C.mut}"/><text x="176" y="190" font-size="12">грузик со льдом</text>
+<path d="M200,70 Q180,40 196,20 Q206,40 214,28 Q224,52 206,74 Z" fill="${C.org}" opacity=".85"/>
+<path d="M164,48 L196,48" stroke="${C.red}" stroke-width="2" marker-end="url(#ar)"/>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="0" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="${C.red}"/></marker></defs>
+<text x="196" y="96" font-size="12">пламя у верхней</text><text x="196" y="110" font-size="12">части пробирки</text>
+<text x="112" y="56" font-size="12" text-anchor="end">вода у поверхности</text><text x="112" y="70" font-size="12" text-anchor="end">кипит</text>
+</svg>`;
+
+FIG.heat2=graph({x0:0,x1:6,dx:1,y0:0,y1:100,dy:20,xl:'τ, мин',yl:'t, °C',lines:[
+ {p:[[0,20],[5,80]],c:C.red,lab:[5.15,83,'1']},{p:[[0,20],[5,50]],c:C.blue,lab:[5.15,52,'2']}]});
+
+FIG.melt=graph({x0:0,x1:14,dx:2,y0:-20,y1:30,dy:10,xl:'τ, мин',yl:'t, °C',w:400,lines:[
+ {p:[[0,-20],[2,0],[8,0],[12,20]],c:C.red,dots:[[0,-20,'A',6,4],[2,0,'B',-6,-9],[8,0,'C',2,14],[12,20,'D',6,4]]}]});
+
+FIG.cool=graph({x0:0,x1:12,dx:2,y0:100,y1:320,dy:40,xl:'τ, мин',yl:'t, °C',w:400,lines:[
+ {p:[[0,300],[2,232],[8,232],[11,150]],c:C.blue,dots:[[2,232,'',0,0],[8,232,'',0,0]]}]})
+ .replace('</svg>',`<text x="190" y="128" font-size="12" fill="${C.blue}">232 °C</text></svg>`);
+
+FIG.psychro=(()=>{
+  const th=(x,t,wet,lab)=>{
+    const y0=200,y1=30,Y=v=>y0-(v-0)/30*(y0-y1);
+    let s=`<rect x="${x-9}" y="${y1-8}" width="18" height="${y0-y1+16}" rx="9" fill="#fff" stroke="${C.ink}" stroke-width="1.6"/>`;
+    if(wet){s+=`<path d="M${x-13},${y0+10} L${x+13},${y0+10} L${x+5},${y0+60} L${x-5},${y0+60} Z" fill="#e8e1cf" stroke="${C.mut}"/><rect x="${x-26}" y="${y0+58}" width="52" height="18" fill="${C.water}" stroke="${C.ink}"/>`;}
+    s+=`<circle cx="${x}" cy="${y0+18}" r="11" fill="${C.red}" stroke="${C.ink}" stroke-width="1.6"/>`;
+    if(wet){s+=`<circle cx="${x}" cy="${y0+18}" r="12" fill="#e8e1cf" fill-opacity=".75" stroke="${C.mut}"/>`;}
+    s+=`<rect x="${x-3}" y="${Y(t)}" width="6" height="${y0+10-Y(t)}" fill="${C.red}"/>`;
+    for(let v=0;v<=30;v+=2){const L=v%10==0?14:8;s+=`<line x1="${x+9}" y1="${Y(v)}" x2="${x+9+L}" y2="${Y(v)}" stroke="${C.ink}" stroke-width="1"/>`;if(v%10==0)s+=`<text x="${x+27}" y="${Y(v)+4}" font-size="11">${v}</text>`;}
+    s+=`<text x="${x}" y="${y1-16}" font-size="13" text-anchor="middle" font-weight="700">${lab}</text>`;
+    return s;};
+  return `<svg ${NS} viewBox="0 0 300 300" width="300">${th(90,20,false,'сухой')}${th(200,16,true,'влажный')}<text x="200" y="296" font-size="11" text-anchor="middle" fill="${C.mut}">ткань смочена водой</text></svg>`;
+})();
+
+function engine(inOpen,outOpen,dir,spark,title){
+  const top=40,cylTop=60,cylBot=210,px=dir==='down'?150:95;
+  let s=`<svg ${NS} viewBox="0 0 260 270" width="230">`;
+  s+=`<rect x="70" y="${cylTop}" width="120" height="${cylBot-cylTop}" fill="#f6f3ec" stroke="${C.ink}" stroke-width="3"/>`;
+  s+=`<rect x="70" y="${top}" width="120" height="20" fill="#d9d2c3" stroke="${C.ink}" stroke-width="2"/>`;
+  // valves
+  const v=(x,open,lab,col)=>{const y=open?86:62;return `<line x1="${x}" y1="${top-24}" x2="${x}" y2="${y}" stroke="${C.ink}" stroke-width="3"/><path d="M${x-14},${y} L${x+14},${y} L${x+8},${y-6} L${x-8},${y-6} Z" fill="${col}" stroke="${C.ink}"/><text x="${x}" y="${top-28}" font-size="12" text-anchor="middle">${lab}</text>`;};
+  s+=v(95,inOpen,'клапан 1',C.blue)+v(165,outOpen,'клапан 2',C.org);
+  if(spark){s+=`<path d="M130,62 l-6,10 l8,0 l-6,12" fill="none" stroke="${C.red}" stroke-width="2.5"/><circle cx="130" cy="60" r="4" fill="${C.ink}"/>`;}
+  if(spark) s+=`<rect x="72" y="${cylTop}" width="116" height="${px-cylTop}" fill="#f9c784" opacity=".7"/>`;
+  s+=`<rect x="74" y="${px}" width="112" height="26" fill="#9aa3ad" stroke="${C.ink}" stroke-width="2"/>`;
+  s+=`<line x1="130" y1="${px+26}" x2="130" y2="250" stroke="${C.ink}" stroke-width="5"/>`;
+  const ay=px+13, up=dir==='up';
+  s+=`<path d="M220,${up?ay+30:ay-30} L220,${up?ay-30:ay+30}" stroke="${C.red}" stroke-width="3"/><path d="M212,${up?ay-22:ay+22} L220,${up?ay-34:ay+34} L228,${up?ay-22:ay+22}" fill="none" stroke="${C.red}" stroke-width="3"/>`;
+  s+=`<text x="12" y="265" font-size="12" fill="${C.mut}">${title||''}</text>`;
+  return s+'</svg>';
+}
+FIG.eng_work=engine(false,false,'down',true,'Оба клапана закрыты, проскочила искра');
+FIG.eng_in=engine(true,false,'down',false,'Клапан 1 открыт, клапан 2 закрыт');
+FIG.eng_out=engine(false,true,'up',false,'Клапан 1 закрыт, клапан 2 открыт');
+
+FIG.atom=`<svg ${NS} viewBox="0 0 300 275" width="300">
+<ellipse cx="150" cy="120" rx="125" ry="50" fill="none" stroke="${C.mut}" stroke-dasharray="4 3"/>
+<ellipse cx="150" cy="120" rx="125" ry="50" fill="none" stroke="${C.mut}" stroke-dasharray="4 3" transform="rotate(60 150 120)"/>
+<ellipse cx="150" cy="120" rx="125" ry="50" fill="none" stroke="${C.mut}" stroke-dasharray="4 3" transform="rotate(-60 150 120)"/>
+${[[140,112,1],[156,110,0],[148,124,1],[162,124,0],[136,128,0],[152,138,1],[164,138,0]].map(([x,y,p])=>`<circle cx="${x}" cy="${y}" r="9" fill="${p?C.red:'#9aa3ad'}" stroke="${C.ink}"/>`+(p?`<text x="${x}" y="${y+4}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">+</text>`:'')).join('')}
+${[[275,120],[87.5,11.75],[87.5,228.25]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${C.blue}"/><text x="${x}" y="${y+4}" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">−</text>`).join('')}
+<circle cx="20" cy="262" r="6" fill="${C.red}"/><text x="30" y="266" font-size="12">протон</text>
+<circle cx="100" cy="262" r="6" fill="#9aa3ad"/><text x="110" y="266" font-size="12">нейтрон</text>
+<circle cx="185" cy="262" r="6" fill="${C.blue}"/><text x="195" y="266" font-size="12">электрон</text></svg>`;
+
+FIG.symbols=`<svg ${NS} viewBox="0 0 440 110" width="440">
+<g>${wire([[20,50],[48,50]])}<line x1="48" y1="36" x2="48" y2="64" stroke="${C.ink}" stroke-width="2"/><line x1="56" y1="43" x2="56" y2="57" stroke="${C.ink}" stroke-width="5"/>${wire([[56,50],[84,50]])}<text x="52" y="95" font-size="16" font-weight="700" text-anchor="middle">1</text></g>
+<g>${wire([[130,50],[150,50]])}${lamp(162,50)}${wire([[174,50],[194,50]])}<text x="162" y="95" font-size="16" font-weight="700" text-anchor="middle">2</text></g>
+<g>${wire([[240,50],[258,50]])}${resH(280,50)}${wire([[302,50],[320,50]])}<text x="280" y="95" font-size="16" font-weight="700" text-anchor="middle">3</text></g>
+<g>${wire([[350,50],[372,50]])}${keyH(386,50,false)}${wire([[400,50],[422,50]])}<text x="386" y="95" font-size="16" font-weight="700" text-anchor="middle">4</text></g></svg>`;
+
+FIG.meters=(()=>{
+  const sch=(ox,good,lab)=>{
+    let s=`<g transform="translate(${ox},0)">`;
+    // loop: battery left side x=20, top y=40, bottom y=170, right x=190
+    s+=wire([[20,95],[20,40],[60,40]]);
+    s+=batV(20,105)+wire([[20,109],[20,170],[190,170],[190,40]]);
+    if(good){ s+=meter(75,40,'A',C.blue)+wire([[88,40],[115,40]])+wire([[155,40],[190,40]])+lamp(135,40);
+      s+=wire([[115,40],[115,100],[122,100]])+meter(135,100,'V',C.red)+wire([[148,100],[155,100],[155,40]])+dot(115,40)+dot(155,40);
+      s=s.replace(wire([[20,95],[20,40],[60,40]]),wire([[20,95],[20,40],[62,40]]));
+    } else {
+      s+=meter(75,40,'V',C.red)+wire([[88,40],[115,40]])+wire([[155,40],[190,40]])+lamp(135,40);
+      s+=wire([[115,40],[115,100],[122,100]])+meter(135,100,'A',C.blue)+wire([[148,100],[155,100],[155,40]])+dot(115,40)+dot(155,40);
+    }
+    s+=`<text x="105" y="200" font-size="15" font-weight="700" text-anchor="middle">${lab}</text></g>`;
+    return s;};
+  return `<svg ${NS} viewBox="0 0 440 210" width="440">${sch(10,true,'а')}${sch(230,false,'б')}</svg>`;
+})();
+
+FIG.iu=graph({x0:0,x1:8,dx:1,y0:0,y1:4,dy:0.5,xl:'U, В',yl:'I, А',lines:[
+ {p:[[0,0],[8,4]],c:C.red,lab:[6.4,3.6,'1']},{p:[[0,0],[8,2]],c:C.blue,lab:[7.2,2.05,'2']}]});
+
+FIG.rheo=`<svg ${NS} viewBox="0 0 380 200" width="380">
+<rect x="60" y="90" width="260" height="46" rx="8" fill="#efe6d2" stroke="${C.ink}" stroke-width="2"/>
+${Array.from({length:26},(_,i)=>`<line x1="${70+i*9.6}" y1="90" x2="${74+i*9.6}" y2="136" stroke="#8a6d3b" stroke-width="2"/>`).join('')}
+<rect x="50" y="56" width="280" height="8" fill="#9aa3ad" stroke="${C.ink}"/>
+<path d="M150,64 L150,90 M140,64 L160,64 L150,92 Z" fill="${C.ink}" stroke="${C.ink}" stroke-width="2"/>
+<rect x="138" y="50" width="24" height="18" rx="3" fill="#c9cfd6" stroke="${C.ink}" stroke-width="2"/>
+<path d="M170,40 L230,40" stroke="${C.red}" stroke-width="3"/><path d="M222,33 L232,40 L222,47" fill="none" stroke="${C.red}" stroke-width="3"/>
+<text x="176" y="30" font-size="12" fill="${C.red}">ползунок сдвигают</text>
+<circle cx="60" cy="150" r="6" fill="#fff" stroke="${C.ink}" stroke-width="2"/><text x="45" y="176" font-size="14" font-weight="700">A</text>
+<circle cx="330" cy="60" r="6" fill="#fff" stroke="${C.ink}" stroke-width="2"/><text x="340" y="56" font-size="14" font-weight="700">C</text>
+<text x="80" y="160" font-size="11" fill="${C.mut}">ток идёт от клеммы A по виткам до ползунка</text>
+<text x="70" y="190" font-size="12">Реостат включён в цепь клеммами A и C</text></svg>`;
+
+function seriesFig(l1,l2,ut){
+  return `<svg ${NS} viewBox="0 0 320 190" width="320">${wire([[60,85],[60,40],[95,40]])}${resH(117,40,l1)}${wire([[139,40],[195,40]])}${resH(217,40,l2)}${wire([[239,40],[290,40],[290,160],[60,160],[60,99]])}${batV(60,93,ut)}</svg>`;}
+function parFig(l1,l2,ut){
+  return `<svg ${NS} viewBox="0 0 340 220" width="340">${wire([[30,105],[30,40],[110,40],[110,150]])}${batV(30,113,ut)}${wire([[30,121],[30,195],[290,195],[290,60]])}
+  ${wire([[110,60],[178,60]])}${resH(200,60,l1)}${wire([[222,60],[290,60]])}${wire([[110,150],[178,150]])}${resH(200,150,l2)}${wire([[222,150],[290,150]])}${dot(110,60)}${dot(110,150)}${dot(290,150)}<text x="100" y="100" font-size="13" text-anchor="end">A</text><text x="300" y="104" font-size="13">B</text></svg>`;}
+
+// ===== CONTENT =====
+// mc: opts[0] — верный ответ (порядок перемешивается при показе), keep:true — не перемешивать, a — индекс верного
+// num: ans — число, unit, tol (относит.), sqrt:true — показывать кнопку √
+const TOPICS=[
+// ---------------------------------------------------------------- 1
+{title:'Строение вещества. Агрегатные состояния. Смачивание',paras:'§ 1–3',
+theory:`
+<h3>Три положения молекулярно-кинетической теории (МКТ)</h3>
+<ul>
+<li><b>Вещество состоит из частиц</b> (молекул, атомов), между которыми есть промежутки. Доказательства: тепловое расширение, диффузия, сжимаемость газов.</li>
+<li><b>Частицы непрерывно и хаотично движутся.</b> Доказательства: <b>диффузия</b> (самопроизвольное взаимное проникновение веществ) и <b>броуновское движение</b> (беспорядочное движение крупной видимой частицы под ударами молекул).</li>
+<li><b>Частицы взаимодействуют</b>: притягиваются и отталкиваются. Если тело растягивают — преобладает притяжение, если сжимают — отталкивание. Доказательство: упругость, тело восстанавливает форму.</li>
+</ul>
+<p>Размер атома — порядка 10<sup>−10</sup> м. Чем выше температура, тем быстрее движутся частицы и тем быстрее идёт диффузия.</p>
+<h3>Агрегатные состояния</h3>
+<table class="t"><tr><th></th><th>Форма</th><th>Объём</th><th>Частицы</th></tr>
+<tr><td>Газ</td><td>нет</td><td>нет</td><td>далеко, почти не взаимодействуют, летают</td></tr>
+<tr><td>Жидкость</td><td>нет</td><td>есть</td><td>близко, колеблются и «перескакивают»</td></tr>
+<tr><td>Твёрдое тело</td><td>есть</td><td>есть</td><td>очень близко, колеблются около своих мест</td></tr></table>
+<p><b>Кристаллы</b> (соль, лёд, металлы) — частицы стоят в строгом порядке, в кристаллической решётке. <b>Аморфные тела</b> (стекло, янтарь, смола) — строгого порядка нет, они очень медленно «текут».</p>
+<h3>Смачивание и капилляры</h3>
+<p>Жидкость <b>смачивает</b> поверхность, если её молекулы притягиваются к молекулам поверхности сильнее, чем друг к другу (вода — стекло). Иначе — не смачивает (ртуть — стекло, вода — жир).</p>
+<p>В узкой трубке (капилляре) смачивающая жидкость <b>поднимается</b> выше уровня в сосуде, несмачивающая — <b>опускается</b>. Чем <b>уже</b> трубка, тем сильнее эффект.</p>
+<div class="example"><b class="lbl">Пример</b><br>Почему запах духов через минуту чувствуется во всей комнате? Молекулы духов непрерывно и хаотично движутся и проникают в промежутки между молекулами воздуха — это диффузия. Значит, этот опыт подтверждает и второе положение МКТ (движение), и первое (есть промежутки).</div>`,
+checks:[
+{q:'Какое явление прямо показывает, что частицы вещества хаотично движутся?',opts:['Броуновское движение','Упругость пружины','Смачивание стекла водой','Существование кристаллов'],hint:'Вспомните опыт с крупинками краски в воде под микроскопом: они дрожат и мечутся без причины.',exp:'Крупную частицу беспорядочно толкают молекулы жидкости — значит, молекулы сами движутся хаотично.'},
+{q:'Какое вещество сохраняет объём, но не сохраняет форму?',opts:['Жидкость','Газ','Твёрдое тело','Кристалл'],hint:'Воду из стакана перелили в бутылку — что поменялось, а что нет?',exp:'Жидкость принимает форму сосуда, но её объём не меняется.'},
+{q:'Вода смачивает стекло. Что будет с водой в узкой стеклянной трубке?',opts:['Поднимется выше уровня в сосуде','Опустится ниже уровня','Останется на том же уровне','Вытечет из трубки'],hint:'Смачивающая жидкость «тянется» по стенкам вверх.',exp:'Смачивающая жидкость в капилляре поднимается.'}
+],
+tasks:[
+{q:'Что такое броуновская частица?',opts:['Видимая крупинка вещества, которую беспорядочно толкают молекулы жидкости или газа','Отдельная молекула воды, видимая в микроскоп','Атом, который движется быстрее других','Частица, движущаяся только по прямой'],hint:'Молекулы в оптический микроскоп не видны. А что же тогда видно?',exp:'Броуновская частица в тысячи раз больше молекулы. Её движение — следствие ударов невидимых молекул.',sol:'Молекулы настолько малы, что их не видно даже в оптический микроскоп. Видна крупная частица (пыльца, краска), её с разных сторон неодинаково толкают молекулы, поэтому она движется по ломаной линии. Значит, это не сама молекула, а «свидетель» движения молекул.'},
+{q:'В каком случае диффузия пойдёт быстрее?',opts:['Капля чернил в горячей воде','Капля чернил в холодной воде','Кристалл соли в холодной воде','Скорость не зависит от температуры'],hint:'От чего зависит скорость движения молекул?',exp:'Чем выше температура, тем быстрее молекулы, тем быстрее идёт диффузия.',sol:'Диффузия — результат хаотичного движения молекул. С ростом температуры скорость движения молекул растёт, поэтому чернила в горячей воде распределяются быстрее. (Кстати, в газах диффузия идёт быстрее, чем в жидкостях, а в твёрдых телах — очень медленно.)'},
+{q:'В какой трубке вода поднимется выше всего?',fig:'capill',opts:['В трубке 1','В трубке 2','В трубке 3','Во всех одинаково'],keep:true,a:0,hint:'Чем уже капилляр, тем сильнее проявляется смачивание.',exp:'Трубка 1 самая узкая — в ней подъём наибольший.',sol:'Вода смачивает стекло, поэтому в трубках поднимается. Высота подъёма тем больше, чем меньше диаметр трубки. Самая узкая — трубка 1, в ней вода поднимется выше всего, в трубке 3 — ниже всего.'},
+{q:'Стеклянную трубку опустили в ртуть. Ртуть стекло не смачивает. Что произойдёт?',opts:['Ртуть в трубке будет ниже, чем в сосуде','Ртуть поднимется выше, чем в сосуде','Уровни будут одинаковы','Ртуть заполнит трубку доверху'],hint:'Это тот же капилляр, только жидкость «не любит» стенки.',exp:'Несмачивающая жидкость в капилляре опускается.',sol:'Молекулы ртути притягиваются друг к другу сильнее, чем к стеклу. Ртуть «отталкивается» от стенок, её поверхность в трубке выпуклая, а уровень оказывается ниже, чем в широком сосуде.'},
+{q:'Чем аморфное тело (например, стекло) отличается от кристалла?',opts:['У него нет строгого порядка в расположении частиц','Его частицы не движутся','Оно не имеет собственной формы','Оно состоит из одной молекулы'],hint:'Слово «аморфный» значит «бесформенный» — по отношению к расположению частиц.',exp:'В аморфном теле нет кристаллической решётки: порядок только у ближайших соседей.',sol:'В кристалле частицы расположены строго упорядоченно — образуют кристаллическую решётку. В аморфном теле порядок есть только рядом с каждой частицей, дальше он пропадает. Форму аморфное тело сохраняет (это твёрдое тело), но очень медленно «течёт».'}
+]},
+// ---------------------------------------------------------------- 2
+{title:'Температура. Внутренняя энергия и способы её изменения',paras:'§ 4–6',
+theory:`
+<h3>Температура</h3>
+<p><b>Температура</b> характеризует степень нагретости тела и связана со скоростью хаотичного движения его частиц: чем выше температура, тем быстрее движутся частицы. Если тела привести в контакт, то через какое-то время их температуры выравниваются — наступает <b>тепловое равновесие</b>. Поэтому термометр нужно подержать: он должен прийти в равновесие с телом.</p>
+<p>Шкала Цельсия (°C) и абсолютная шкала Кельвина (К): <span class="key"><span class="f">T = t + 273</span></span>. Абсолютный ноль: 0 К = −273 °C.</p>
+<h3>Внутренняя энергия</h3>
+<p><b>Внутренняя энергия</b> — это энергия движения и взаимодействия всех частиц тела. Она зависит от <b>температуры</b>, <b>массы</b> и <b>агрегатного состояния</b>, но <b>не зависит</b> от того, как быстро движется тело целиком и на какой высоте оно находится (это механическая энергия).</p>
+<h3>Два способа изменить внутреннюю энергию</h3>
+<ul>
+<li><b>Совершение работы.</b> Над телом совершают работу (трение, удар, сжатие газа) — внутренняя энергия <b>растёт</b>. Тело само совершает работу (газ расширяется и толкает поршень) — внутренняя энергия <b>уменьшается</b>, газ охлаждается.</li>
+<li><b>Теплопередача</b> — без совершения работы: энергия сама переходит от более нагретого тела к менее нагретому.</li>
+</ul>
+<div class="example"><b class="lbl">Пример</b><br>Насос при накачивании шины нагревается. Почему? Поршень сжимает воздух — над воздухом совершают работу, его внутренняя энергия и температура растут. Способ — совершение работы.<br>А вот холодная ложка в горячем чае нагревается теплопередачей: работы никто не совершает.</div>`,
+checks:[
+{q:'От чего НЕ зависит внутренняя энергия тела?',opts:['От скорости движения тела как целого','От температуры тела','От массы тела','От агрегатного состояния'],hint:'Внутренняя энергия — про движение частиц внутри, а не про движение всего тела.',exp:'Скорость и высота тела влияют на механическую энергию, а не на внутреннюю.'},
+{q:'Как ещё можно изменить внутреннюю энергию тела, кроме теплопередачи?',opts:['Совершить работу (над телом или самим телом)','Поднять тело выше','Покрасить тело','Только теплопередачей'],hint:'Попробуйте согреть ладони, не поднося к огню.',exp:'Способов два: совершение работы и теплопередача.'}
+],
+tasks:[
+{q:'Почему для измерения температуры тела термометр держат под мышкой несколько минут?',opts:['Нужно время, чтобы наступило тепловое равновесие между телом и термометром','Чтобы термометр не упал','Ртуть должна испариться','Термометр показывает среднюю температуру за 5 минут'],hint:'Пока температуры разные, энергия переходит от тела к термометру.',exp:'Показание верно, когда температуры тела и термометра сравнялись.',sol:'Термометр показывает свою собственную температуру. Сначала он холоднее тела, и энергия переходит к нему. Через несколько минут температуры выравниваются — наступает тепловое равновесие, и только тогда показание равно температуре тела.'},
+{q:'Мяч лежал на полу. Его подняли на шкаф (температура не изменилась). Как изменилась внутренняя энергия мяча?',opts:['Не изменилась','Увеличилась','Уменьшилась','Сначала выросла, потом упала'],hint:'Высота влияет на потенциальную энергию мяча как целого. А частицы внутри стали двигаться быстрее?',exp:'Выросла механическая (потенциальная) энергия, внутренняя осталась прежней.',sol:'Внутренняя энергия зависит от движения и взаимодействия частиц внутри мяча, т. е. от температуры, массы, агрегатного состояния. Ничего из этого не изменилось. Подъём увеличил только потенциальную энергию мяча — это механическая энергия.'},
+{q:'В каком случае внутренняя энергия куска металла увеличится?',opts:['Его нагрели на плите','Его бросили с большей скоростью','Его подняли на 10-й этаж','Его перенесли в другую комнату той же температуры'],hint:'Нужно, чтобы частицы металла стали двигаться быстрее.',exp:'При нагревании растёт температура, а значит и внутренняя энергия.',sol:'Внутренняя энергия растёт, когда растёт температура (или тело плавится, испаряется). Нагревание на плите — теплопередача, температура растёт. Скорость и высота — это механическая энергия.'},
+{q:'Монету с силой потёрли о деревянный стол — она нагрелась. Каким способом изменилась её внутренняя энергия?',opts:['Совершением работы','Теплопередачей','Излучением','Внутренняя энергия не изменилась'],hint:'Стол был холодный, огня рядом не было. Что же делали с монетой?',exp:'Работа силы трения увеличила внутреннюю энергию монеты.',sol:'Монета нагрелась не от горячего тела (стол холодный), а потому, что над ней совершили работу против силы трения. Механическая энергия превратилась во внутреннюю.'},
+{q:'Газ в цилиндре расширяется и толкает поршень. Теплообмена с окружающими телами нет. Что происходит с температурой газа?',opts:['Понижается','Повышается','Не меняется','Сначала растёт, потом падает'],hint:'Газ сам совершает работу. За счёт какой энергии?',exp:'Газ совершает работу за счёт своей внутренней энергии, поэтому охлаждается.',sol:'Если тело само совершает работу, а энергию извне не получает, то работа совершается за счёт его внутренней энергии. Внутренняя энергия газа уменьшается — температура падает. (Обратный случай: газ сжимают — он нагревается, как воздух в насосе.)'},
+{type:'num',q:'Температура воздуха в комнате 22 °C. Какова она по шкале Кельвина?',ans:295,unit:'К',hint:'T = t + 273.',exp:'T = 22 + 273 = 295 К.',sol:'Связь шкал: T = t + 273.<br>T = 22 + 273 = 295 К.'}
+]},
+// ---------------------------------------------------------------- 3
+{title:'Виды теплопередачи: теплопроводность, конвекция, излучение',paras:'§ 7–9',
+theory:`
+<table class="t"><tr><th>Вид</th><th>Как идёт</th><th>Где возможен</th><th>Примеры</th></tr>
+<tr><td><b>Теплопроводность</b></td><td>энергия передаётся от частицы к частице, вещество не переносится</td><td>твёрдые тела, жидкости, газы (но не вакуум)</td><td>нагревается ручка ложки в чае</td></tr>
+<tr><td><b>Конвекция</b></td><td>энергию переносят потоки (струи) жидкости или газа</td><td>только жидкости и газы</td><td>батарея греет комнату, ветер, тяга в трубе</td></tr>
+<tr><td><b>Излучение</b></td><td>энергию переносят лучи, вещество не нужно</td><td>везде, в том числе в вакууме</td><td>Солнце греет Землю, тепло от костра</td></tr></table>
+<p><b>Хорошо проводят тепло</b> металлы (особенно серебро, медь). <b>Плохо</b> — дерево, пластмасса, вода, а хуже всего газы (воздух). Поэтому мех, вата, пористый кирпич, двойные рамы сохраняют тепло: в них много воздуха.</p>
+<p><b>Конвекция:</b> нагретая жидкость (газ) расширяется, становится легче и поднимается, холодная опускается. Поэтому нагревать нужно <b>снизу</b>, а охлаждать — <b>сверху</b>.</p>
+<p><b>Излучение:</b> тёмные поверхности лучше поглощают и лучше излучают энергию, светлые и блестящие — отражают.</p>
+<div class="example"><b class="lbl">Пример</b><br>Зачем в холодильнике морозильная камера сверху? Холодный воздух тяжелее, он опускается вниз, а тёплый поднимается к морозилке и охлаждается — работает конвекция, весь холодильник охлаждается равномерно.</div>`,
+checks:[
+{q:'Какой вид теплопередачи возможен в вакууме?',opts:['Только излучение','Только теплопроводность','Только конвекция','Все три'],hint:'В вакууме нет частиц вещества. Каким видам теплопередачи нужны частицы?',exp:'Теплопроводности и конвекции нужно вещество, а излучению — нет.'},
+{q:'Конвекция может происходить…',opts:['только в жидкостях и газах','только в твёрдых телах','в любых телах и в вакууме','только в металлах'],hint:'Конвекция — это перенос энергии потоками вещества. Может ли течь твёрдое тело?',exp:'В твёрдых телах частицы не могут перемещаться потоками.'}
+],
+tasks:[
+{q:'Каким способом энергия от Солнца доходит до Земли?',opts:['Излучением','Теплопроводностью','Конвекцией','Всеми тремя способами одинаково'],hint:'Между Солнцем и Землёй — почти пустое космическое пространство.',exp:'Через вакуум энергия передаётся только излучением.',sol:'Между Солнцем и Землёй — космический вакуум, там нет вещества. Теплопроводности и конвекции нужно вещество. Остаётся только излучение.'},
+{q:'Почему батареи отопления ставят внизу, под окнами?',opts:['Нагретый воздух поднимается вверх, и возникает конвекция по всей комнате','Так лучше работает излучение','Воздух внизу лучше проводит тепло','Так проще подвести трубы, физика тут ни при чём'],hint:'Куда движется тёплый воздух?',exp:'Тёплый воздух от батареи поднимается, холодный от окна опускается к батарее — комната перемешивается.',sol:'Воздух у батареи нагревается, расширяется, становится легче и поднимается вверх. На его место опускается холодный воздух (особенно от окна). Возникают конвекционные потоки, и прогревается вся комната. Если бы батарея была под потолком, тёплый воздух так и остался бы наверху.'},
+{q:'В пробирке с водой на дне лежит кусочек льда (прижат грузиком). Пробирку греют сверху — вода наверху кипит, а лёд не тает. Почему?',fig:'icetube',opts:['Вода плохо проводит тепло, а конвекции нет: тёплая вода остаётся наверху','Лёд не может таять в кипятке','Стекло хорошо проводит тепло, и энергия уходит в воздух','Лёд нагревается излучением, а не водой'],hint:'Сравните с батареей: где должен быть нагреватель, чтобы жидкость перемешивалась?',exp:'Тёплая вода легче и остаётся наверху — конвекции нет. А теплопроводность воды мала.',sol:'Конвекция возникает, если нагревать снизу: тёплая жидкость поднимается. Здесь греют сверху, тёплая вода остаётся наверху, перемешивания нет. Остаётся теплопроводность, но вода — плохой проводник тепла. Поэтому до льда почти не доходит энергия.'},
+{q:'Почему шуба «греет» зимой?',opts:['Мех содержит много воздуха, который плохо проводит тепло, и шуба удерживает тепло тела','Мех сам выделяет энергию','Мех хорошо проводит тепло от воздуха к телу','Шуба поглощает солнечное излучение'],hint:'Есть ли внутри шубы источник энергии?',exp:'Шуба не греет, а мешает телу терять тепло: воздух между ворсинками — плохой проводник.',sol:'Шуба не источник энергии. Человек сам выделяет тепло, а шуба мешает ему уйти. Между ворсинками меха много неподвижного воздуха, а газы очень плохо проводят тепло. Поэтому потери энергии через теплопроводность малы.'},
+{q:'В чай опустили алюминиевую и деревянную ложки. Ручка какой ложки быстрее станет горячей?',opts:['Алюминиевой — металлы хорошо проводят тепло','Деревянной — дерево легче','Одновременно','Ни одна не нагреется'],hint:'Это вопрос о теплопроводности материалов.',exp:'У металлов теплопроводность гораздо больше, чем у дерева.',sol:'Энергия по ложке идёт теплопроводностью — от частицы к частице. Металлы проводят тепло хорошо, дерево — плохо. Поэтому ручки кастрюль и сковородок делают из дерева или пластмассы.'},
+{q:'В какой одежде летом на солнце прохладнее?',opts:['В светлой','В тёмной','Цвет не важен','В чёрной блестящей'],hint:'Какие поверхности лучше поглощают солнечное излучение?',exp:'Светлая ткань отражает солнечное излучение, тёмная — поглощает.',sol:'Энергия Солнца передаётся излучением. Тёмные тела хорошо его поглощают и нагреваются, светлые — отражают. Поэтому в светлой одежде на солнце прохладнее.'}
+]},
+// ---------------------------------------------------------------- 4
+{title:'Количество теплоты. Удельная теплоёмкость. Тепловой баланс',paras:'§ 10–12',
+theory:`
+<h3>Количество теплоты</h3>
+<p><b>Количество теплоты Q</b> — энергия, которую тело получает или отдаёт при теплопередаче. Единица — джоуль (Дж); 1 кДж = 1000 Дж.</p>
+<p>Чтобы нагреть тело, нужно тем больше теплоты, чем больше его <b>масса</b>, чем больше <b>изменение температуры</b>, и это зависит от <b>вещества</b>.</p>
+<p class="key"><span class="f">Q = c·m·(t₂ − t₁)</span></p>
+<p><b>Удельная теплоёмкость c</b> показывает, сколько джоулей нужно, чтобы нагреть 1 кг вещества на 1 °C. Единица — Дж/(кг·°C). Остывая на столько же, тело <b>отдаёт</b> столько же теплоты.</p>
+<table class="t"><tr><th>Вещество</th><th>вода</th><th>лёд</th><th>масло подсолн.</th><th>алюминий</th><th>кирпич</th><th>железо</th><th>сталь</th><th>медь</th><th>свинец</th></tr>
+<tr><td>c, Дж/(кг·°C)</td><td>4200</td><td>2100</td><td>1700</td><td>920</td><td>880</td><td>460</td><td>500</td><td>400</td><td>140</td></tr></table>
+<p><b>Важно:</b> масса — в килограммах! 200 г = 0,2 кг.</p>
+<h3>Уравнение теплового баланса</h3>
+<p>Если тела обмениваются энергией только друг с другом, то <span class="key">Q<sub>отданное</sub> = Q<sub>полученное</sub></span>. Горячее тело остывает, холодное нагревается, пока температуры не сравняются.</p>
+<div class="example"><b class="lbl">Пример 1</b><br>Сколько теплоты нужно, чтобы нагреть 2 кг воды от 20 до 70 °C?<br>
+Q = c·m·(t₂ − t₁) = 4200 · 2 · (70 − 20) = 420 000 Дж = <b>420 кДж</b>.</div>
+<div class="example"><b class="lbl">Пример 2</b><br>Смешали 0,2 кг воды при 80 °C и 0,3 кг воды при 20 °C. Какая установится температура t?<br>
+Горячая вода отдаёт: c·0,2·(80 − t). Холодная получает: c·0,3·(t − 20). Приравниваем, c сокращается:<br>
+0,2·(80 − t) = 0,3·(t − 20) → 16 − 0,2t = 0,3t − 6 → 22 = 0,5t → <b>t = 44 °C</b>.<br>
+Проверка: ответ между 20 и 80 и ближе к 20, потому что холодной воды больше.</div>`,
+checks:[
+{q:'Удельная теплоёмкость воды 4200 Дж/(кг·°C). Что это значит?',opts:['Чтобы нагреть 1 кг воды на 1 °C, нужно 4200 Дж','Чтобы нагреть любую массу воды, нужно 4200 Дж','1 кг воды при 1 °C содержит 4200 Дж энергии','Вода нагревается на 4200 °C при сообщении 1 Дж'],hint:'Посмотрите на единицу: Дж делится на кг и на °C.',exp:'Удельная теплоёмкость — теплота на 1 кг и на 1 °C.'},
+{q:'По какой формуле считают количество теплоты при нагревании?',opts:['Q = c·m·(t₂ − t₁)','Q = c·(t₂ − t₁) / m','Q = m·(t₂ − t₁) / c','Q = c + m + (t₂ − t₁)'],hint:'Q растёт и при увеличении массы, и при увеличении изменения температуры.',exp:'Q прямо пропорционально c, m и изменению температуры.'},
+{q:'Горячую деталь опустили в холодную воду. Что верно (потерь нет)?',opts:['Теплота, отданная деталью, равна теплоте, полученной водой','Деталь и вода получают теплоту','Температура детали упадёт до начальной температуры воды','Вода отдаёт теплоту детали'],hint:'Энергия не исчезает и не появляется — она переходит от одного тела к другому.',exp:'Это и есть уравнение теплового баланса: Q отд = Q пол.'}
+],
+tasks:[
+{type:'num',q:'Сколько теплоты нужно, чтобы нагреть 3 кг воды от 20 °C до 100 °C? Ответ дайте в килоджоулях.',ans:1008,unit:'кДж',hint:'Q = c·m·(t₂ − t₁), c воды = 4200 Дж/(кг·°C). Не забудьте перевести джоули в килоджоули.',exp:'Q = 4200·3·80 = 1 008 000 Дж = 1008 кДж.',sol:'Дано: m = 3 кг, t₁ = 20 °C, t₂ = 100 °C, c = 4200 Дж/(кг·°C).<br>Q = c·m·(t₂ − t₁) = 4200 · 3 · (100 − 20) = 4200 · 240 = 1 008 000 Дж.<br>1 008 000 Дж = 1008 кДж.'},
+{type:'num',q:'Медную деталь массой 200 г нагрели на 50 °C. Какое количество теплоты она получила? Ответ — в джоулях.',ans:4000,unit:'Дж',hint:'Масса в формуле — в килограммах: 200 г = 0,2 кг. c меди = 400 Дж/(кг·°C).',exp:'Q = 400·0,2·50 = 4000 Дж.',sol:'Переводим массу: 200 г = 0,2 кг. «Нагрели на 50 °C» — это уже разность температур.<br>Q = c·m·Δt = 400 · 0,2 · 50 = 4000 Дж.'},
+{q:'Вода и подсолнечное масло одинаковой массы получили одинаковое количество теплоты. Что нагреется сильнее?',opts:['Масло','Вода','Одинаково','Нельзя сказать'],hint:'Из Q = c·m·Δt: Δt = Q / (c·m). У кого c меньше?',exp:'c масла (1700) меньше, чем у воды (4200), значит при том же Q масло нагреется сильнее.',sol:'Δt = Q / (c·m). Q и m одинаковы, поэтому изменение температуры обратно пропорционально c. У масла c = 1700, у воды 4200 — масло нагреется примерно в 2,5 раза сильнее. Поэтому вода — хороший «аккумулятор тепла»: медленно нагревается и медленно остывает.'},
+{type:'num',q:'Какую массу воды можно нагреть на 10 °C, сообщив ей 84 кДж теплоты?',ans:2,unit:'кг',hint:'Выразите m из Q = c·m·Δt: m = Q / (c·Δt). 84 кДж = 84 000 Дж.',exp:'m = 84 000 / (4200·10) = 2 кг.',sol:'Q = c·m·Δt → m = Q / (c·Δt).<br>m = 84 000 Дж / (4200 Дж/(кг·°C) · 10 °C) = 84 000 / 42 000 = 2 кг.'},
+{type:'num',q:'Для нагревания 2 кг металла на 50 °C потребовалось 46 кДж. Найдите удельную теплоёмкость металла (по таблице можно узнать, что это за металл).',ans:460,unit:'Дж/(кг·°C)',hint:'c = Q / (m·Δt). 46 кДж = 46 000 Дж.',exp:'c = 46 000 / (2·50) = 460 Дж/(кг·°C) — это железо.',sol:'c = Q / (m·Δt) = 46 000 / (2 · 50) = 46 000 / 100 = 460 Дж/(кг·°C).<br>По таблице c = 460 Дж/(кг·°C) у железа.'},
+{type:'num',q:'Стальная деталь массой 0,5 кг остывает от 520 °C до 20 °C. Сколько теплоты она отдаёт? Ответ — в кДж.',ans:125,unit:'кДж',hint:'При остывании Q = c·m·(t₁ − t₂). c стали = 500 Дж/(кг·°C).',exp:'Q = 500·0,5·500 = 125 000 Дж = 125 кДж.',sol:'Остывая, тело отдаёт столько же теплоты, сколько получило бы при нагревании на ту же разность температур.<br>Q = c·m·(t₁ − t₂) = 500 · 0,5 · (520 − 20) = 500 · 0,5 · 500 = 125 000 Дж = 125 кДж.'},
+{type:'num',q:'Смешали 1 кг воды при 90 °C и 2 кг воды при 30 °C. Какая установится температура? Потерями пренебречь.',ans:50,unit:'°C',hint:'Q отд = Q пол: c·1·(90 − t) = c·2·(t − 30). c сокращается.',exp:'90 − t = 2t − 60 → 3t = 150 → t = 50 °C.',sol:'Горячая вода отдаёт: c·1·(90 − t).<br>Холодная получает: c·2·(t − 30).<br>Приравниваем и сокращаем c: 90 − t = 2t − 60 → 150 = 3t → t = 50 °C.<br>Проверка: ответ ближе к 30, потому что холодной воды вдвое больше.'},
+{q:'На графике показано нагревание двух тел одинаковой массы на одинаковых нагревателях. У какого тела удельная теплоёмкость больше?',fig:'heat2',opts:['У тела 2','У тела 1','Одинаковая','По графику нельзя определить'],keep:true,a:0,hint:'За 5 минут оба тела получили одинаковое Q. Какое нагрелось меньше?',exp:'Тело 2 за то же время нагрелось меньше (на 30 °C против 60 °C) — его c больше, в 2 раза.',sol:'Нагреватели одинаковые, значит за 5 мин оба тела получили одинаковое Q. Массы равны. Из Δt = Q/(c·m): чем больше c, тем меньше Δt. Тело 1 нагрелось на 60 °C, тело 2 — на 30 °C. Значит, c₂ больше, причём в 2 раза. Правило: более пологий график — больше теплоёмкость.'}
+]},
+// ---------------------------------------------------------------- 5
+{title:'Энергия топлива. Закон сохранения энергии',paras:'§ 13–14',
+theory:`
+<p>При сгорании топлива выделяется энергия. <b>Удельная теплота сгорания q</b> показывает, сколько энергии выделяется при полном сгорании 1 кг топлива. Единица — Дж/кг.</p>
+<p class="key"><span class="f">Q = q·m</span></p>
+<table class="t"><tr><th>Топливо</th><th>дрова</th><th>торф</th><th>спирт</th><th>каменный уголь</th><th>природный газ</th><th>бензин, керосин</th><th>водород</th></tr>
+<tr><td>q, 10⁷ Дж/кг</td><td>1,0</td><td>1,4</td><td>2,7</td><td>2,7</td><td>4,4</td><td>4,6</td><td>12</td></tr></table>
+<p>Запись «4,6·10⁷» означает 46 000 000. 1 МДж (мегаджоуль) = 1 000 000 Дж = 10⁶ Дж.</p>
+<h3>Закон сохранения и превращения энергии</h3>
+<p>Энергия не появляется из ничего и не исчезает — она только переходит от одного тела к другому или из одного вида в другой. Механическая энергия может превращаться во внутреннюю (трение, удар) и наоборот (пар выталкивает пробку).</p>
+<div class="example"><b class="lbl">Пример</b><br>Сколько энергии выделится при сгорании 3 кг каменного угля?<br>Q = q·m = 2,7·10⁷ · 3 = 8,1·10⁷ Дж = 81 МДж.<br><br>
+Задача «топливо нагревает воду» (без потерь): сколько природного газа нужно, чтобы нагреть 10 кг воды на 44 °C?<br>
+Вода получает Q = 4200·10·44 = 1 848 000 Дж. Газ должен дать столько же: m = Q/q = 1 848 000 / 44 000 000 = 0,042 кг = 42 г.</div>`,
+checks:[
+{q:'Удельная теплота сгорания бензина 4,6·10⁷ Дж/кг. Что это значит?',opts:['При полном сгорании 1 кг бензина выделяется 4,6·10⁷ Дж','1 кг бензина нагревается на 1 °C при сообщении 4,6·10⁷ Дж','Бензин сгорает при температуре 4,6·10⁷ °C','Любая масса бензина даёт 4,6·10⁷ Дж'],hint:'Единица Дж/кг — энергия на каждый килограмм.',exp:'q — энергия от сгорания 1 кг топлива.'},
+{q:'Камень упал на землю и остановился. Что стало с его механической энергией?',opts:['Превратилась во внутреннюю энергию камня, земли и воздуха','Исчезла','Превратилась в массу камня','Осталась в камне в виде механической'],hint:'Энергия не исчезает. Что нагревается при ударе?',exp:'По закону сохранения энергия перешла во внутреннюю — тела немного нагрелись.'}
+],
+tasks:[
+{type:'num',q:'Сколько энергии выделится при полном сгорании 2 кг бензина? Ответ — в мегаджоулях (1 МДж = 10⁶ Дж).',ans:92,unit:'МДж',hint:'Q = q·m, q бензина = 4,6·10⁷ Дж/кг.',exp:'Q = 4,6·10⁷·2 = 9,2·10⁷ Дж = 92 МДж.',sol:'Q = q·m = 4,6·10⁷ Дж/кг · 2 кг = 9,2·10⁷ Дж.<br>9,2·10⁷ Дж = 92 000 000 Дж = 92 МДж.'},
+{type:'num',q:'Сколько сухих дров нужно сжечь, чтобы получить 5·10⁷ Дж энергии?',ans:5,unit:'кг',hint:'m = Q / q, q дров = 1,0·10⁷ Дж/кг.',exp:'m = 5·10⁷ / 10⁷ = 5 кг.',sol:'Q = q·m → m = Q / q = 5·10⁷ Дж / 1,0·10⁷ Дж/кг = 5 кг.'},
+{type:'num',q:'Сколько граммов спирта нужно сжечь, чтобы нагреть 3 кг воды на 45 °C? Считайте, что вся энергия идёт на нагревание воды.',ans:21,unit:'г',hint:'Сначала Q для воды: Q = c·m·Δt. Потом масса спирта: m = Q / q, q спирта = 2,7·10⁷ Дж/кг. Ответ переведите в граммы.',exp:'Q = 4200·3·45 = 567 000 Дж; m = 567 000 / 27 000 000 = 0,021 кг = 21 г.',sol:'1) Вода получает: Q = c·m·Δt = 4200 · 3 · 45 = 567 000 Дж.<br>2) Спирт должен отдать столько же: Q = q·m<sub>сп</sub>.<br>m<sub>сп</sub> = Q / q = 567 000 / 27 000 000 = 0,021 кг = 21 г.'},
+{q:'Молотом несколько раз ударили по куску свинца, и свинец нагрелся. Какое превращение энергии произошло?',opts:['Механическая энергия молота превратилась во внутреннюю энергию свинца','Внутренняя энергия молота перешла к свинцу теплопередачей','Энергия появилась при ударе из ничего','Внутренняя энергия свинца превратилась в механическую'],hint:'Молот холодный. Нагрел ли он свинец как горячее тело?',exp:'При ударе совершается работа: механическая энергия переходит во внутреннюю.',sol:'Молот не горячее свинца, теплопередача тут ни при чём. Движущийся молот обладал механической энергией; при ударе над свинцом совершена работа, и эта энергия перешла во внутреннюю — свинец нагрелся. Общая энергия сохранилась.'}
+]},
+// ---------------------------------------------------------------- 6
+{title:'Плавление и отвердевание',paras:'§ 15–17',
+theory:`
+<p><b>Плавление</b> — переход из твёрдого состояния в жидкое, <b>отвердевание (кристаллизация)</b> — обратный переход. Кристаллическое вещество плавится и отвердевает при одной и той же <b>температуре плавления</b>.</p>
+<table class="t"><tr><th>Вещество</th><th>лёд</th><th>олово</th><th>свинец</th><th>алюминий</th><th>медь</th><th>сталь</th><th>вольфрам</th></tr>
+<tr><td>t<sub>пл</sub>, °C</td><td>0</td><td>232</td><td>327</td><td>660</td><td>1085</td><td>1500</td><td>3387</td></tr></table>
+<p><b>Главное:</b> пока идёт плавление, <b>температура не меняется</b>, хотя энергию подводят. Вся энергия идёт на разрушение кристаллической решётки, поэтому <b>внутренняя энергия растёт</b>. При отвердевании та же энергия выделяется.</p>
+<p><b>Удельная теплота плавления λ</b> («лямбда») показывает, сколько энергии нужно, чтобы расплавить 1 кг вещества, взятого <b>при температуре плавления</b>. Единица — Дж/кг.</p>
+<p class="key"><span class="f">Q = λ·m</span></p>
+<table class="t"><tr><th>Вещество</th><th>алюминий</th><th>лёд</th><th>железо</th><th>медь</th><th>олово</th><th>свинец</th></tr>
+<tr><td>λ, 10⁵ Дж/кг</td><td>3,9</td><td>3,4</td><td>2,7</td><td>2,1</td><td>0,59</td><td>0,25</td></tr></table>
+<p><b>Если тело холоднее t<sub>пл</sub></b>, считаем в два шага: сначала нагреть до t<sub>пл</sub> (Q₁ = c·m·Δt), потом расплавить (Q₂ = λ·m), затем сложить.</p>
+<p>На графике нагревания плавлению соответствует <b>горизонтальный участок</b>.</p>
+<div class="example"><b class="lbl">Пример</b><br>Сколько энергии нужно, чтобы 2 кг льда при −10 °C превратить в воду при 0 °C?<br>
+1) Нагреть лёд до 0 °C: Q₁ = c<sub>льда</sub>·m·Δt = 2100 · 2 · 10 = 42 000 Дж.<br>
+2) Расплавить: Q₂ = λ·m = 3,4·10⁵ · 2 = 680 000 Дж.<br>
+Q = Q₁ + Q₂ = 722 000 Дж = <b>722 кДж</b>. Обратите внимание: для льда берём c = 2100, а не 4200.</div>`,
+checks:[
+{q:'Что происходит с температурой кристаллического тела во время плавления?',opts:['Остаётся постоянной','Растёт','Уменьшается','Сначала растёт, потом падает'],hint:'На графике плавления есть горизонтальный участок.',exp:'Пока плавится, температура постоянна — энергия идёт на разрушение решётки.'},
+{q:'λ льда = 3,4·10⁵ Дж/кг. Что это значит?',opts:['Чтобы расплавить 1 кг льда при 0 °C, нужно 3,4·10⁵ Дж','Чтобы нагреть 1 кг льда на 1 °C, нужно 3,4·10⁵ Дж','Лёд плавится при 3,4·10⁵ °C','Чтобы расплавить любой кусок льда, нужно 3,4·10⁵ Дж'],hint:'Важны два слова: «1 кг» и «при температуре плавления».',exp:'λ — энергия на плавление 1 кг вещества при температуре плавления.'}
+],
+tasks:[
+{q:'На графике показано, как менялась температура льда при нагревании. Какой участок соответствует плавлению?',fig:'melt',opts:['BC','AB','CD','AD'],keep:true,a:0,hint:'При плавлении температура не меняется.',exp:'На участке BC температура держится 0 °C — идёт плавление.',sol:'AB — нагревание льда от −20 до 0 °C. BC — горизонтальный участок при 0 °C: лёд плавится. CD — нагревание уже воды. Плавлению соответствует BC.'},
+{q:'По тому же графику: что происходит с температурой и внутренней энергией вещества на участке BC?',fig:'melt',opts:['Температура не меняется, внутренняя энергия растёт','Температура не меняется, внутренняя энергия не меняется','Температура растёт, внутренняя энергия растёт','Температура не меняется, внутренняя энергия уменьшается'],hint:'Нагреватель продолжает работать. Куда девается энергия, если температура стоит?',exp:'Энергия поступает и идёт на разрушение решётки — внутренняя энергия растёт, хотя температура постоянна.',sol:'На участке BC нагреватель продолжает отдавать энергию. Она не исчезает: идёт на разрушение кристаллической решётки, увеличивая энергию взаимодействия частиц. Поэтому внутренняя энергия растёт, хотя температура не меняется. Вывод: 1 кг воды при 0 °C имеет внутреннюю энергию больше, чем 1 кг льда при 0 °C (на 3,4·10⁵ Дж).'},
+{q:'Вещество остывает, и его температура меняется так, как на графике. Какое это вещество?',fig:'cool',opts:['Олово','Свинец','Алюминий','Лёд'],hint:'Найдите температуру горизонтального участка и сравните с таблицей температур плавления.',exp:'Отвердевание идёт при 232 °C — это температура плавления олова.',sol:'Горизонтальный участок — отвердевание, оно идёт при температуре плавления. Здесь это 232 °C. По таблице t<sub>пл</sub> = 232 °C у олова.'},
+{type:'num',q:'Сколько энергии нужно, чтобы расплавить 0,5 кг свинца, взятого при температуре плавления? Ответ — в кДж.',ans:12.5,unit:'кДж',hint:'Свинец уже при температуре плавления, нагревать не нужно. Q = λ·m, λ свинца = 0,25·10⁵ Дж/кг.',exp:'Q = 0,25·10⁵·0,5 = 12 500 Дж = 12,5 кДж.',sol:'Свинец уже при температуре плавления, поэтому только плавим:<br>Q = λ·m = 0,25·10⁵ · 0,5 = 25 000 · 0,5 = 12 500 Дж = 12,5 кДж.'},
+{type:'num',q:'Какое количество теплоты нужно, чтобы 1 кг льда, взятого при −20 °C, превратить в воду при 0 °C? Ответ — в кДж.',ans:382,unit:'кДж',hint:'Два шага: нагреть лёд до 0 °C (c льда = 2100), затем расплавить (λ = 3,4·10⁵ Дж/кг). Сложите.',exp:'Q₁ = 2100·1·20 = 42 000 Дж; Q₂ = 340 000 Дж; Q = 382 000 Дж = 382 кДж.',sol:'1) Нагреваем лёд от −20 до 0 °C: Q₁ = 2100 · 1 · 20 = 42 000 Дж.<br>2) Плавим: Q₂ = λ·m = 3,4·10⁵ · 1 = 340 000 Дж.<br>Q = 42 000 + 340 000 = 382 000 Дж = 382 кДж.<br>Типичная ошибка — забыть первый шаг или взять c воды вместо c льда.'},
+{q:'Можно ли расплавить медь в алюминиевой кастрюле?',opts:['Нет: алюминий плавится при 660 °C, а медь — при 1085 °C','Да: у алюминия больше удельная теплота плавления','Да, если греть долго','Нет: медь тяжелее алюминия'],hint:'Сравните температуры плавления.',exp:'Кастрюля расплавится раньше, чем медь.',sol:'Чтобы медь начала плавиться, её нужно нагреть до 1085 °C. Но алюминий плавится уже при 660 °C — кастрюля расплавится раньше. Сосуд должен иметь температуру плавления выше, чем у того, что в нём плавят.'}
+]},
+// ---------------------------------------------------------------- 7
+{title:'Испарение, влажность воздуха, кипение',paras:'§ 18–22',
+theory:`
+<h3>Испарение и конденсация</h3>
+<p><b>Испарение</b> — парообразование с <b>поверхности</b> жидкости при <b>любой</b> температуре. Вылетают самые быстрые молекулы, поэтому <b>жидкость при испарении охлаждается</b>. Испарение идёт быстрее, если: выше температура, больше площадь поверхности, есть ветер (пар уносится), жидкость летучая (эфир, спирт).</p>
+<p><b>Конденсация</b> — переход пара в жидкость; при ней энергия <b>выделяется</b>. Пар, находящийся в равновесии со своей жидкостью (сколько молекул вылетает, столько и возвращается), называют <b>насыщенным</b>.</p>
+<h3>Влажность воздуха</h3>
+<p><b>Абсолютная влажность ρ</b> — масса водяного пара в 1 м³ воздуха (плотность пара). <b>Относительная влажность φ</b> показывает, насколько пар близок к насыщению:</p>
+<p class="key"><span class="f">φ = ${fr('ρ','ρ₀')} · 100%</span>, где ρ₀ — плотность насыщенного пара при той же температуре.</p>
+<table class="t"><tr><th>t, °C</th><th>0</th><th>5</th><th>10</th><th>15</th><th>20</th><th>25</th><th>30</th></tr><tr><td>ρ₀, 10⁻³ кг/м³</td><td>4,8</td><td>6,8</td><td>9,4</td><td>12,8</td><td>17,3</td><td>23,0</td><td>30,4</td></tr></table>
+<p>При охлаждении воздуха ρ₀ уменьшается, поэтому φ <b>растёт</b>. Температура, при которой пар становится насыщенным, — <b>точка росы</b>: ниже неё выпадает роса, туман.</p>
+<p><b>Психрометр</b> — два термометра, сухой и влажный (обёрнут мокрой тканью). Влажный показывает меньше: вода испаряется и охлаждает его. Чем суше воздух, тем больше разность показаний. По показанию сухого и разности находят φ в психрометрической таблице.</p>
+<h3>Кипение</h3>
+<p><b>Кипение</b> — бурное парообразование <b>по всему объёму</b> (пузырьки пара растут и всплывают) при определённой <b>температуре кипения</b>. Во время кипения температура не меняется. Температура кипения зависит от давления: чем ниже давление (в горах), тем ниже t<sub>кип</sub>. Вода при нормальном давлении кипит при 100 °C, спирт при 78 °C, эфир при 35 °C.</p>
+<p><b>Удельная теплота парообразования L</b> — энергия, нужная, чтобы превратить в пар 1 кг жидкости при температуре кипения. При конденсации столько же выделяется.</p>
+<p class="key"><span class="f">Q = L·m</span>&nbsp;&nbsp; L воды = 2,3·10⁶ Дж/кг, спирта 0,9·10⁶, эфира 0,4·10⁶.</p>
+<div class="example"><b class="lbl">Пример</b><br>При 15 °C абсолютная влажность 6,4·10⁻³ кг/м³. Найдите φ.<br>
+ρ₀ при 15 °C = 12,8·10⁻³ кг/м³. φ = 6,4/12,8 · 100% = <b>50%</b>.<br><br>
+Сколько энергии нужно, чтобы 1 кг воды при 100 °C полностью превратить в пар? Q = L·m = 2,3·10⁶ Дж = 2,3 МДж — это в 5,5 раза больше, чем нужно, чтобы нагреть эту воду от 0 до 100 °C (420 кДж).</div>`,
+checks:[
+{q:'Чем испарение отличается от кипения?',opts:['Испарение идёт с поверхности при любой температуре, кипение — по всему объёму при определённой температуре','Испарение идёт только при 100 °C','При кипении жидкость охлаждается','Ничем, это одно и то же'],hint:'Лужа высыхает и в прохладный день.',exp:'Испарение — с поверхности при любой t, кипение — во всём объёме при t кипения.'},
+{q:'Температура воздуха вечером понизилась, а количество пара в воздухе не изменилось. Что стало с относительной влажностью?',opts:['Увеличилась','Уменьшилась','Не изменилась','Стала равна нулю'],hint:'φ = ρ/ρ₀. Что происходит с ρ₀ при охлаждении?',exp:'ρ₀ при охлаждении уменьшается, а ρ прежняя — значит, φ растёт.'},
+{q:'Почему ожог паром при 100 °C сильнее, чем кипятком при 100 °C?',opts:['Пар, конденсируясь на коже, выделяет большую энергию','Пар горячее воды','Пар лучше проводит тепло','Кипяток быстрее стекает'],hint:'Что происходит с паром, когда он касается холодной кожи?',exp:'При конденсации каждого килограмма пара выделяется 2,3·10⁶ Дж — сверх того, что отдаёт горячая вода.'}
+],
+tasks:[
+{q:'Почему после купания на ветру становится холодно?',opts:['Вода на коже испаряется, уносит энергию, а ветер ускоряет испарение','Ветер всегда холоднее воды','Ветер приносит холодный пар','Кожа проводит тепло к воде'],hint:'Какие молекулы покидают жидкость при испарении?',exp:'Испарение охлаждает тело, ветер ускоряет испарение.',sol:'При испарении вылетают самые быстрые молекулы, средняя энергия оставшихся уменьшается — вода и кожа охлаждаются. Ветер уносит пар от поверхности, поэтому молекулы реже возвращаются, испарение идёт быстрее и охлаждение сильнее.'},
+{q:'Почему высоко в горах вода закипает при температуре ниже 100 °C?',opts:['Атмосферное давление в горах ниже','В горах холоднее','В горах больше кислорода','В горах вода чище'],hint:'От чего зависит температура кипения?',exp:'Чем ниже внешнее давление, тем ниже температура кипения.',sol:'Жидкость кипит, когда давление пара в пузырьках становится равным внешнему давлению. В горах давление воздуха меньше, поэтому этого достаточно при более низкой температуре — например, на высоте 5 км — около 83 °C. Поэтому в горах трудно сварить мясо.'},
+{type:'num',q:'При температуре 20 °C абсолютная влажность воздуха 8,65·10⁻³ кг/м³. Плотность насыщенного пара при 20 °C — 17,3·10⁻³ кг/м³. Найдите относительную влажность.',ans:50,unit:'%',hint:'φ = ρ / ρ₀ · 100%. Множители 10⁻³ сокращаются.',exp:'φ = 8,65/17,3 · 100% = 50%.',sol:'φ = ρ/ρ₀ · 100% = (8,65·10⁻³)/(17,3·10⁻³) · 100% = 0,5 · 100% = 50%.'},
+{q:'Психрометр показывает: сухой термометр 20 °C, влажный 16 °C. Пользуясь строкой психрометрической таблицы, найдите относительную влажность.<br><table class="t"><tr><th>Сухой, °C</th><th colspan="6">Разность показаний, °C</th></tr><tr><th></th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>20</td><td>100</td><td>91</td><td>83</td><td>74</td><td>66</td><td>59</td></tr></table>',fig:'psychro',opts:['66%','74%','59%','16%'],hint:'Сначала найдите разность показаний: 20 − 16. Потом ищите в таблице столбец с этой разностью.',exp:'Разность 4 °C, на пересечении строки 20 °C и столбца 4 — 66%.',sol:'1) Разность показаний: 20 − 16 = 4 °C.<br>2) В строке «20 °C» (показание сухого термометра) берём столбец «4»: 66%.<br>Чем больше разность, тем суше воздух. При разности 0 (воздух насыщен паром, вода не испаряется) φ = 100%.'},
+{type:'num',q:'Сколько энергии нужно, чтобы превратить в пар 2 кг воды, взятой при температуре кипения? Ответ — в МДж.',ans:4.6,unit:'МДж',hint:'Вода уже при 100 °C — только испаряем: Q = L·m, L = 2,3·10⁶ Дж/кг.',exp:'Q = 2,3·10⁶·2 = 4,6·10⁶ Дж = 4,6 МДж.',sol:'Q = L·m = 2,3·10⁶ · 2 = 4,6·10⁶ Дж = 4,6 МДж.'},
+{type:'num',q:'Какое количество теплоты нужно, чтобы 0,5 кг воды при 20 °C нагреть до кипения и полностью испарить? Ответ — в кДж.',ans:1318,unit:'кДж',hint:'Два шага: нагреть до 100 °C (Q₁ = c·m·Δt), затем испарить (Q₂ = L·m). Сложите.',exp:'Q₁ = 4200·0,5·80 = 168 000 Дж; Q₂ = 2,3·10⁶·0,5 = 1 150 000 Дж; Q = 1 318 000 Дж = 1318 кДж.',sol:'1) Нагреваем до 100 °C: Q₁ = 4200 · 0,5 · (100 − 20) = 168 000 Дж.<br>2) Испаряем: Q₂ = L·m = 2,3·10⁶ · 0,5 = 1 150 000 Дж.<br>Q = 168 000 + 1 150 000 = 1 318 000 Дж = 1318 кДж.'},
+{q:'Утром на траве выпала роса. Что можно сказать о ночи?',opts:['Воздух охладился ниже точки росы, и пар сконденсировался','Ночью шёл дождь','Ночью было теплее, чем днём','Относительная влажность уменьшилась'],hint:'Роса — это конденсация пара. Когда пар становится насыщенным?',exp:'При охлаждении до точки росы пар становится насыщенным, излишек конденсируется.',sol:'Ночью воздух у земли охлаждается. Плотность насыщенного пара ρ₀ уменьшается, относительная влажность растёт. Когда температура опускается до точки росы, φ = 100%, а при дальнейшем охлаждении излишек пара конденсируется на холодной траве — это роса.'}
+]},
+// ---------------------------------------------------------------- 8
+{title:'Тепловые двигатели. ДВС. Паровая турбина. КПД',paras:'§ 23–26',
+theory:`
+<p><b>Тепловой двигатель</b> — машина, в которой внутренняя энергия топлива превращается в механическую энергию. В любом тепловом двигателе есть <b>нагреватель</b> (где горит топливо), <b>рабочее тело</b> (газ или пар, который расширяется и совершает работу) и <b>холодильник</b> (обычно окружающий воздух), которому отдаётся часть энергии.</p>
+<h3>Четырёхтактный двигатель внутреннего сгорания</h3>
+<table class="t"><tr><th>Такт</th><th>Впускной клапан</th><th>Выпускной клапан</th><th>Поршень</th><th>Что происходит</th></tr>
+<tr><td>1. Впуск</td><td>открыт</td><td>закрыт</td><td>вниз</td><td>засасывается горючая смесь</td></tr>
+<tr><td>2. Сжатие</td><td>закрыт</td><td>закрыт</td><td>вверх</td><td>смесь сжимается и нагревается</td></tr>
+<tr><td>3. Рабочий ход</td><td>закрыт</td><td>закрыт</td><td>вниз</td><td>искра, смесь сгорает, газы толкают поршень — <b>совершается работа</b></td></tr>
+<tr><td>4. Выпуск</td><td>закрыт</td><td>открыт</td><td>вверх</td><td>отработанные газы выталкиваются</td></tr></table>
+<p><b>Паровая турбина:</b> струи пара из сопел ударяют в лопатки диска и вращают вал. Применяется на электростанциях.</p>
+<h3>КПД</h3>
+<p>Q₁ — теплота от нагревателя, Q₂ — отдано холодильнику, A — работа. A = Q₁ − Q₂.</p>
+<p class="key"><span class="f">η = ${fr('A','Q₁')} · 100% = ${fr('Q₁ − Q₂','Q₁')} · 100%</span>&nbsp;&nbsp; часто Q₁ = q·m (энергия топлива)</p>
+<p>КПД всегда меньше 100%: часть энергии обязательно уходит холодильнику (и на трение, нагрев деталей). У бензинового двигателя 20–25%, у дизеля около 35%, у турбин до 40–50%.</p>
+<div class="example"><b class="lbl">Пример</b><br>Двигатель получил от нагревателя 35 кДж, а холодильнику отдал 75% этой энергии. Найдите КПД и работу.<br>
+Q₂ = 0,75 · 35 = 26,25 кДж. A = Q₁ − Q₂ = 35 − 26,25 = 8,75 кДж.<br>η = A/Q₁ · 100% = 8,75/35 · 100% = <b>25%</b> (что и понятно: 100% − 75%).</div>`,
+checks:[
+{q:'В каком такте ДВС газ совершает полезную работу?',opts:['Рабочий ход','Впуск','Сжатие','Выпуск'],hint:'Название такта подсказывает ответ.',exp:'Только в рабочем ходе расширяющиеся газы толкают поршень.'},
+{q:'КПД теплового двигателя — это…',opts:['отношение полезной работы к энергии, полученной от нагревателя','отношение энергии нагревателя к работе','разность Q₁ и Q₂','количество топлива на 1 км пути'],hint:'КПД показывает, какая доля энергии топлива стала полезной работой.',exp:'η = A / Q₁ · 100%.'}
+],
+tasks:[
+{q:'Какой такт ДВС изображён на рисунке?',fig:'eng_work',opts:['Рабочий ход','Впуск','Сжатие','Выпуск'],keep:true,a:0,hint:'Оба клапана закрыты — таких тактов два. Куда движется поршень и что сделала свеча?',exp:'Оба клапана закрыты, проскочила искра, поршень идёт вниз — рабочий ход.',sol:'Оба клапана закрыты в тактах «сжатие» и «рабочий ход». При сжатии поршень идёт вверх, а здесь — вниз, и проскочила искра: горячие газы толкают поршень. Это рабочий ход.'},
+{q:'Какой такт ДВС изображён на рисунке? (Клапан 1 — впускной, клапан 2 — выпускной.)',fig:'eng_in',opts:['Впуск','Рабочий ход','Сжатие','Выпуск'],keep:true,a:0,hint:'Какой клапан открыт и куда движется поршень?',exp:'Открыт впускной клапан, поршень идёт вниз и засасывает горючую смесь — впуск.',sol:'Открыт впускной клапан, выпускной закрыт. Поршень движется вниз, давление в цилиндре падает, и горючая смесь засасывается внутрь. Это такт впуска.'},
+{q:'Какой такт ДВС изображён на рисунке? (Клапан 1 — впускной, клапан 2 — выпускной.)',fig:'eng_out',opts:['Выпуск','Впуск','Сжатие','Рабочий ход'],keep:true,a:0,hint:'Открыт выпускной клапан. Куда идёт поршень?',exp:'Открыт выпускной клапан, поршень идёт вверх и выталкивает газы — выпуск.',sol:'Открыт выпускной клапан, поршень поднимается и выталкивает отработанные газы в атмосферу. Это такт выпуска.'},
+{type:'num',q:'Тепловой двигатель получил от нагревателя 200 кДж теплоты и отдал холодильнику 150 кДж. Найдите КПД двигателя.',ans:25,unit:'%',hint:'Сначала работа: A = Q₁ − Q₂. Потом η = A / Q₁ · 100%.',exp:'A = 50 кДж; η = 50/200 · 100% = 25%.',sol:'A = Q₁ − Q₂ = 200 − 150 = 50 кДж.<br>η = A/Q₁ · 100% = 50/200 · 100% = 25%.'},
+{type:'num',q:'Двигатель с КПД 30% израсходовал 2 кг бензина. Какую полезную работу он совершил? Ответ — в МДж.',ans:27.6,unit:'МДж',hint:'Энергия топлива Q = q·m (q бензина = 4,6·10⁷ Дж/кг). Полезная работа A = η·Q, где η = 0,3.',exp:'Q = 9,2·10⁷ Дж; A = 0,3·9,2·10⁷ = 2,76·10⁷ Дж = 27,6 МДж.',sol:'1) Энергия от сгорания бензина: Q₁ = q·m = 4,6·10⁷ · 2 = 9,2·10⁷ Дж = 92 МДж.<br>2) η = A/Q₁ → A = η·Q₁ = 0,30 · 92 МДж = 27,6 МДж.'},
+{type:'num',q:'Двигатель с КПД 20% совершил работу 40 кДж. Сколько теплоты он отдал холодильнику? Ответ — в кДж.',ans:160,unit:'кДж',hint:'Найдите Q₁ = A / η (η = 0,2), а потом Q₂ = Q₁ − A.',exp:'Q₁ = 40/0,2 = 200 кДж; Q₂ = 200 − 40 = 160 кДж.',sol:'1) η = A/Q₁ → Q₁ = A/η = 40 / 0,2 = 200 кДж.<br>2) Q₂ = Q₁ − A = 200 − 40 = 160 кДж.<br>Видно, что холодильнику уходит бо́льшая часть энергии (80%).'}
+]},
+// ---------------------------------------------------------------- 9
+{title:'Электризация. Электрический заряд. Закон Кулона. Строение атома',paras:'§ 27–33',
+theory:`
+<h3>Электризация и заряды</h3>
+<p>При соприкосновении (трении) тела <b>электризуются</b>. Заряжаются <b>оба</b> тела — равными по модулю и <b>противоположными</b> по знаку зарядами. Стекло, потёртое о шёлк, заряжается <b>положительно</b>; эбонит, потёртый о шерсть, — <b>отрицательно</b>.</p>
+<p class="key">Одноимённые заряды отталкиваются, разноимённые — притягиваются.</p>
+<p>Заряд обозначают q, единица — кулон (Кл). 1 нКл = 10⁻⁹ Кл. <b>Электроскоп</b> обнаруживает заряд: листочки заряжаются одноимённо и расходятся. <b>Проводники</b> (металлы, растворы солей, тело человека) пропускают заряд, <b>диэлектрики</b> (стекло, резина, пластмасса, сухой воздух) — нет.</p>
+<h3>Электрон и строение атома</h3>
+<p>Наименьший заряд — заряд <b>электрона</b>: e = −1,6·10⁻¹⁹ Кл. Любой заряд кратен ему: q = N·e.</p>
+<p>Атом: в центре <b>ядро</b> из <b>протонов</b> (+) и <b>нейтронов</b> (без заряда), вокруг движутся <b>электроны</b> (−). В нейтральном атоме число электронов = числу протонов = порядковому номеру элемента в таблице Менделеева. Атом, потерявший электроны, — <b>положительный ион</b>; получивший лишние — <b>отрицательный ион</b>.</p>
+<p><b>Как объясняется электризация:</b> от одного тела к другому переходят только <b>электроны</b> (протоны сидят в ядрах). Тело, получившее электроны, заряжается отрицательно; потерявшее — положительно.</p>
+<p><b>Закон сохранения заряда:</b> в замкнутой системе алгебраическая сумма зарядов не меняется. Одинаковые металлические шарики после соприкосновения делят общий заряд поровну.</p>
+<h3>Закон Кулона и электрическое поле</h3>
+<p>Сила взаимодействия двух точечных зарядов прямо пропорциональна произведению модулей зарядов и обратно пропорциональна <b>квадрату</b> расстояния:</p>
+<p class="key"><span class="f">F ~ ${fr('|q₁|·|q₂|','r²')}</span></p>
+<ul><li>Расстояние увеличили в 2 раза → r² в 4 раза → сила <b>уменьшилась в 4 раза</b>.</li>
+<li>Расстояние уменьшили в 3 раза → сила <b>увеличилась в 9 раз</b>.</li>
+<li>Обратная задача: сила уменьшилась в 4 раза → r² выросло в 4 раза → r выросло в <b>√4 = 2</b> раза. Сила уменьшилась в 2 раза → r выросло в <b>√2</b> раза (≈ 1,41).</li></ul>
+<p>Заряды действуют друг на друга через <b>электрическое поле</b>. Его силовая характеристика — <b>напряжённость</b> <span class="f">E = ${fr('F','q')}</span>, единица Н/Кл.</p>
+<div class="example"><b class="lbl">Пример 1</b><br>Одинаковые металлические шарики с зарядами +6 нКл и −2 нКл соприкоснулись и разошлись. Каков заряд каждого?<br>Общий заряд: +6 + (−2) = +4 нКл. Делится поровну: по <b>+2 нКл</b>.</div>
+<div class="example"><b class="lbl">Пример 2</b><br>Один заряд увеличили в 2 раза, а расстояние между зарядами — в 2 раза. Как изменилась сила?<br>Числитель ×2, знаменатель r² ×4 → F × 2/4 = F/2. Сила <b>уменьшилась в 2 раза</b>.</div>`,
+checks:[
+{q:'Эбонитовую палочку потёрли о шерсть. Палочка зарядилась отрицательно. Как зарядилась шерсть?',opts:['Положительно, тем же по модулю зарядом','Отрицательно','Шерсть не заряжается','Положительно, но меньшим зарядом'],hint:'При электризации заряжаются оба тела.',exp:'Электроны перешли с шерсти на палочку: шерсть +q, палочка −q.'},
+{q:'Как изменится сила взаимодействия двух зарядов, если расстояние между ними увеличить в 3 раза?',opts:['Уменьшится в 9 раз','Уменьшится в 3 раза','Увеличится в 9 раз','Увеличится в 3 раза'],hint:'Сила обратно пропорциональна квадрату расстояния.',exp:'r² вырастет в 9 раз → сила уменьшится в 9 раз.'},
+{q:'Из каких частиц состоит ядро атома?',opts:['Из протонов и нейтронов','Из электронов и протонов','Только из электронов','Из нейтронов и электронов'],hint:'Электроны движутся вокруг ядра.',exp:'Ядро — протоны (+) и нейтроны (0); электроны — вокруг.'}
+],
+tasks:[
+{q:'При электризации трением от одного тела к другому переходят…',opts:['электроны','протоны','нейтроны','и протоны, и электроны'],hint:'Какие частицы атома слабее всего связаны с ним и могут его покинуть?',exp:'Переходят только электроны: протоны прочно удерживаются в ядрах.',sol:'Протоны и нейтроны находятся в ядре и очень прочно связаны. Внешние электроны связаны слабее, при тесном контакте часть их переходит на другое тело. Поэтому электризация — это перераспределение электронов.'},
+{q:'Металлический шарик зарядился положительно. Что произошло?',opts:['Шарик потерял часть электронов','Шарик получил лишние протоны','Шарик получил лишние электроны','Шарик потерял протоны'],hint:'Протоны не переходят между телами (см. предыдущее задание).',exp:'Положительный заряд — недостаток электронов.',sol:'Протоны не могут перейти на шарик или уйти с него. Остаётся одно: шарик отдал часть своих электронов. Протонов в нём стало больше, чем электронов, — заряд положительный.'},
+{type:'num',q:'Заряд пылинки −8·10⁻¹⁹ Кл. Сколько избыточных (лишних) электронов на ней? Заряд электрона −1,6·10⁻¹⁹ Кл.',ans:5,unit:'электронов',hint:'N = q / e. Знаки одинаковые, степени 10⁻¹⁹ сокращаются.',exp:'N = 8/1,6 = 5.',sol:'N = q/e = (−8·10⁻¹⁹)/(−1,6·10⁻¹⁹) = 5 электронов.'},
+{type:'num',q:'Два одинаковых металлических шарика имеют заряды +8 нКл и −2 нКл. Их привели в соприкосновение и развели. Каким стал заряд каждого шарика? Ответ в нКл (со знаком, если он отрицательный).',ans:3,unit:'нКл',hint:'Сложите заряды с учётом знаков и поделите поровну.',exp:'(+8 − 2)/2 = +3 нКл.',sol:'По закону сохранения заряда общий заряд не меняется: +8 + (−2) = +6 нКл. Шарики одинаковые, заряд делится поровну: +6/2 = +3 нКл на каждом.'},
+{type:'num',q:'Расстояние между двумя точечными зарядами увеличили в 4 раза. Во сколько раз уменьшилась сила их взаимодействия?',ans:16,unit:'раз',hint:'F ~ 1/r². Расстояние ×4, а квадрат расстояния?',exp:'r² увеличилось в 16 раз — сила уменьшилась в 16 раз.',sol:'F ~ 1/r². Если r увеличить в 4 раза, r² увеличится в 4² = 16 раз. Значит, сила уменьшится в 16 раз.'},
+{type:'num',sqrt:true,q:'Сила взаимодействия двух зарядов уменьшилась в 2 раза (заряды не меняли). Во сколько раз увеличили расстояние между ними? Используйте кнопку √.',ans:Math.SQRT2,ansText:"√2",unit:'раз',hint:'r² должно вырасти в 2 раза. А само r?',exp:'r² ×2 → r ×√2 ≈ 1,41.',sol:'F ~ 1/r². Сила уменьшилась в 2 раза, значит r² увеличилось в 2 раза. Тогда r увеличилось в √2 раза (≈ 1,41).<br>Проверка: (√2)² = 2. ✓'},
+{type:'num',sqrt:true,q:'Сила взаимодействия двух зарядов увеличилась в 5 раз. Во сколько раз уменьшили расстояние между ними (заряды прежние)?',ans:Math.sqrt(5),ansText:"√5",unit:'раз',hint:'Сила ×5 значит r² уменьшилось в 5 раз. Чему равно уменьшение самого r?',exp:'r уменьшили в √5 ≈ 2,24 раза.',sol:'F ~ 1/r². Если F выросла в 5 раз, то r² уменьшилось в 5 раз, а r — в √5 раза (≈ 2,24).'},
+{type:'num',sqrt:true,q:'Один из зарядов увеличили в 3 раза. Во сколько раз нужно увеличить расстояние между зарядами, чтобы сила взаимодействия осталась прежней?',ans:Math.sqrt(3),ansText:"√3",unit:'раз',hint:'Числитель вырос в 3 раза. Во сколько раз должен вырасти знаменатель r²? А r?',exp:'r² ×3 → r ×√3 ≈ 1,73.',sol:'F ~ q₁q₂/r². Произведение зарядов выросло в 3 раза. Чтобы F не изменилась, r² тоже должно вырасти в 3 раза, т. е. r — в √3 раза (≈ 1,73).'},
+{type:'num',q:'Один заряд увеличили в 4 раза, а расстояние между зарядами — в 2 раза. Во сколько раз изменилась сила? (Если не изменилась — введите 1.)',ans:1,unit:'',hint:'Числитель ×4, знаменатель r² ×2² = 4.',exp:'×4 и ÷4 — сила не изменилась.',sol:'F ~ q₁q₂/r². Числитель вырос в 4 раза, r² вырос в 2² = 4 раза. 4/4 = 1 — сила не изменилась.'},
+{q:'На рисунке — модель атома. Какой это химический элемент, и как будет называться частица, если атом потеряет один электрон?',fig:'atom',opts:['Литий (3 протона); станет положительным ионом','Литий; станет отрицательным ионом','Азот (7 частиц в ядре); станет положительным ионом','Бериллий (4 нейтрона); станет отрицательным ионом'],hint:'Элемент определяется числом протонов (порядковый номер). Если электронов станет меньше, чем протонов, какой будет заряд?',exp:'3 протона — литий (№ 3). Потеряв электрон, атом становится положительным ионом.',sol:'В ядре 3 протона (красные, со знаком +) и 4 нейтрона. Порядковый номер = число протонов = 3, это литий. Вокруг 3 электрона — атом нейтрален. Если он потеряет 1 электрон, протонов (3) станет больше, чем электронов (2): заряд +1, это положительный ион.'}
+]},
+// ---------------------------------------------------------------- 10
+{title:'Электрический ток. Электрическая цепь. Действия тока',paras:'§ 34–37',
+theory:`
+<p><b>Электрический ток</b> — упорядоченное (направленное) движение заряженных частиц. Чтобы был ток, нужны <b>свободные заряженные частицы</b> и <b>электрическое поле</b>, которое создаёт <b>источник тока</b> (гальванический элемент, аккумулятор, генератор, солнечная батарея). В источнике какая-то энергия (химическая, механическая, световая) превращается в электрическую.</p>
+<p><b>В металлах</b> ток — это упорядоченное движение <b>свободных электронов</b>. За <b>направление тока</b> условно принято направление от «+» к «−» источника (во внешней цепи), т. е. направление движения положительных зарядов. Электроны в металле движутся навстречу — от «−» к «+».</p>
+<h3>Электрическая цепь</h3>
+<p>Состоит из источника, потребителей (лампа, резистор, звонок), ключа и соединительных проводов. Ток идёт только по <b>замкнутой</b> цепи. На схемах используют условные обозначения:</p>
+<div class="fig">${FIG.symbols.replace(/>1</,'>элемент<').replace(/>2</,'>лампа<').replace(/>3</,'>резистор<').replace(/>4</,'>ключ<')}</div>
+<p>У гальванического элемента длинная тонкая черта — «+», короткая толстая — «−».</p>
+<h3>Действия тока</h3>
+<ul><li><b>Тепловое</b> — проводник нагревается (чайник, утюг, лампа накаливания).</li>
+<li><b>Химическое</b> — в растворах солей и кислот выделяются вещества (электролиз, получение чистой меди, гальванопокрытия).</li>
+<li><b>Магнитное</b> — вокруг проводника с током появляется магнитное поле, стрелка компаса отклоняется. Это действие наблюдается <b>всегда</b>, при любом токе.</li></ul>
+<div class="example"><b class="lbl">Пример</b><br>Почему тепловое действие не главный признак тока? Сверхпроводник проводит ток, вообще не нагреваясь, а химическое действие бывает только в растворах. А магнитное поле есть вокруг любого тока — поэтому именно оно надёжный признак.</div>`,
+checks:[
+{q:'Что называют электрическим током?',opts:['Упорядоченное движение заряженных частиц','Хаотическое движение электронов','Любое движение атомов','Заряд, накопленный на теле'],hint:'Ключевое слово — направленное.',exp:'Ток — упорядоченное (направленное) движение заряженных частиц.'},
+{q:'Какое направление принято за направление тока во внешней цепи?',opts:['От «+» источника к «−»','От «−» источника к «+»','Направление движения электронов','Направления у тока нет'],hint:'Направление выбрали ещё до открытия электрона — по движению положительных зарядов.',exp:'От «+» к «−»; электроны в металле движутся наоборот.'}
+],
+tasks:[
+{q:'Кто создаёт электрический ток в металлическом проводе?',opts:['Свободные электроны','Протоны','Положительные ионы','Нейтроны'],hint:'Ионы металла закреплены в кристаллической решётке.',exp:'Ток в металлах — упорядоченное движение свободных электронов.',sol:'В металле положительные ионы стоят в узлах кристаллической решётки и только колеблются. Между ними свободно движутся электроны, отделившиеся от атомов. Под действием электрического поля они начинают двигаться упорядоченно — это и есть ток.'},
+{q:'Какое действие электрического тока наблюдается всегда, в любых проводниках?',opts:['Магнитное','Тепловое','Химическое','Световое'],hint:'Это действие обнаружил Эрстед с помощью компаса.',exp:'Магнитное поле возникает вокруг любого тока.',sol:'Тепловое действие отсутствует у сверхпроводников, химическое бывает только в растворах и расплавах (электролитах), свет — только у некоторых приборов. А магнитное поле создаёт любой ток.'},
+{q:'На рисунке — условные обозначения элементов цепи. Под каким номером резистор?',fig:'symbols',opts:['1','2','3','4'],keep:true,a:2,hint:'Резистор обозначают прямоугольником.',exp:'Прямоугольник (3) — резистор. 1 — гальванический элемент, 2 — лампа, 4 — ключ.',sol:'1 — гальванический элемент (длинная и короткая черты), 2 — лампа (круг с крестом), 3 — резистор (прямоугольник), 4 — ключ (разрыв с наклонной чертой).'},
+{q:'В металлическом проводе ток направлен слева направо. Куда движутся электроны?',opts:['Справа налево','Слева направо','Вверх','Стоят на месте'],hint:'Направление тока — это направление движения положительных зарядов. А у электронов заряд…',exp:'Электроны движутся против условного направления тока.',sol:'За направление тока приняли направление, в котором двигались бы положительные заряды. Электроны заряжены отрицательно, поэтому движутся в противоположную сторону — справа налево.'}
+]},
+// ---------------------------------------------------------------- 11
+{title:'Сила тока, напряжение, сопротивление. Закон Ома',paras:'§ 38–40',
+theory:`
+<table class="t"><tr><th>Величина</th><th>Что показывает</th><th>Формула</th><th>Единица</th><th>Прибор, как включают</th></tr>
+<tr><td><b>Сила тока I</b></td><td>какой заряд проходит через сечение проводника за 1 с</td><td><span class="f">I = ${fr('q','t')}</span></td><td>ампер (А)</td><td>амперметр — <b>последовательно</b></td></tr>
+<tr><td><b>Напряжение U</b></td><td>какую работу совершает поле при перемещении заряда 1 Кл</td><td><span class="f">U = ${fr('A','q')}</span></td><td>вольт (В)</td><td>вольтметр — <b>параллельно</b> участку</td></tr>
+<tr><td><b>Сопротивление R</b></td><td>как проводник препятствует току</td><td><span class="f">R = ${fr('U','I')}</span></td><td>ом (Ом)</td><td>—</td></tr></table>
+<p>1 мА = 0,001 А; 1 кОм = 1000 Ом. Время в формуле I = q/t — в секундах!</p>
+<h3>Закон Ома для участка цепи</h3>
+<p class="key"><span class="f">I = ${fr('U','R')}</span>&nbsp;&nbsp; сила тока прямо пропорциональна напряжению и обратно пропорциональна сопротивлению.</p>
+<p>Отсюда U = I·R и R = U/I. <b>Сопротивление проводника не зависит</b> от напряжения и силы тока: если U увеличить в 2 раза, I тоже вырастет в 2 раза, а их отношение R останется прежним. R зависит от материала, длины и толщины проводника.</p>
+<p>График зависимости I от U — прямая из начала координат. Чем <b>круче</b> прямая, тем <b>меньше</b> сопротивление.</p>
+<div class="example"><b class="lbl">Пример</b><br>Через спираль за 1 мин проходит заряд 30 Кл, напряжение на спирали 12 В. Найдите силу тока и сопротивление.<br>
+t = 1 мин = 60 с. I = q/t = 30/60 = 0,5 А. R = U/I = 12/0,5 = <b>24 Ом</b>.</div>`,
+checks:[
+{q:'Как включают амперметр и вольтметр?',opts:['Амперметр последовательно, вольтметр параллельно','Оба последовательно','Оба параллельно','Амперметр параллельно, вольтметр последовательно'],hint:'Через амперметр должен идти тот же ток, что и через прибор; вольтметр сравнивает два конца участка.',exp:'Амперметр — последовательно с участком, вольтметр — параллельно ему.'},
+{q:'Запишите закон Ома для участка цепи.',opts:['I = U / R','I = R / U','I = U · R','U = I / R'],hint:'Больше напряжение — больше ток; больше сопротивление — меньше ток.',exp:'I = U/R: I растёт с U и уменьшается с ростом R.'}
+],
+tasks:[
+{type:'num',q:'Через лампу за 2 минуты прошёл заряд 60 Кл. Какова сила тока в лампе?',ans:0.5,unit:'А',hint:'I = q/t. Переведите минуты в секунды.',exp:'I = 60/120 = 0,5 А.',sol:'t = 2 мин = 120 с.<br>I = q/t = 60 Кл / 120 с = 0,5 А.'},
+{type:'num',q:'Напряжение на резисторе 12 В, его сопротивление 4 Ом. Какова сила тока?',ans:3,unit:'А',hint:'Закон Ома: I = U/R.',exp:'I = 12/4 = 3 А.',sol:'I = U/R = 12 В / 4 Ом = 3 А.'},
+{type:'num',q:'Сила тока в нагревательном элементе 0,5 А при напряжении 220 В. Найдите сопротивление элемента.',ans:440,unit:'Ом',hint:'R = U/I.',exp:'R = 220/0,5 = 440 Ом.',sol:'R = U/I = 220 В / 0,5 А = 440 Ом.'},
+{q:'На какой схеме амперметр и вольтметр включены правильно для измерения силы тока в лампе и напряжения на ней?',fig:'meters',opts:['На схеме а','На схеме б','На обеих','Ни на одной'],keep:true,a:0,hint:'Амперметр должен стоять в цепи последовательно с лампой, а вольтметр — подключаться к двум концам лампы.',exp:'На схеме а: амперметр последовательно, вольтметр параллельно лампе.',sol:'Схема а: амперметр стоит в общей цепи (ток через него = ток через лампу), вольтметр подключён к концам лампы — правильно.<br>Схема б: амперметр подключён параллельно лампе, а вольтметр — последовательно. Так включать нельзя: амперметр почти не имеет сопротивления и «закоротит» лампу, а вольтметр с огромным сопротивлением почти не пропустит ток.'},
+{q:'На рисунке — графики зависимости силы тока от напряжения для двух проводников. У какого проводника сопротивление больше?',fig:'iu',opts:['У проводника 2','У проводника 1','Одинаковые','Нельзя определить'],keep:true,a:0,hint:'Возьмите одно и то же напряжение, например 4 В. У какого проводника при этом ток меньше?',exp:'При одном U у проводника 2 ток меньше — значит, сопротивление больше.',sol:'При U = 4 В: у проводника 1 ток 2 А, у проводника 2 — 1 А. R₁ = 4/2 = 2 Ом, R₂ = 4/1 = 4 Ом. Сопротивление второго больше. Правило: чем положе график I(U), тем больше сопротивление.'},
+{type:'num',q:'По графику (тот же рисунок) найдите сопротивление проводника 1.',fig:'iu',ans:2,unit:'Ом',hint:'Выберите удобную точку на прямой 1, например U = 4 В. Какой там ток? R = U/I.',exp:'При U = 4 В I = 2 А, R = 4/2 = 2 Ом.',sol:'На прямой 1 берём точку U = 4 В, ей соответствует I = 2 А.<br>R = U/I = 4 В / 2 А = 2 Ом. (Можно взять любую точку: 8 В и 4 А дают тот же результат.)'},
+{q:'Напряжение на проводнике увеличили в 2 раза. Как изменилось его сопротивление?',opts:['Не изменилось','Увеличилось в 2 раза','Уменьшилось в 2 раза','Увеличилось в 4 раза'],hint:'Как изменится при этом сила тока? А их отношение?',exp:'Ток тоже вырос в 2 раза, R = U/I осталось прежним. Сопротивление — свойство самого проводника.',sol:'По закону Ома при увеличении U в 2 раза ток I тоже увеличится в 2 раза. R = U/I = (2U)/(2I) — не изменилось. Формула R = U/I — способ вычислить сопротивление, а не причина: R зависит от материала, длины и сечения проводника.'}
+]},
+// ---------------------------------------------------------------- 12
+{title:'Расчёт сопротивления. Удельное сопротивление. Реостаты',paras:'§ 41–43',
+theory:`
+<p>Сопротивление проводника прямо пропорционально его <b>длине l</b> и обратно пропорционально <b>площади поперечного сечения S</b>, зависит от материала:</p>
+<p class="key"><span class="f">R = ρ·${fr('l','S')}</span>&nbsp;&nbsp; ρ — удельное сопротивление, Ом·мм²/м</p>
+<p><b>ρ</b> показывает сопротивление проводника из данного вещества длиной 1 м и площадью сечения 1 мм². Если S в мм², а l в метрах, то ρ берём в Ом·мм²/м.</p>
+<table class="t"><tr><th>Вещество</th><th>серебро</th><th>медь</th><th>алюминий</th><th>вольфрам</th><th>железо</th><th>никелин</th><th>константан</th><th>нихром</th></tr>
+<tr><td>ρ, Ом·мм²/м</td><td>0,016</td><td>0,017</td><td>0,028</td><td>0,055</td><td>0,10</td><td>0,40</td><td>0,50</td><td>1,1</td></tr></table>
+<ul><li>Длина ×3 → R ×3. Площадь сечения ×2 → R ÷2.</li>
+<li>Провод сложили вдвое: длина ÷2, площадь ×2 → R уменьшилось в <b>4</b> раза.</li></ul>
+<h3>Реостат</h3>
+<p><b>Реостат</b> — прибор, позволяющий плавно менять сопротивление и тем самым силу тока. Ток идёт от клеммы по виткам обмотки до <b>ползунка</b>. Двигая ползунок, меняют <b>длину</b> включённой в цепь проволоки: больше длина — больше сопротивление — меньше ток.</p>
+<div class="example"><b class="lbl">Пример</b><br>Найдите сопротивление медного провода длиной 100 м и сечением 0,5 мм².<br>R = ρl/S = 0,017 · 100 / 0,5 = <b>3,4 Ом</b>.<br>Какой станет сила тока, если подать на него 6,8 В? I = U/R = 6,8/3,4 = 2 А.</div>`,
+checks:[
+{q:'Как сопротивление проводника зависит от его длины и площади сечения?',opts:['Прямо пропорционально длине, обратно пропорционально площади сечения','Обратно пропорционально длине, прямо пропорционально площади','Не зависит от длины','Прямо пропорционально и длине, и площади'],hint:'Длинный тонкий провод — «узкая длинная дорога» для электронов.',exp:'R = ρl/S: длиннее — больше, толще — меньше.'},
+{q:'Для чего нужен реостат?',opts:['Чтобы плавно менять силу тока в цепи','Чтобы измерять напряжение','Чтобы измерять силу тока','Чтобы запасать заряд'],hint:'Реостат меняет своё сопротивление.',exp:'Меняя сопротивление, реостат регулирует силу тока.'}
+],
+tasks:[
+{type:'num',q:'Найдите сопротивление нихромовой проволоки длиной 2 м и площадью сечения 0,5 мм².',ans:4.4,unit:'Ом',hint:'R = ρl/S, ρ нихрома = 1,1 Ом·мм²/м.',exp:'R = 1,1·2/0,5 = 4,4 Ом.',sol:'R = ρ·l/S = 1,1 · 2 / 0,5 = 2,2 / 0,5 = 4,4 Ом.'},
+{type:'num',q:'Два проводника из одного материала имеют одинаковое сечение. Длина первого 10 см, второго 60 см. Во сколько раз сопротивление второго больше?',ans:6,unit:'раз',hint:'При одинаковых ρ и S сопротивление пропорционально длине.',exp:'60/10 = 6.',sol:'R = ρl/S, ρ и S одинаковые, поэтому R₂/R₁ = l₂/l₁ = 60/10 = 6.'},
+{q:'Проволоку сопротивлением 8 Ом сложили пополам и скрутили (получился провод вдвое короче и вдвое толще). Каким стало сопротивление?',opts:['2 Ом','4 Ом','8 Ом','16 Ом'],keep:true,a:0,hint:'Длина уменьшилась в 2 раза (R ÷2), площадь сечения увеличилась в 2 раза (ещё ÷2).',exp:'8 : 2 : 2 = 2 Ом — сопротивление уменьшилось в 4 раза.',sol:'R = ρl/S. Новая длина l/2 → R уменьшается в 2 раза. Новая площадь 2S → R уменьшается ещё в 2 раза. Итого в 4 раза: 8/4 = 2 Ом.<br>Частая ошибка — учесть только длину и получить 4 Ом.'},
+{type:'num',q:'Какой длины нужна никелиновая проволока сечением 0,2 мм², чтобы её сопротивление было 20 Ом?',ans:10,unit:'м',hint:'Выразите l из R = ρl/S: l = R·S/ρ. ρ никелина = 0,4 Ом·мм²/м.',exp:'l = 20·0,2/0,4 = 10 м.',sol:'R = ρl/S → l = R·S/ρ = 20 · 0,2 / 0,4 = 4 / 0,4 = 10 м.'},
+{q:'Ползунок реостата сдвигают вправо (см. рисунок). Как изменятся сопротивление реостата и сила тока в цепи?',fig:'rheo',opts:['Сопротивление увеличится, сила тока уменьшится','Сопротивление уменьшится, сила тока увеличится','Оба увеличатся','Ничего не изменится'],hint:'Ток идёт от клеммы A по виткам до ползунка. Сколько витков окажется в цепи, если ползунок отодвинуть от A?',exp:'Включённая длина обмотки растёт → R растёт → I = U/R уменьшается.',sol:'Ток проходит по обмотке от левой клеммы A до точки касания ползунка. Если ползунок сдвинуть вправо, в цепь включится больше витков — длина проволоки больше, R = ρl/S растёт. По закону Ома при том же напряжении сила тока уменьшится.'},
+{type:'num',q:'Алюминиевый провод длиной 50 м и сечением 0,7 мм² подключили к напряжению 4 В. Найдите силу тока в проводе.',ans:2,unit:'А',hint:'Сначала R = ρl/S (ρ алюминия = 0,028 Ом·мм²/м), потом I = U/R.',exp:'R = 0,028·50/0,7 = 2 Ом; I = 4/2 = 2 А.',sol:'1) R = ρl/S = 0,028 · 50 / 0,7 = 1,4 / 0,7 = 2 Ом.<br>2) I = U/R = 4 В / 2 Ом = 2 А.'}
+]},
+// ---------------------------------------------------------------- 13
+{title:'Последовательное и параллельное соединение проводников',paras:'§ 44–45',
+theory:`
+<table class="t"><tr><th></th><th>Последовательное</th><th>Параллельное</th></tr>
+<tr><td>Схема</td><td>${seriesFig('R₁','R₂','').replace('width="320"','width="210"')}</td><td>${parFig('R₁','R₂','').replace('width="340"','width="210"')}</td></tr>
+<tr><td>Одинакова</td><td><b>сила тока:</b> I = I₁ = I₂</td><td><b>напряжение:</b> U = U₁ = U₂</td></tr>
+<tr><td>Складывается</td><td><b>напряжение:</b> U = U₁ + U₂</td><td><b>сила тока:</b> I = I₁ + I₂</td></tr>
+<tr><td>Общее сопротивление</td><td>R = R₁ + R₂ (больше каждого)</td><td>${fr('1','R')} = ${fr('1','R₁')} + ${fr('1','R₂')}, &nbsp;R = ${fr('R₁·R₂','R₁ + R₂')} (меньше меньшего)</td></tr>
+<tr><td>Распределение</td><td>${fr('U₁','U₂')} = ${fr('R₁','R₂')}: на большем R большее напряжение</td><td>${fr('I₁','I₂')} = ${fr('R₂','R₁')}: через большее R меньший ток</td></tr>
+<tr><td>n одинаковых по R₀</td><td>R = n·R₀</td><td>R = R₀ / n</td></tr></table>
+<p><b>Применение.</b> Последовательно: ёлочная гирлянда (перегорела одна лампа — гаснут все), дверные контакты лифта. Параллельно: все бытовые приборы в квартире — каждый получает одно и то же напряжение 220 В и работает независимо.</p>
+<div class="example"><b class="lbl">Пример 1 (последовательно)</b><br>R₁ = 10 Ом и R₂ = 20 Ом соединены последовательно, U = 6 В. Найдите I, U₁, U₂.<br>
+R = 10 + 20 = 30 Ом; I = U/R = 6/30 = 0,2 А; U₁ = I·R₁ = 2 В; U₂ = I·R₂ = 4 В. Проверка: 2 + 4 = 6 В ✓.</div>
+<div class="example"><b class="lbl">Пример 2 (параллельно)</b><br>R₁ = 3 Ом и R₂ = 9 Ом соединены параллельно, U = 27 В. Найдите токи.<br>
+I₁ = U/R₁ = 27/3 = 9 А; I₂ = U/R₂ = 27/9 = 3 А; I = 9 + 3 = 12 А.<br>
+Проверка через общее сопротивление: R = 3·9/(3+9) = 27/12 = 2,25 Ом; I = 27/2,25 = 12 А ✓.</div>`,
+checks:[
+{q:'Какая величина одинакова для всех проводников при последовательном соединении?',opts:['Сила тока','Напряжение','Сопротивление','Ничего'],hint:'Весь заряд, прошедший через первый проводник, проходит и через второй.',exp:'При последовательном соединении I одинакова.'},
+{q:'Какая величина одинакова при параллельном соединении?',opts:['Напряжение','Сила тока','Сопротивление','Мощность'],hint:'Все проводники подключены к одним и тем же двум точкам A и B.',exp:'При параллельном соединении U одинаково.'},
+{q:'К резистору параллельно подключили ещё один резистор. Как изменилось общее сопротивление?',opts:['Уменьшилось','Увеличилось','Не изменилось','Зависит от сопротивления второго'],hint:'Параллельное соединение как бы увеличивает сечение проводника.',exp:'Общее сопротивление при параллельном соединении меньше наименьшего из сопротивлений.'}
+],
+tasks:[
+{type:'num',q:'Резисторы 4 Ом и 6 Ом соединены последовательно и подключены к напряжению 20 В. Найдите силу тока в цепи.',fig:'ser',ans:2,unit:'А',hint:'Сначала общее сопротивление R = R₁ + R₂, потом I = U/R.',exp:'R = 10 Ом, I = 20/10 = 2 А.',sol:'R = R₁ + R₂ = 4 + 6 = 10 Ом.<br>I = U/R = 20/10 = 2 А. Этот ток одинаков в обоих резисторах.'},
+{type:'num',q:'В той же цепи найдите напряжение на резисторе R₂ = 6 Ом.',fig:'ser',ans:12,unit:'В',hint:'Ток в цепи уже найден (он одинаков для всех резисторов). U₂ = I·R₂.',exp:'U₂ = 2·6 = 12 В (а U₁ = 8 В, вместе 20 В).',sol:'I = 2 А (из предыдущей задачи).<br>U₂ = I·R₂ = 2 · 6 = 12 В. Проверка: U₁ = 2·4 = 8 В, 8 + 12 = 20 В ✓. На большем сопротивлении — большее напряжение.'},
+{type:'num',q:'В последовательной цепи на резисторе R₁ = 2 Ом напряжение 4 В. Второй резистор R₂ = 8 Ом. Найдите напряжение на втором резисторе.',ans:16,unit:'В',hint:'Найдите ток через R₁ — он такой же и в R₂.',exp:'I = 4/2 = 2 А, U₂ = 2·8 = 16 В.',sol:'I = U₁/R₁ = 4/2 = 2 А. При последовательном соединении ток в R₂ такой же.<br>U₂ = I·R₂ = 2 · 8 = 16 В.<br>Другой способ: U₂/U₁ = R₂/R₁ = 4, U₂ = 4·4 = 16 В.'},
+{type:'num',q:'Резисторы 6 Ом и 3 Ом соединены параллельно. Найдите их общее сопротивление.',fig:'par',ans:2,unit:'Ом',hint:'R = R₁·R₂/(R₁ + R₂).',exp:'R = 18/9 = 2 Ом — меньше меньшего (3 Ом).',sol:'R = R₁R₂/(R₁ + R₂) = 6·3/(6 + 3) = 18/9 = 2 Ом.<br>Проверка: 1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2 → R = 2 Ом. Общее меньше меньшего ✓.'},
+{type:'num',q:'Эти резисторы (6 Ом и 3 Ом, параллельно) подключили к напряжению 12 В. Найдите силу тока в неразветвлённой части цепи.',fig:'par',ans:6,unit:'А',hint:'Напряжение на каждом резисторе 12 В. Найдите I₁ и I₂ и сложите.',exp:'I₁ = 2 А, I₂ = 4 А, I = 6 А.',sol:'U одинаково: 12 В на каждом.<br>I₁ = 12/6 = 2 А, I₂ = 12/3 = 4 А.<br>I = I₁ + I₂ = 6 А. Проверка: I = U/R = 12/2 = 6 А ✓.'},
+{type:'num',q:'Резисторы 15 Ом и 25 Ом подключены параллельно. Сила тока в первом 0,2 А. Найдите силу тока во втором.',ans:0.12,unit:'А',hint:'Найдите напряжение на первом: U = I₁·R₁. Оно же на втором.',exp:'U = 0,2·15 = 3 В, I₂ = 3/25 = 0,12 А.',sol:'U = I₁·R₁ = 0,2 · 15 = 3 В. При параллельном соединении на втором тоже 3 В.<br>I₂ = U/R₂ = 3/25 = 0,12 А.'},
+{q:'Почему электроприборы в квартире подключают параллельно?',opts:['Все получают одинаковое напряжение и работают независимо друг от друга','Так меньше сила тока в проводке','Так приборы потребляют меньше энергии','При параллельном соединении ток в каждом приборе одинаков'],hint:'Что будет с холодильником, если выключить телевизор, при последовательном соединении?',exp:'При параллельном соединении каждый прибор под напряжением 220 В, и выключение одного не мешает другим.',sol:'При параллельном соединении на каждом приборе полное напряжение сети, 220 В, на которое он рассчитан. И если выключить или сломать один прибор, цепи остальных не разрываются. При последовательном выключение одного обесточило бы всю квартиру.'},
+{type:'num',q:'Пять одинаковых резисторов по 20 Ом соединили параллельно. Найдите общее сопротивление.',ans:4,unit:'Ом',hint:'Для n одинаковых параллельных резисторов R = R₀/n.',exp:'R = 20/5 = 4 Ом.',sol:'1/R = 5·(1/20) = 5/20 = 1/4 → R = 4 Ом. Или сразу R = R₀/n = 20/5 = 4 Ом.'}
+]}
+];
+FIG.ser=seriesFig('R₁ = 4 Ом','R₂ = 6 Ом','20 В');
+FIG.par=parFig('R₁ = 6 Ом','R₂ = 3 Ом','');
+
+// ===== ENGINE =====
+const KEY='phys8_trainer_v1';
+let ST={};
+try{ST=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){ST={};}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}};
+
+// seeded shuffle so that the order is stable between visits
+function shuffleIdx(n,seed){let a=[...Array(n).keys()],s=seed;for(let i=n-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function hash(str){let h=7;for(const c of str)h=(h*31+c.charCodeAt(0))%100003;return h;}
+
+// --- answer parser: digits , . + - * / ( ) √ ^ ---
+function parseAns(raw){
+  let s=String(raw).trim().replace(/,/g,'.').replace(/\s+/g,'').replace(/[×·]/g,'*').replace(/[−–]/g,'-').replace(/:/g,'/');
+  if(!s) return NaN;
+  if(!/^[0-9.+\-*/()√^]+$/.test(s)) return NaN;
+  s=s.replace(/\^/g,'**');
+  // √(…) and √number
+  s=s.replace(/√\(/g,'Math.sqrt(').replace(/√([0-9.]+)/g,'Math.sqrt($1)');
+  if(s.includes('√')) return NaN;
+  s=s.replace(/([0-9.)])(Math\.sqrt)/g,'$1*$2').replace(/\)([0-9(])/g,')*$1').replace(/([0-9.])\(/g,'$1*(');
+  try{const v=Function('"use strict";return ('+s+')')();return typeof v==='number'&&isFinite(v)?v:NaN;}catch(e){return NaN;}
+}
+
+let TOTAL=0;
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+
+function box(cls,label,html){const b=el('div','box '+cls,`<b class="h">${label}</b><br>${html}`);return b;}
+
+function buildItem(item,id,isCheck,label,onSolved){
+  const card=el('div','card'+(isCheck?' check':''));card.id=id;
+  const q=el('div','q',`<span class="num ui">${label}</span>${item.q}`);card.appendChild(q);
+  if(item.fig){const f=el('div','fig',FIG[item.fig]);card.appendChild(f);}
+  const hintBox=box('hint','Подсказка',item.hint);
+  const expBox=box('exp','Верно! Объяснение',item.exp||'');
+  const solBox=item.sol?box('sol','Подробное решение',item.sol):null;
+  const errBox=el('div','box err');
+  let solved=!!ST[id];
+  const markSolved=(fromLoad)=>{
+    solved=true;card.classList.add('solved');expBox.classList.add('show');hintBox.classList.remove('show');errBox.classList.remove('show');
+    if(!fromLoad){ST[id]=1;save();}
+    onSolved&&onSolved(fromLoad);
+  };
+  if(item.type==='num'){
+    const row=el('div','numrow');
+    const inp=el('input');inp.type='text';inp.inputMode='decimal';inp.placeholder='ответ';inp.autocomplete='off';
+    row.appendChild(inp);
+    if(item.sqrt){const sq=el('button','sq ui','√');sq.title='Вставить знак корня';
+      sq.onclick=()=>{const p=inp.selectionStart??inp.value.length,e2=inp.selectionEnd??p;inp.value=inp.value.slice(0,p)+'√'+inp.value.slice(e2);inp.focus();inp.setSelectionRange(p+1,p+1);};row.appendChild(sq);}
+    if(item.unit) row.appendChild(el('span','unit',item.unit));
+    const go=el('button','go ui','Проверить');row.appendChild(go);
+    card.appendChild(row);
+    const check=()=>{
+      if(solved) return;
+      const v=parseAns(inp.value);
+      if(isNaN(v)){errBox.innerHTML='Не получилось прочитать ответ. Введите число, например <b>12,5</b>'+(item.sqrt?' или <b>√2</b>, <b>2√3</b>':'')+'.';errBox.classList.add('show');return;}
+      errBox.classList.remove('show');
+      const tol=item.tol||0.02, ok=Math.abs(v-item.ans)<=Math.max(tol*Math.abs(item.ans),1e-9);
+      if(ok){inp.classList.remove('badin');inp.classList.add('okin');inp.disabled=true;go.disabled=true;markSolved(false);}
+      else{inp.classList.add('badin');hintBox.classList.add('show');errBox.innerHTML='Пока неверно. Прочитайте подсказку и попробуйте ещё раз.';errBox.classList.add('show');}
+    };
+    go.onclick=check;inp.addEventListener('keydown',e=>{if(e.key==='Enter')check();});
+    inp.addEventListener('input',()=>inp.classList.remove('badin'));
+    if(solved){inp.value=item.ansText||String(+item.ans.toFixed(3)).replace('.',',');inp.classList.add('okin');inp.disabled=true;go.disabled=true;}
+  } else {
+    const n=item.opts.length, a=item.a??0;
+    const order=item.keep?[...Array(n).keys()]:shuffleIdx(n,hash(id+item.q));
+    const wrap=el('div','opts');
+    const btns=[];
+    order.forEach(i=>{const b=el('button','opt',item.opts[i]);b.dataset.i=i;wrap.appendChild(b);btns.push(b);
+      b.onclick=()=>{
+        if(solved) return;
+        if(i===a){b.classList.add('right');btns.forEach(x=>x.disabled=true);markSolved(false);}
+        else{b.classList.add('wrong');b.disabled=true;hintBox.classList.add('show');}
+      };});
+    card.appendChild(wrap);
+    if(solved){btns.forEach(x=>{x.disabled=true;if(+x.dataset.i===a)x.classList.add('right');});}
+  }
+  const tools=el('div','tools ui');
+  const hb=el('button','','💡 Подсказка');hb.onclick=()=>hintBox.classList.toggle('show');tools.appendChild(hb);
+  if(solBox){const sb=el('button','','📖 Подробное решение');sb.onclick=()=>solBox.classList.toggle('show');tools.appendChild(sb);}
+  card.appendChild(tools);
+  card.appendChild(errBox);card.appendChild(hintBox);card.appendChild(expBox);if(solBox)card.appendChild(solBox);
+  if(solved) markSolved(true);
+  return card;
+}
+
+function render(){
+  const app=document.getElementById('app');app.innerHTML='';TOTAL=0;
+  let taskNo=0;
+  TOPICS.forEach((T,ti)=>{
+    const sec=el('section');sec.id='topic'+(ti+1);
+    sec.appendChild(el('h2','topic',`${ti+1}. ${T.title}`));
+    sec.appendChild(el('div','paras',`Параграфы ${T.paras} · заданий: ${T.tasks.length}`));
+    sec.appendChild(el('div','block-title','Теория'));
+    sec.appendChild(el('div','theory',T.theory));
+    sec.appendChild(el('div','block-title','Проверь себя — контрольные вопросы'));
+    const checkIds=T.checks.map((c,ci)=>`t${ti+1}c${ci+1}`);
+    const lockmsg=el('div','lockmsg');
+    const tasks=el('div','tasks');
+    const updLock=()=>{
+      const done=checkIds.filter(id=>ST[id]).length, all=done===checkIds.length;
+      tasks.classList.toggle('locked',!all);
+      lockmsg.classList.toggle('open',all);
+      lockmsg.innerHTML=all?`🔓 Задания по теме открыты.`:`🔒 Задания откроются, когда вы верно ответите на все контрольные вопросы (${done} из ${checkIds.length}).`;
+    };
+    T.checks.forEach((c,ci)=>{sec.appendChild(buildItem(c,checkIds[ci],true,`Вопрос ${ci+1}.`,()=>updLock()));});
+    sec.appendChild(el('div','block-title','Задания'));
+    sec.appendChild(lockmsg);
+    T.tasks.forEach((t,k)=>{taskNo++;TOTAL++;tasks.appendChild(buildItem(t,`t${ti+1}z${k+1}`,false,`${taskNo}.`,()=>updStat()));});
+    sec.appendChild(tasks);
+    app.appendChild(sec);
+    updLock();
+  });
+  updStat();
+}
+function updStat(){
+  let s=0;TOPICS.forEach((T,ti)=>T.tasks.forEach((t,k)=>{if(ST[`t${ti+1}z${k+1}`])s++;}));
+  document.getElementById('stat').textContent=`Решено ${s} из ${TOTAL}`;
+  document.getElementById('progi').style.width=(TOTAL?100*s/TOTAL:0)+'%';
+  const f=document.getElementById('final');
+  f.innerHTML= s===TOTAL&&TOTAL ? `<b>Все ${TOTAL} заданий решены!</b> Вы прошли тренажёр по § 1–45. Перед аттестацией полезно ещё раз пролистать теорию и примеры.`
+    : `<b>Итог:</b> решено ${s} из ${TOTAL} заданий. Осталось ${TOTAL-s}. Прогресс сохраняется в этом браузере — можно вернуться позже.`;
+}
+document.getElementById('reset').onclick=()=>{if(confirm('Стереть весь прогресс и начать заново?')){ST={};save();render();window.scrollTo(0,0);}};
+render();
+
+</script>
+</body>
+</html>
