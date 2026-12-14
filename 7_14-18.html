@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренажёр: движение и скорость</title>
+<meta name="claude:search" content="Интерактивный тренажёр по физике для 7 класса: механическое движение, относительность, траектория и путь, скорость, графики движения и средняя скорость. Ученик читает объяснения с рисунками, разбирает примеры, решает разминку и открывает задачи от простых к сложным, с подсказками и подробными решениями. Похож на рабочую тетрадь с автопроверкой, оформлен в цветах дороги и дорожных знаков.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Russo+One&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#eceef2);--mut:light-dark(#555b66,#a9b0bb);--road:#262a31;--sign:light-dark(#1f5fbf,#6ea8ff);--acc:#ffc21a;--ok:light-dark(#18864b,#4cc983);--bad:light-dark(#c8362f,#ff7b72);--soft:light-dark(#f4f5f7,#1b1f25);--line:light-dark(#dfe2e7,#2f343c);--card:light-dark(#ffffff,#171a1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Russo One",Nunito,Arial,sans-serif;font-weight:400;line-height:1.1;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1000px;margin-inline:auto}
+svg{max-width:100%;height:auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="bus" viewBox="0 0 120 62">
+<rect x="2" y="6" width="116" height="42" rx="9" fill="#ffc21a"/>
+<rect x="2" y="34" width="116" height="6" fill="#1f5fbf"/>
+<rect x="10" y="12" width="20" height="16" rx="3" fill="#cfe6ff"/><rect x="34" y="12" width="20" height="16" rx="3" fill="#cfe6ff"/><rect x="58" y="12" width="20" height="16" rx="3" fill="#cfe6ff"/>
+<rect x="84" y="12" width="14" height="28" rx="2" fill="#9fc7ef"/>
+<path d="M102 12h10a4 4 0 0 1 4 4v14h-14z" fill="#cfe6ff"/>
+<rect x="112" y="40" width="6" height="5" rx="1" fill="#fff6c8"/>
+<circle cx="28" cy="49" r="10" fill="#1b1d22"/><circle cx="28" cy="49" r="4" fill="#9aa0a8"/>
+<circle cx="94" cy="49" r="10" fill="#1b1d22"/><circle cx="94" cy="49" r="4" fill="#9aa0a8"/>
+</symbol>
+<symbol id="tree" viewBox="0 0 60 90">
+<rect x="26" y="52" width="8" height="38" rx="2" fill="#7a4e2d"/>
+<circle cx="30" cy="34" r="24" fill="#3f9b4a"/><circle cx="20" cy="42" r="14" fill="#358a40"/><circle cx="38" cy="22" r="12" fill="#56b061"/>
+</symbol>
+<symbol id="kiosk" viewBox="0 0 70 80">
+<rect x="4" y="18" width="62" height="62" fill="#1f5fbf"/>
+<path d="M0 8h70l-4 12H4z" fill="#e8452c"/>
+<rect x="12" y="28" width="46" height="24" fill="#cfe6ff"/>
+<rect x="12" y="58" width="46" height="4" fill="#ffc21a"/>
+</symbol>
+<symbol id="man" viewBox="0 0 30 64">
+<circle cx="15" cy="9" r="7" fill="#f1c7a3"/>
+<path d="M8 20h14l3 22h-6l-1 22h-4l-1-22h-6z" fill="#e8452c"/>
+</symbol>
+<symbol id="stop" viewBox="0 0 30 90">
+<rect x="13" y="20" width="4" height="70" fill="#8c939c"/>
+<rect x="2" y="2" width="26" height="26" rx="3" fill="#1f5fbf"/>
+<text x="15" y="21" font-size="16" font-family="Arial" font-weight="700" fill="#fff" text-anchor="middle">А</text>
+</symbol>
+</defs>
+</svg>
+
+<style>
+.hero{background:var(--road);color:#f4f5f7;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.hero h1{font-size:clamp(32px,5.4vw,52px);color:#fff}
+.hero p{margin:0;color:#cfd3da;max-width:62ch}
+.hero .sub{color:var(--acc);font-weight:800;font-size:18px}
+.scene{display:block;width:100%;margin-top:8px}
+.busrun{animation:drive 9s linear infinite}
+@keyframes drive{from{transform:translateX(-160px)}to{transform:translateX(860px)}}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:6px}
+.how div{background:#31363e;border-radius:12px;padding:12px 14px;color:#e8eaee;font-size:16px}
+.how b{display:block;color:var(--acc);font-family:"Russo One",Arial,sans-serif;font-weight:400;font-size:20px}
+</style>
+<header class="band hero">
+<div class="wrap">
+<p class="sub">Физика, 7 класс · § 14–18 учебника</p>
+<h1>Движение и скорость: тренажёр к контрольной</h1>
+<p>Здесь всё по порядку: объяснение с картинками, разбор примеров, короткая разминка — и задачи от простых к сложным. В каждой задаче есть подсказка и подробное решение. Попыток сколько угодно.</p>
+<div class="how">
+<div><b>1. Прочитай</b>Под каждым объяснением и разбором нажми «Понятно».</div>
+<div><b>2. Разомнись</b>Реши 3 простых примера разминки.</div>
+<div><b>3. Решай</b>Задачи темы откроются сами. В конце проверь общий результат.</div>
+</div>
+</div>
+<svg class="scene" viewBox="0 0 800 230" role="img" aria-label="Автобус едет по дороге мимо остановки, киоска и деревьев">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262a31"/><stop offset="1" stop-color="#3a4250"/></linearGradient></defs>
+<rect width="800" height="150" fill="url(#sky)"/>
+<path d="M0 120 C120 80 220 110 330 92 S560 70 680 96 S780 100 800 92 V150 H0z" fill="#2f3a35"/>
+<use href="#tree" x="40" y="62" width="60" height="90"/>
+<use href="#kiosk" x="150" y="80" width="62" height="72"/>
+<use href="#stop" x="250" y="64" width="30" height="90"/>
+<use href="#man" x="282" y="110" width="20" height="42"/>
+<use href="#tree" x="520" y="58" width="66" height="96"/>
+<use href="#tree" x="690" y="70" width="52" height="80"/>
+<rect y="150" width="800" height="80" fill="#1c1f24"/>
+<path d="M0 190h800" stroke="#ffc21a" stroke-width="5" stroke-dasharray="34 26"/>
+<g class="busrun"><use href="#bus" x="0" y="118" width="120" height="62"/></g>
+<rect y="150" width="800" height="3" fill="#8c939c"/>
+</svg>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+.bar .wrap{display:flex;gap:10px 18px;align-items:center;font-weight:700;font-size:15px;white-space:nowrap}
+@media(max-width:480px){.bar .wrap{font-size:13px;gap:8px}}
+.meter{flex:1 1 40px;height:10px;background:var(--soft);border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+</style>
+<div class="bar" aria-live="polite"><div class="wrap"><span id="pTxt">Задачи: 0 из 45</span><div class="meter"><i id="pBar"></i></div><span id="pPrep">Разминка: 0 из 15</span></div></div>
+
+<style>
+.topic{border-top:1px solid var(--line)}
+.thead{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.pnum{flex:none;background:var(--road);color:var(--acc);font-family:"Russo One",Arial,sans-serif;border-radius:12px;padding:10px 14px;font-size:22px;line-height:1}
+.thead h2{font-size:clamp(26px,3.6vw,38px)}
+.thead p{margin:6px 0 0;color:var(--mut)}
+h3.part{font-size:22px;margin:30px 0 12px;display:flex;gap:10px;align-items:center}
+h3.part small{font-family:Nunito,Arial,sans-serif;font-size:15px;color:var(--mut);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px clamp(14px,2.5vw,24px);margin-bottom:14px}
+.card h4{margin:0 0 8px;font-size:20px;font-weight:800}
+.card p{margin:8px 0}
+.card ul,.card ol{margin:8px 0;padding-left:22px}
+.def{background:light-dark(#fff6d6,#2c2612);border-left:5px solid var(--acc);border-radius:8px;padding:10px 14px;margin:10px 0;font-weight:700}
+.idea{background:light-dark(#e8f0fc,#16233a);border-radius:10px;padding:10px 14px;margin:10px 0}
+.idea b:first-child{color:var(--sign)}
+.warn{background:light-dark(#fdecea,#3a1b1a);border-radius:10px;padding:10px 14px;margin:10px 0}
+.fig{background:var(--soft);border-radius:12px;padding:10px;margin:10px 0;text-align:center}
+.fig figcaption{font-size:15px;color:var(--mut);margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+.fm{font-weight:800;font-size:19px;white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps li{counter-increment:s;position:relative;padding:4px 0 4px 40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--road);color:var(--acc);font-weight:800;display:grid;place-items:center;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chips span{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-weight:700}
+.scroll{overflow-x:auto}
+table.t{border-collapse:collapse;margin:8px 0}
+table.t td,table.t th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+table.t th{background:var(--soft)}
+.ok-btn{margin-top:8px;border:2px solid var(--road);background:var(--acc);color:#16181d;border-radius:10px;min-height:44px;padding:8px 18px;font-weight:800}
+.ok-btn.done{background:transparent;color:var(--ok);border-color:var(--ok)}
+.gr text{font:13px Nunito,Arial,sans-serif;fill:var(--ink)}
+.gr .gl{stroke:var(--line);stroke-width:1}
+.gr .ax{stroke:var(--ink);stroke-width:2}
+.gr .gd{stroke:var(--bad);stroke-width:2;stroke-dasharray:6 5}
+.gr .lb{font-weight:800}
+.slider{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;font-weight:700}
+.slider input{width:min(320px,100%);accent-color:var(--sign);height:30px}
+</style>
+
+<style>
+.task{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px clamp(14px,2.5vw,22px);margin-bottom:14px;scroll-margin-top:70px}
+.task.solved{border-color:var(--ok)}
+.tq{margin-bottom:8px}
+.tn{font-weight:800;margin-right:6px}
+.lvl{display:inline-block;font-size:13px;font-weight:800;border-radius:12px;padding:1px 9px;margin-right:6px;vertical-align:2px}
+.l1{background:light-dark(#e3f4ea,#143222);color:var(--ok)}
+.l2{background:light-dark(#fff1c7,#352a0b);color:light-dark(#8a5a00,#ffd45c)}
+.l3{background:light-dark(#fde2df,#3a1716);color:var(--bad)}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.opt input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--sign)}
+.opt:has(input:checked){border-color:var(--sign);background:light-dark(#eef4fd,#172235)}
+.gopts{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.gopts .opt{flex-direction:column;align-items:center}
+.gopts .opt>span{display:flex;flex-direction:column;align-items:center;font-weight:700;text-align:center}
+.nf{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0}
+.nf label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nf input,.srow select{font:inherit;font-size:17px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;background:var(--bg);color:var(--ink)}
+.nf input{width:7.5em}
+.srow{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;border-bottom:1px dashed var(--line);padding:8px 0}
+.srow select{max-width:100%}
+.good{border-color:var(--ok)!important}
+.badf{border-color:var(--bad)!important}
+.tb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tb button{min-height:44px;border-radius:10px;padding:8px 16px;font-weight:800;border:2px solid var(--sign);background:transparent;color:var(--sign)}
+.tb .chk{background:var(--sign);color:light-dark(#fff,#0f1420)}
+.fb{margin-top:10px;font-weight:700}
+.fb:empty{display:none}
+.fb.y{color:var(--ok)}
+.fb.n{color:var(--bad)}
+.hint,.sol{margin-top:10px;border-radius:10px;padding:10px 14px}
+.hint{background:light-dark(#fff6d6,#2c2612)}
+.sol{background:var(--soft);border:1px solid var(--line)}
+.sol p,.hint p{margin:6px 0}
+.lock{background:var(--road);color:#eef0f3;border-radius:14px;padding:18px clamp(14px,2.5vw,24px)}
+.lock h4{margin:0 0 6px;font-size:20px;color:var(--acc)}
+.lock ul{margin:6px 0;padding-left:20px}
+.lock li.dn{color:#8fdcae;text-decoration:line-through}
+.open-note{color:var(--ok);font-weight:800;margin:0 0 10px}
+</style>
+
+<main id="topics"><p class="band">Загружаю задания…</p></main>
+
+<style>
+.final{background:var(--road);color:#eef0f3}
+.final h2{font-size:clamp(28px,4vw,42px);color:#fff;margin-bottom:10px}
+.final p{color:#cfd3da}
+.bigbtn{background:var(--acc);color:#16181d;border:0;border-radius:12px;min-height:52px;padding:12px 26px;font-weight:800;font-size:19px}
+.ghost{background:transparent;color:#cfd3da;border:2px solid #59606b;border-radius:12px;min-height:44px;padding:8px 18px;font-weight:700;margin-left:8px}
+#res{margin-top:18px}
+.res-top{display:flex;flex-wrap:wrap;gap:12px 28px;margin:10px 0 16px}
+.res-top div{font-size:15px;color:#cfd3da}
+.res-top b{display:block;font-family:"Russo One",Arial,sans-serif;font-weight:400;font-size:40px;color:var(--acc);line-height:1.1}
+.trow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.trow .tr{height:14px;background:#3a4049;border-radius:7px;overflow:hidden}
+.trow .tr i{display:block;height:100%;background:var(--acc)}
+.verdict{background:#31363e;border-radius:12px;padding:12px 16px;margin:14px 0;color:#fff;font-weight:700}
+.todo a{color:var(--acc)}
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+.cheat div{background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px}
+.cheat b{display:block;margin-bottom:4px}
+</style>
+<section class="band final" id="final">
+<div class="wrap">
+<h2>Проверь общий результат</h2>
+<p>Нажми, когда прорешаешь задачи. Увидишь, сколько решено, что получилось с первой попытки и какие задачи стоит повторить.</p>
+<button class="bigbtn" id="finalBtn">Проверить общий результат</button><button class="ghost" id="resetBtn">Начать заново</button>
+<div id="res" aria-live="polite"></div>
+<h3 style="font-size:24px;margin-top:30px;color:#fff">Шпаргалка перед контрольной</h3>
+<div class="cheat">
+<div><b>Механическое движение</b>Изменение положения тела относительно других тел со временем. Покой и движение относительны: всегда спрашивай «относительно чего?».</div>
+<div><b>Траектория и путь</b>Траектория — линия движения. Путь s — длина траектории. Туда и обратно — пути складываются.</div>
+<div><b>Время</b>t = t<sub>2</sub> − t<sub>1</sub>. 1 мин = 60 с, 1 ч = 60 мин = 3600 с.</div>
+<div><b>Скорость</b>v = s : t,  s = v · t,  t = s : v. Основная единица — м/с.</div>
+<div><b>Перевод скорости</b>км/ч → м/с: раздели на 3,6. м/с → км/ч: умножь на 3,6. 36 км/ч = 10 м/с, 72 км/ч = 20 м/с.</div>
+<div><b>Графики</b>s(t) равномерного движения — прямая из начала координат (круче — быстрее). v(t) — горизонтальная прямая. Путь = площадь под графиком скорости.</div>
+<div><b>Средняя скорость</b>⟨v⟩ = весь путь : всё время (остановки тоже считаются!). Это не среднее арифметическое скоростей.</div>
+<div><b>Встречное и попутное</b>Навстречу — скорости складываются. В одну сторону (догоняет, обгоняет) — вычитаются.</div>
+</div>
+</div>
+</section>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const fmt = x => String(Number((+x).toFixed(3))).replace('.', ',');
+const F = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+
+function G(o){
+  const W=o.w||380,H=o.h||240,L=o.nt?14:50,R=22,T=22,B=o.nt?14:40;
+  const pw=W-L-R,ph=H-T-B;
+  const X=x=>L+x/o.xm*pw, Y=y=>T+ph-y/o.ym*ph;
+  let s=`<svg class="gr" viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="${o.al||'График'}">`;
+  const nx=Math.round(o.xm/o.xs), ny=Math.round(o.ym/o.ys);
+  for(let i=0;i<=nx;i++){const x=i*o.xs;s+=`<line class="gl" x1="${X(x)}" y1="${T}" x2="${X(x)}" y2="${T+ph}"/>`;if(!o.nt&&i>0)s+=`<text x="${X(x)}" y="${T+ph+17}" text-anchor="middle">${fmt(x)}</text>`}
+  for(let j=0;j<=ny;j++){const y=j*o.ys;s+=`<line class="gl" x1="${L}" y1="${Y(y)}" x2="${L+pw}" y2="${Y(y)}"/>`;if(!o.nt&&j>0)s+=`<text x="${L-6}" y="${Y(y)+4}" text-anchor="end">${fmt(y)}</text>`}
+  if(!o.nt)s+=`<text x="${L-6}" y="${T+ph+17}" text-anchor="end">0</text>`;
+  (o.fill||[]).forEach(f=>{s+=`<polygon points="${f.p.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="${f.c||'var(--acc)'}" fill-opacity="${f.o||0.45}"/>`});
+  s+=`<line class="ax" x1="${L}" y1="${T+ph}" x2="${L+pw+14}" y2="${T+ph}"/><path d="M${L+pw+16} ${T+ph}l-9 -5v10z" fill="currentColor"/>`;
+  s+=`<line class="ax" x1="${L}" y1="${T+ph}" x2="${L}" y2="${T-12}"/><path d="M${L} ${T-14}l-5 9h10z" fill="currentColor"/>`;
+  s+=`<text class="lb" x="${L+pw+16}" y="${T+ph-8}" text-anchor="end">${o.xl}</text>`;
+  s+=`<text class="lb" x="${L+8}" y="${T-2}">${o.yl}</text>`;
+  (o.gd||[]).forEach(g=>{s+=`<line class="gd" x1="${X(g[0])}" y1="${Y(0)}" x2="${X(g[0])}" y2="${Y(g[1])}"/><line class="gd" x1="${X(0)}" y1="${Y(g[1])}" x2="${X(g[0])}" y2="${Y(g[1])}"/><circle cx="${X(g[0])}" cy="${Y(g[1])}" r="5" fill="var(--bad)"/>`});
+  (o.ln||[]).forEach(l=>{s+=`<polyline points="${l.p.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="${l.c||'var(--sign)'}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if(l.lab){const q=l.p[l.p.length-1];s+=`<text class="lb" x="${X(q[0])+(l.dx||-4)}" y="${Y(q[1])+(l.dy||-8)}" text-anchor="end" fill="${l.c||'var(--sign)'}" style="fill:${l.c||'var(--sign)'}">${l.lab}</text>`}});
+  return s+'</svg>';
+}
+const fig = (svg, cap) => `<figure class="fig" style="margin:10px 0">${svg}${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
+
+function cyc(){
+  const r=26, base=120; let d='';
+  for(let i=0;i<=160;i++){const t=i/160*4*Math.PI;const x=30+r*t-r*Math.sin(t);const y=base-(r-r*Math.cos(t));d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+  return `<svg viewBox="0 0 400 150" width="400" role="img" aria-label="Траектория фликера: окружность и волнистая кривая">
+  <line x1="0" y1="120" x2="400" y2="120" stroke="var(--mut)" stroke-width="2"/>
+  <path d="${d}" fill="none" stroke="var(--bad)" stroke-width="3"/>
+  <circle cx="${30+r*Math.PI}" cy="${base-r}" r="${r}" fill="none" stroke="var(--sign)" stroke-width="3" stroke-dasharray="5 4"/>
+  <circle cx="${30+r*Math.PI}" cy="${base-2*r}" r="6" fill="var(--acc)" stroke="#16181d"/>
+  <text x="${30+r*Math.PI}" y="140" text-anchor="middle" font-size="13" fill="var(--sign)" style="fill:var(--sign)">для велосипедиста — окружность</text>
+  <text x="300" y="22" text-anchor="middle" font-size="13" fill="var(--bad)" style="fill:var(--bad)">для человека на обочине — «волны»</text></svg>`;
+}
+function drops(xs, lab, col){
+  return `<svg viewBox="0 0 400 70" width="400" role="img" aria-label="${lab}"><line x1="10" y1="40" x2="390" y2="40" stroke="var(--mut)" stroke-width="2"/>${xs.map((x,i)=>`<path d="M${x} 28c-6 8-7 12-7 15a7 7 0 0 0 14 0c0-3-1-7-7-15z" fill="${col}"/><text x="${x}" y="64" font-size="12" text-anchor="middle" fill="var(--mut)" style="fill:var(--mut)">${i*2} с</text>`).join('')}<text x="10" y="16" font-size="13" font-weight="700" fill="var(--ink)" style="fill:var(--ink)">${lab}</text></svg>`;
+}
+
+/* ---------- content ---------- */
+const g42 = G({xm:6,xs:1,ym:60,ys:10,xl:'t, с',yl:'s, м',al:'Три графика пути',ln:[{p:[[0,0],[3,60]],c:'var(--bad)',lab:'1'},{p:[[0,0],[6,60]],c:'var(--sign)',lab:'2'},{p:[[0,0],[6,30]],c:'var(--ok)',lab:'3'}]});
+const mini = o => G(Object.assign({w:170,h:120,nt:true,xm:4,xs:1,ym:4,ys:1,xl:'t',yl:o.y},o));
+
+const T = [
+/* ================= § 14 ================= */
+{id:'t1', num:'§ 14', title:'Механическое движение. Относительность покоя и движения',
+ lead:'Учимся отвечать на главный вопрос: движется тело или нет — и относительно чего.',
+ tip:'Повтори правило: сначала найди тело отсчёта («относительно чего?»), потом смотри, меняется ли положение относительно него.',
+ theory:[
+ {id:'th1a',h:'Что такое механическое движение',html:`
+ <p>Ты стоишь на остановке и видишь вдали автобус. Колёс отсюда не видно, но ты точно знаешь: он едет. Как ты это понял? Автобус становится всё ближе к остановке и всё дальше от киоска. <b>Меняется его положение относительно других тел.</b></p>
+ <figure class="fig"><svg viewBox="0 0 640 170" width="640" role="img" aria-label="Автобус в два момента времени: расстояние до киоска увеличилось">
+ <g><rect x="0" y="0" width="312" height="170" rx="10" fill="var(--card)"/><text x="12" y="22" font-size="14" font-weight="700" fill="var(--ink)" style="fill:var(--ink)">В момент t₁</text>
+ <use href="#kiosk" x="14" y="58" width="56" height="64"/><use href="#tree" x="80" y="44" width="50" height="78"/><use href="#bus" x="140" y="70" width="100" height="52"/>
+ <line x1="0" y1="122" x2="312" y2="122" stroke="var(--mut)" stroke-width="2"/>
+ <path d="M70 140H140" stroke="var(--bad)" stroke-width="3"/><text x="105" y="160" font-size="13" text-anchor="middle" fill="var(--bad)" style="fill:var(--bad)">близко к киоску</text></g>
+ <g transform="translate(328 0)"><rect x="0" y="0" width="312" height="170" rx="10" fill="var(--card)"/><text x="12" y="22" font-size="14" font-weight="700" fill="var(--ink)" style="fill:var(--ink)">Через 5 секунд, t₂</text>
+ <use href="#kiosk" x="14" y="58" width="56" height="64"/><use href="#tree" x="80" y="44" width="50" height="78"/><use href="#bus" x="206" y="70" width="100" height="52"/>
+ <line x1="0" y1="122" x2="312" y2="122" stroke="var(--mut)" stroke-width="2"/>
+ <path d="M70 140H206" stroke="var(--bad)" stroke-width="3"/><text x="138" y="160" font-size="13" text-anchor="middle" fill="var(--bad)" style="fill:var(--bad)">расстояние стало больше</text></g>
+ </svg><figcaption>Киоск и дерево стоят на месте, а положение автобуса относительно них изменилось — значит, автобус движется.</figcaption></figure>
+ <div class="def">Механическое движение — это изменение положения тела в пространстве относительно других тел с течением времени.</div>
+ <p>Запомни три ключевых слова: <b>положение</b>, <b>относительно других тел</b>, <b>со временем</b>.</p>
+ <div class="warn"><b>Не путай!</b> Тает лёд, нагревается чайник, горит лампа — с телом что-то происходит, но оно никуда не перемещается. Это <b>не</b> механическое движение.</div>`},
+ {id:'th1b',h:'Покой и движение относительны',html:`
+ <p>Ты едешь в электричке и сидишь у окна. Ты движешься или покоишься? Правильный ответ: <b>смотря относительно чего</b>.</p>
+ <figure class="fig"><svg viewBox="0 0 600 170" width="600" role="img" aria-label="Пассажир в вагоне: относительно вагона покоится, относительно рельсов движется">
+ <rect x="40" y="30" width="400" height="90" rx="14" fill="#1f5fbf"/><rect x="40" y="96" width="400" height="8" fill="#ffc21a"/>
+ ${[60,140,300,380].map(x=>`<rect x="${x}" y="44" width="52" height="38" rx="5" fill="#cfe6ff"/>`).join('')}
+ <rect x="216" y="44" width="56" height="38" rx="5" fill="#cfe6ff"/><use href="#man" x="232" y="46" width="22" height="46"/>
+ <circle cx="100" cy="126" r="12" fill="#1b1d22"/><circle cx="380" cy="126" r="12" fill="#1b1d22"/>
+ <line x1="0" y1="140" x2="600" y2="140" stroke="var(--mut)" stroke-width="4"/>
+ <path d="M460 75h80" stroke="var(--bad)" stroke-width="4"/><path d="M552 75l-14 -8v16z" fill="var(--bad)"/>
+ <text x="500" y="62" font-size="13" text-anchor="middle" fill="var(--bad)" style="fill:var(--bad)">поезд едет</text>
+ <text x="244" y="20" font-size="13" text-anchor="middle" fill="var(--ink)" style="fill:var(--ink)">относительно вагона — ПОКОЙ</text>
+ <text x="300" y="164" font-size="13" text-anchor="middle" fill="var(--ink)" style="fill:var(--ink)">относительно рельсов и деревьев — ДВИЖЕНИЕ</text></svg></figure>
+ <ul><li>Относительно вагона и сиденья ты <b>покоишься</b>: расстояние до них не меняется.</li>
+ <li>Относительно рельсов, деревьев, станции ты <b>движешься</b> вместе с поездом.</li>
+ <li>Даже если поезд остановился, ты вместе с Землёй летишь вокруг Солнца — примерно 30 км каждую секунду!</li></ul>
+ <div class="def">Покой и движение относительны. Нельзя сказать «тело движется», не указав, относительно какого тела. Это тело называют телом отсчёта.</div>
+ <div class="idea"><b>Аналогия.</b> Ты с другом сидишь на заднем сиденье машины. Для тебя друг неподвижен: всю дорогу он рядом. А бабушка на лавочке у дороги видит, как вы оба промчались мимо.</div>
+ <p><b>Алгоритм для любой задачи:</b></p>
+ <ol class="steps"><li>Найди тело отсчёта: относительно чего смотрим?</li><li>Спроси: меняется ли положение (расстояние, направление) тела относительно него?</li><li>Меняется — тело <b>движется</b>. Не меняется — <b>покоится</b>.</li></ol>
+ <p>Если тело отсчёта не названо, обычно имеют в виду землю: дорогу, дома, деревья.</p>`},
+ {id:'th1c',h:'Траектория тоже относительна',html:`
+ <p>Прикрепи светоотражатель (фликер) к ободу колеса велосипеда и поезжай. Какую линию он рисует?</p>
+ <figure class="fig">${cyc()}<figcaption>Одно и то же движение фликера выглядит по-разному для разных наблюдателей.</figcaption></figure>
+ <ul><li>Для тебя (ты едешь вместе с велосипедом) фликер бегает по <b>окружности</b>.</li>
+ <li>Для человека, стоящего на обочине, он рисует сложную <b>волнистую кривую</b>: крутится и одновременно едет вперёд.</li></ul>
+ <div class="def">Линия, по которой движется тело (траектория), тоже зависит от того, относительно чего мы смотрим.</div>`}
+ ],
+ examples:[
+ {id:'ex1a',h:'Разбор 1. Человек на плоту',html:`
+ <p><b>Задача.</b> Человек стоит на плоту, который плывёт по течению реки. Относительно каких тел он движется, а относительно каких — покоится?</p>
+ <p><b>Решаем по алгоритму</b>: для каждого тела спрашиваем, меняется ли расстояние до него.</p>
+ <div class="scroll"><table class="t"><tr><th>Тело отсчёта</th><th>Меняется положение?</th><th>Ответ</th></tr>
+ <tr><td>Плот</td><td>Нет, человек стоит на месте</td><td><b>покоится</b></td></tr>
+ <tr><td>Вода вокруг плота</td><td>Нет: плот просто плывёт вместе с водой</td><td><b>покоится</b></td></tr>
+ <tr><td>Берег, деревья, мост</td><td>Да, они «проплывают» мимо</td><td><b>движется</b></td></tr></table></div>
+ <p><b>Вывод:</b> одно и то же тело одновременно и движется, и покоится — относительно разных тел.</p>`},
+ {id:'ex1b',h:'Разбор 2. Комбайн и грузовик',html:`
+ <p><b>Задача.</b> Комбайн, не останавливаясь, пересыпает зерно в кузов грузовика, который едет рядом. Как движется грузовик относительно комбайна?</p>
+ <p>Чтобы зерно попадало точно в кузов, грузовик должен всё время оставаться рядом с трубой комбайна. Значит, расстояние между ними <b>не меняется</b>.</p>
+ <p><b>Ответ:</b> относительно комбайна грузовик <b>покоится</b>. А относительно поля оба едут.</p>`},
+ {id:'ex1c',h:'Разбор 3. Пешеход и автобус',html:`
+ <p><b>Задача.</b> Человек стоит на тротуаре, мимо проезжает автобус. Движется ли человек относительно автобуса?</p>
+ <p>Относительно земли человек покоится. Но посмотри глазами пассажира: человек на тротуаре приближается, а потом «уезжает» назад. Расстояние между человеком и автобусом меняется.</p>
+ <p><b>Ответ:</b> да, относительно автобуса человек <b>движется</b>. Даже «стоит на месте» — это тоже «относительно чего-то».</p>`}
+ ],
+ prep:[
+ {id:'p1a',type:'choice',q:'Мальчик сидит в едущем автобусе. Относительно чего он находится в покое?',
+  opts:['Относительно дороги','Относительно своего сиденья','Относительно светофора','Относительно встречной машины'],ans:1,
+  why:['Мальчик едет вместе с автобусом, поэтому его положение относительно дороги меняется.',null,'Автобус проезжает мимо светофора — расстояние до него меняется.','Встречная машина то приближается, то удаляется — это не покой.'],
+  hint:'Найди тело, расстояние до которого всё время одно и то же.',
+  sol:'<p>Покоится — значит, положение не меняется. Мальчик всю дорогу сидит на одном и том же сиденье: расстояние до него не меняется. Дорога, светофор и встречная машина «проносятся» мимо.</p><p><b>Ответ:</b> относительно своего сиденья.</p>'},
+ {id:'p1b',type:'choice',q:'Механическое движение — это…',
+  opts:['любое изменение, которое происходит с телом (нагревание, таяние)','изменение положения тела относительно других тел с течением времени','беспорядочное движение молекул внутри тела','только быстрое перемещение, например полёт самолёта'],ans:1,
+  why:['Нагревание и таяние не меняют положение тела в пространстве.',null,'Движение молекул изучали раньше — это тепловое движение, а не механическое движение тела.','Медленное движение (ползёт улитка) — тоже механическое движение.'],
+  hint:'Вспомни три ключевых слова из определения.',
+  sol:'<p>Ключевые слова определения: <b>положение</b>, <b>относительно других тел</b>, <b>со временем</b>. Подходит только второй вариант.</p>'},
+ {id:'p1c',type:'choice',q:'Ты сидишь за партой. Земля движется вокруг Солнца со скоростью около 30 км/с. Что верно?',
+  opts:['Я покоюсь относительно всего на свете','Относительно парты я покоюсь, а относительно Солнца — движусь','Я движусь относительно парты','Я движусь только тогда, когда встаю из-за парты'],ans:1,
+  why:['Покоя «относительно всего» не бывает: вместе с Землёй ты летишь вокруг Солнца.',null,'Расстояние до парты не меняется — значит, относительно неё ты покоишься.','Относительно Солнца ты движешься всегда, даже сидя.'],
+  hint:'Ответь отдельно для двух тел отсчёта: парты и Солнца.',
+  sol:'<p>Парта движется вместе с тобой и Землёй, расстояние до неё не меняется — <b>покой</b>. Относительно Солнца ты вместе с Землёй пролетаешь около 30 км каждую секунду — <b>движение</b>.</p>'}
+ ],
+ tasks:[
+ {id:'a1',lv:1,type:'multi',q:'Отметь <b>все</b> примеры механического движения.',
+  opts:['Летит самолёт','Тает сосулька','Бежит собака','Нагревается чайник','Качается маятник часов','Светит лампа','Луна обращается вокруг Земли'],ans:[0,2,4,6],
+  hint:'Для каждого примера спроси: меняется ли положение тела относительно других тел?',
+  sol:'<p>Самолёт, собака, маятник и Луна меняют своё положение относительно других тел — это механическое движение.</p><p>Тает сосулька, нагревается чайник, светит лампа — с телами что-то происходит, но они не перемещаются. Это <b>не</b> механическое движение.</p>'},
+ {id:'a2',lv:1,type:'choice',q:'Пассажир идёт по вагону поезда, который <b>стоит</b> у платформы. Что верно?',
+  opts:['Движется относительно вагона, покоится относительно платформы','Покоится относительно вагона, движется относительно платформы','Движется и относительно вагона, и относительно платформы','Покоится и относительно вагона, и относительно платформы'],ans:2,
+  why:['Поезд стоит, вагон и платформа неподвижны друг относительно друга. Если пассажир движется относительно вагона, то и относительно платформы тоже.','Пассажир идёт по вагону — его положение в вагоне меняется.',null,'Пассажир идёт, значит, он не может покоиться относительно обоих.'],
+  hint:'Поезд стоит. Значит, вагон и платформа неподвижны друг относительно друга.',
+  sol:'<p>Пассажир идёт по вагону — его положение относительно вагона меняется: <b>движется</b>.</p><p>Вагон стоит у платформы неподвижно, поэтому, меняя положение в вагоне, пассажир меняет положение и относительно платформы: тоже <b>движется</b>.</p>'},
+ {id:'a3',lv:1,type:'sort',q:'Девочка стоит на ступеньке эскалатора метро и едет вверх. Для каждого тела выбери: девочка относительно него движется или покоится?',
+  opts:['покоится','движется'],rows:[{l:'Ступенька, на которой она стоит',a:0},{l:'Стены тоннеля',a:1},{l:'Пассажир, стоящий на соседней ступеньке',a:0},{l:'Человек, ждущий внизу на платформе',a:1},{l:'Подвижный поручень (едет вместе со ступеньками)',a:0}],
+  hint:'Всё, что едет вместе с эскалатором, сохраняет расстояние до девочки.',
+  sol:'<p>Ступенька, сосед на ступеньке и поручень едут вместе с девочкой — расстояние до них не меняется: <b>покоится</b>.</p><p>Стены тоннеля и человек на платформе неподвижны, а девочка уезжает вверх: <b>движется</b>.</p>'},
+ {id:'a4',lv:2,type:'choice',q:'Самолёт-заправщик дозаправляет в воздухе другой самолёт через шланг. Как движутся самолёты относительно друг друга во время заправки?',
+  opts:['Заправщик обгоняет второй самолёт','Самолёты покоятся относительно друг друга','Самолёты летят навстречу друг другу','Оба самолёта покоятся относительно земли'],ans:1,
+  why:['Если бы заправщик обгонял, шланг бы оборвался.',null,'Навстречу — тогда они пролетели бы мимо за долю секунды.','Самолёт не может висеть в воздухе неподвижно относительно земли.'],
+  hint:'Что будет со шлангом, если расстояние между самолётами начнёт меняться?',
+  sol:'<p>Шланг соединяет самолёты, поэтому расстояние между ними всё время одинаковое. Они летят рядом с одинаковой скоростью в одном направлении.</p><p><b>Ответ:</b> относительно друг друга самолёты <b>покоятся</b>, а относительно земли оба летят.</p>'},
+ {id:'a5',lv:2,type:'choice',q:'Ты едешь в поезде и смотришь в окно. Кажется, что деревья «бегут» назад. Как это объяснить?',
+  opts:['Деревья действительно бегут — относительно земли','Относительно поезда (и тебя) деревья действительно движутся назад','Это обман зрения: деревья ни относительно чего не движутся','Деревья качаются от ветра поезда'],ans:1,
+  why:['Деревья растут в земле, относительно земли они покоятся.',null,'Это не обман: относительно поезда положение деревьев правда меняется.','Покачивание веток не объясняет, почему всё дерево «уезжает» назад.'],
+  hint:'Выбери тело отсчёта — поезд — и проверь, меняется ли положение деревьев относительно него.',
+  sol:'<p>Относительно земли деревья покоятся. Но ты смотришь из поезда, то есть тело отсчёта — поезд. Поезд едет вперёд, поэтому деревья относительно него удаляются назад.</p><p><b>Вывод:</b> движение относительно — деревья движутся относительно поезда.</p>'},
+ {id:'a6',lv:2,type:'sort',q:'На ободе колеса велосипеда закреплён фликер. Какую линию (траекторию) описывает фликер относительно…',
+  opts:['окружность','волнистую кривую','прямую линию'],rows:[{l:'…велосипедиста, который едет на этом велосипеде',a:0},{l:'…человека, стоящего на обочине',a:1},{l:'…друга, который едет рядом с той же скоростью',a:0}],
+  hint:'Друг, едущий рядом с той же скоростью, видит всё так же, как сам велосипедист.',
+  sol:'<p>Велосипедист едет вместе с колесом и видит только вращение: фликер бегает по <b>окружности</b>. Друг рядом движется с той же скоростью — для него тоже <b>окружность</b>.</p><p>Человек на обочине видит и вращение, и движение вперёд: фликер описывает <b>волнистую кривую</b>.</p>'},
+ {id:'a7',lv:3,type:'sort',q:'Спортивный самолёт летит прямо. Какова траектория конца лопасти его пропеллера относительно…',
+  opts:['окружность','винтовая линия («пружинка»)','точка (не движется)'],rows:[{l:'…пилота самолёта',a:0},{l:'…взлётной площадки (земли)',a:1}],
+  hint:'Для пилота пропеллер просто крутится. А для земли пропеллер ещё и летит вперёд вместе с самолётом.',
+  sol:'<p>Пилот движется вместе с самолётом, для него лопасть только вращается — это <b>окружность</b>.</p><p>Относительно земли конец лопасти одновременно вращается и летит вперёд. Окружность «растягивается» вдоль полёта и получается <b>винтовая линия</b>, похожая на пружинку.</p>'},
+ {id:'a8',lv:3,type:'choice',q:'Твой поезд стоит на станции, рядом стоит другой поезд. Вдруг ты видишь в окно, что соседний поезд «поехал». Ты переводишь взгляд на другое окно и замечаешь, что здание вокзала с другой стороны тоже медленно «поплыло». Что произошло на самом деле?',
+  opts:['Поехал соседний поезд','Поехал твой поезд','Поехало здание вокзала','Ничего не поехало, это обман зрения'],ans:1,
+  why:['Тогда вокзал за другим окном стоял бы на месте относительно тебя.',null,'Здания не ездят — вокзал покоится относительно земли.','Положение вокзала относительно тебя правда изменилось.'],
+  hint:'Вокзал точно покоится относительно земли. Если он «поплыл» относительно тебя, то кто на самом деле движется относительно земли?',
+  sol:'<p>Вокзал покоится относительно земли. Если положение вокзала относительно тебя меняется, значит, движешься ты — вместе со своим поездом.</p><p>Соседний поезд при этом мог стоять: относительно твоего поезда он тоже «поехал».</p><p><b>Ответ:</b> поехал твой поезд.</p>'}
+ ]},
+
+/* ================= § 15 ================= */
+{id:'t2', num:'§ 15', title:'Траектория, путь, время. Единицы пути и времени',
+ lead:'Различаем траекторию и путь, переводим единицы и считаем время в пути.',
+ tip:'Повтори перевод единиц («крупные → мелкие: умножаем, мелкие → крупные: делим») и счёт времени «шагами».',
+ theory:[
+ {id:'th2a',h:'Траектория: прямолинейное и криволинейное движение',html:`
+ <p>Проведи мелом по доске — останется линия. Самолёт в небе оставляет белый след, катер — пенную дорожку, лыжник — лыжню на снегу. Это всё <b>траектории</b>.</p>
+ <div class="def">Траектория — это линия, которую описывает тело при своём движении.</div>
+ <p>Чаще всего траектория невидима. Но её можно нарисовать: отметить точками положения тела через равные промежутки времени и соединить точки.</p>
+ <figure class="fig"><svg viewBox="0 0 560 180" width="560" role="img" aria-label="Прямолинейная траектория падающего яблока и криволинейная траектория мяча">
+ <use href="#tree" x="10" y="20" width="90" height="140"/>
+ ${[52,74,96,118,140].map((y,i)=>`<circle cx="104" cy="${y}" r="${i?6:9}" fill="${i?'none':'#e8452c'}" stroke="#e8452c" stroke-width="2"/>`).join('')}
+ <line x1="104" y1="52" x2="104" y2="160" stroke="#e8452c" stroke-dasharray="4 4"/>
+ <text x="130" y="100" font-size="14" fill="var(--ink)" style="fill:var(--ink)">прямая линия —</text><text x="130" y="118" font-size="14" font-weight="700" fill="var(--ink)" style="fill:var(--ink)">прямолинейное</text>
+ <path d="M290 160 Q400 -20 530 160" fill="none" stroke="var(--sign)" stroke-width="2.5" stroke-dasharray="6 5"/>
+ ${[[290,160],[323,106],[357,77],[390,67],[424,72],[457,90],[490,120]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="var(--sign)"/>`).join('')}
+ <text x="410" y="120" font-size="14" text-anchor="middle" fill="var(--ink)" style="fill:var(--ink)">кривая линия —</text><text x="410" y="138" font-size="14" font-weight="700" text-anchor="middle" fill="var(--ink)" style="fill:var(--ink)">криволинейное</text>
+ <line x1="0" y1="162" x2="560" y2="162" stroke="var(--mut)" stroke-width="2"/></svg>
+ <figcaption>Слева: яблоко падает с дерева. Справа: брошенный мяч. Точки — положения тела через равное время.</figcaption></figure>
+ <ul><li>Траектория — <b>прямая</b> → движение <b>прямолинейное</b> (падающее яблоко, лифт).</li><li>Траектория — <b>кривая</b> → движение <b>криволинейное</b> (брошенный мяч, карусель).</li></ul>`},
+ {id:'th2b',h:'Путь — длина траектории',html:`
+ <div class="def">Путь — это длина той части траектории, которую тело прошло за данное время. Обозначается буквой s.</div>
+ <figure class="fig"><svg viewBox="0 0 520 150" width="520" role="img" aria-label="Извилистая траектория от дома до школы и прямая линия между ними">
+ <path d="M50 110 C110 20 170 140 230 70 S350 20 390 90 S450 120 470 60" fill="none" stroke="var(--bad)" stroke-width="4"/>
+ <line x1="50" y1="110" x2="470" y2="60" stroke="var(--mut)" stroke-width="2" stroke-dasharray="6 5"/>
+ <rect x="26" y="98" width="30" height="26" fill="#1f5fbf"/><path d="M22 100l19-16 19 16z" fill="#e8452c"/>
+ <rect x="456" y="36" width="44" height="30" fill="#ffc21a"/><text x="478" y="56" font-size="12" text-anchor="middle" font-weight="700" fill="#16181d">ШКОЛА</text>
+ <text x="40" y="142" font-size="13" fill="var(--ink)" style="fill:var(--ink)">дом</text>
+ <text x="215" y="140" font-size="13" fill="var(--bad)" style="fill:var(--bad)">траектория; её длина — путь s</text>
+ <text x="290" y="72" font-size="13" fill="var(--mut)" style="fill:var(--mut)">расстояние по прямой</text></svg>
+ <figcaption>Путь измеряют вдоль траектории, а не по прямой.</figcaption></figure>
+ <div class="idea"><b>Аналогия.</b> Положи нитку точно вдоль следа, а потом вытяни её в прямую и измерь линейкой. Длина нитки — это и есть путь. Так же считает путь одометр в машине: по оборотам колёс.</div>
+ <div class="warn"><b>Ловушка.</b> Сходил в магазин за 300 м и вернулся домой — ты снова там же, где был, но путь не ноль: <b>s = 300 м + 300 м = 600 м</b>. Путь только растёт, он не бывает отрицательным.</div>
+ <p><b>Единицы пути.</b> Основная единица в СИ — <b>метр (м)</b>. Также используют километры, дециметры, сантиметры, миллиметры.</p>
+ <div class="chips"><span>1 км = 1000 м</span><span>1 м = 10 дм</span><span>1 м = 100 см</span><span>1 м = 1000 мм</span><span>1 см = 10 мм</span></div>`},
+ {id:'th2c',h:'Время движения и перевод единиц',html:`
+ <p>Поезд «Минск — Москва» отправляется из Минска в 20 ч 10 мин и прибывает в Оршу в 23 ч 15 мин. Сколько он ехал?</p>
+ <div class="def">Время движения: t = t<sub>2</sub> − t<sub>1</sub>, где t<sub>1</sub> — момент начала, t<sub>2</sub> — момент окончания.</div>
+ <p><b>Удобный способ — считать «шагами»</b>: сначала целые часы, потом минуты.</p>
+ <div class="chips"><span>20:10</span><span>+ 3 ч → 23:10</span><span>+ 5 мин → 23:15</span><span>итого 3 ч 5 мин</span></div>
+ <p>Если поездка через полночь — сначала дойди до 24:00, потом прибавь время после полуночи: 22:40 → 24:00 это 1 ч 20 мин, 0:00 → 1:20 ещё 1 ч 20 мин, всего 2 ч 40 мин.</p>
+ <p><b>Единицы времени.</b> Основная в СИ — <b>секунда (с)</b>. Ещё есть минута, час, сутки, год.</p>
+ <div class="chips"><span>1 мин = 60 с</span><span>1 ч = 60 мин</span><span>1 ч = 3600 с</span><span>1 сут = 24 ч</span><span>1 год = 365 (366) сут</span></div>
+ <div class="idea"><b>Правило перевода — как с деньгами.</b> 1 рубль = 100 копеек. 3 рубля — это 3 · 100 = 300 копеек (переходим к мелким — <b>умножаем</b>). 500 копеек — это 500 : 100 = 5 рублей (переходим к крупным — <b>делим</b>).<br>Так же: 2 км = 2 · 1000 = 2000 м; 180 с = 180 : 60 = 3 мин.</div>`}
+ ],
+ examples:[
+ {id:'ex2a',h:'Разбор 1. Переводим единицы длины',html:`
+ <p><b>а) 2,5 км — сколько это метров?</b> Метр меньше километра → умножаем: 2,5 · 1000 = <b>2500 м</b>.</p>
+ <p><b>б) 350 см — сколько это метров?</b> Метр больше сантиметра → делим: 350 : 100 = <b>3,5 м</b>.</p>
+ <p><b>в) 40 мм — сколько это сантиметров?</b> 1 см = 10 мм, сантиметр крупнее → делим: 40 : 10 = <b>4 см</b>.</p>
+ <div class="idea"><b>Проверка здравым смыслом.</b> В мелких единицах число всегда получается больше: 2,5 км → 2500 м. Если получилось наоборот — ты перепутал умножение и деление.</div>`},
+ {id:'ex2b',h:'Разбор 2. Переводим единицы времени',html:`
+ <p><b>а) t = 150 с. Сколько это минут?</b> Минута крупнее → делим на 60: 150 : 60 = <b>2,5 мин</b> (то есть 2 мин 30 с).</p>
+ <p><b>б) 0,2 ч — сколько это минут и секунд?</b> 0,2 · 60 = <b>12 мин</b>; 12 · 60 = <b>720 с</b>.</p>
+ <p><b>в) 1 ч 15 мин — сколько это минут?</b> 1 ч = 60 мин, значит 60 + 15 = <b>75 мин</b>.</p>`},
+ {id:'ex2c',h:'Разбор 3. Сколько времени в пути и какой путь',html:`
+ <p><b>Задача 1.</b> Автобус выехал в 9 ч 40 мин, а приехал в 12 ч 05 мин. Сколько он был в пути?</p>
+ <ol class="steps"><li>9:40 + 2 ч = 11:40.</li><li>11:40 → 12:00 — это ещё 20 мин.</li><li>12:00 → 12:05 — ещё 5 мин.</li><li>Итого: 2 ч + 20 мин + 5 мин = <b>2 ч 25 мин</b>.</li></ol>
+ <p><b>Задача 2.</b> Мальчик прошёл от дома до школы 600 м и вернулся обратно. Какой путь он прошёл?</p>
+ <p>Путь складывается из всех участков: s = 600 м + 600 м = <b>1200 м</b>. То, что он вернулся в начальную точку, путь не «обнуляет».</p>`}
+ ],
+ prep:[
+ {id:'p2a',type:'num',q:'Переведи: 3 км = ? м',f:[{l:'3 км =',a:3000,u:'м',traps:[{v:0.003,m:'Ты разделил, а нужно умножить: метр мельче километра, чисел должно стать больше.'},{v:300,m:'В километре 1000 метров, а не 100.'}]}],
+  hint:'1 км = 1000 м. Переходим к более мелким единицам — умножаем.',
+  sol:'<p>1 км = 1000 м, поэтому 3 км = 3 · 1000 = <b>3000 м</b>.</p>'},
+ {id:'p2b',type:'num',q:'Переведи: 2 мин = ? с',f:[{l:'2 мин =',a:120,u:'с',traps:[{v:200,m:'В минуте 60 секунд, а не 100.'}]}],
+  hint:'В одной минуте 60 секунд.',
+  sol:'<p>1 мин = 60 с, поэтому 2 мин = 2 · 60 = <b>120 с</b>.</p>'},
+ {id:'p2c',type:'choice',q:'Что такое путь?',
+  opts:['Линия, по которой движется тело','Длина траектории, пройденной телом за данное время','Расстояние по прямой от начальной точки до конечной','Время, за которое тело движется'],ans:1,
+  why:['Это определение траектории, а путь — её длина.',null,'Путь меряют вдоль траектории, а она может быть кривой. По прямой — это другое.','Время — совсем другая величина.'],
+  hint:'Путь — это число (сколько метров), а траектория — линия.',
+  sol:'<p>Траектория — это <b>линия</b>. Путь — это <b>длина</b> этой линии (часть траектории, пройденная за данное время).</p>'}
+ ],
+ tasks:[
+ {id:'b1',lv:1,type:'sort',q:'Определи вид движения по траектории.',
+  opts:['прямолинейное','криволинейное'],rows:[{l:'Камень падает с моста (ветра нет)',a:0},{l:'Мяч летит в ворота «по дуге»',a:1},{l:'Лифт едет вниз',a:0},{l:'Ребёнок катается на карусели',a:1},{l:'Луна обращается вокруг Земли',a:1},{l:'Поезд едет по прямому участку пути',a:0}],
+  hint:'Представь след, который оставило бы тело. Он прямой или изогнутый?',
+  sol:'<p>Прямая траектория: падающий камень, лифт, поезд на прямом участке — <b>прямолинейное</b> движение.</p><p>Кривая: мяч по дуге, карусель (окружность), Луна (почти окружность) — <b>криволинейное</b>.</p>'},
+ {id:'b2',lv:1,type:'choice',q:'Когда охотнику, как правило, проще выследить зверя — зимой или летом? Почему?',
+  opts:['Летом: светлее и теплее','Зимой: на снегу остаются следы, и траектория зверя видна','Всё равно: траектория всегда невидима','Зимой: звери бегают медленнее'],ans:1,
+  why:['Свет и тепло не помогают узнать, где прошёл зверь.',null,'Обычно невидима, но на снегу её видно — по следам!','Дело не в скорости зверя.'],
+  hint:'Вспомни лыжню на снегу.',
+  sol:'<p>На снегу зверь оставляет цепочку следов — это и есть его траектория, только видимая. Охотник идёт по следам и находит зверя.</p>'},
+ {id:'b3',lv:1,type:'num',q:'Переведи единицы длины в метры.',f:[{l:'4,2 км =',a:4200,u:'м'},{l:'75 см =',a:0.75,u:'м',traps:[{v:7500,m:'Ты умножил, а надо делить: метр крупнее сантиметра.'}]},{l:'1500 мм =',a:1.5,u:'м',traps:[{v:15,m:'В метре 1000 мм, а не 100.'}]}],
+  hint:'Километр крупнее метра — умножай на 1000. Сантиметр и миллиметр мельче — дели на 100 и на 1000.',
+  sol:'<p>4,2 км = 4,2 · 1000 = <b>4200 м</b>.</p><p>75 см = 75 : 100 = <b>0,75 м</b>.</p><p>1500 мм = 1500 : 1000 = <b>1,5 м</b>.</p>'},
+ {id:'b4',lv:1,type:'num',q:'Переведи единицы времени.',f:[{l:'3 мин =',a:180,u:'с'},{l:'0,5 ч =',a:30,u:'мин'},{l:'2 ч =',a:7200,u:'с',traps:[{v:120,m:'120 — это минуты. А в секундах? Ещё раз умножь на 60.'}]}],
+  hint:'1 мин = 60 с, 1 ч = 60 мин = 3600 с.',
+  sol:'<p>3 мин = 3 · 60 = <b>180 с</b>.</p><p>0,5 ч = 0,5 · 60 = <b>30 мин</b> (полчаса).</p><p>2 ч = 2 · 3600 = <b>7200 с</b>.</p>'},
+ {id:'b5',lv:2,type:'num',q:'Урок начался в 8 ч 30 мин и закончился в 9 ч 15 мин. Сколько длился урок?',f:[{l:'в минутах:',a:45,u:'мин'},{l:'в секундах:',a:2700,u:'с'}],
+  hint:'Сначала дойди от 8:30 до 9:00, потом прибавь минуты до 9:15.',
+  sol:'<p>8:30 → 9:00 — это 30 мин; 9:00 → 9:15 — ещё 15 мин. t = 30 + 15 = <b>45 мин</b>.</p><p>В секундах: 45 · 60 = <b>2700 с</b>.</p>'},
+ {id:'b6',lv:2,type:'num',q:'Автобус отправился в 14 ч 50 мин и прибыл в 17 ч 25 мин. Сколько времени он был в пути?',f:[{l:'t =',a:2,u:'ч'},{l:'',a:35,u:'мин'}],
+  hint:'14:50 + 2 ч = 16:50. Сколько минут от 16:50 до 17:25?',
+  sol:'<ol class="steps"><li>14:50 + 2 ч = 16:50.</li><li>16:50 → 17:00 — 10 мин.</li><li>17:00 → 17:25 — 25 мин.</li></ol><p>t = 2 ч + 10 мин + 25 мин = <b>2 ч 35 мин</b>.</p>'},
+ {id:'b7',lv:2,type:'num',q:'Собака пробежала от будки до забора 25 м и вернулась обратно к будке.',f:[{l:'Какой путь она пробежала?',a:50,u:'м',traps:[{v:25,m:'Это только путь в одну сторону. А ещё обратно!'},{v:0,m:'Нет: в начальную точку она вернулась, но путь не исчезает. Сложи оба участка.'}]},{l:'На каком расстоянии от будки она оказалась?',a:0,u:'м'}],
+  hint:'Путь — это всё, что «намотал» бы одометр. А расстояние до будки смотри в конце.',
+  sol:'<p>Путь складывается: s = 25 м + 25 м = <b>50 м</b>.</p><p>В конце собака снова у будки, поэтому расстояние до будки — <b>0 м</b>. Вот почему путь и расстояние — разные вещи.</p>'},
+ {id:'b8',lv:3,type:'num',q:'Длина беговой дорожки стадиона — 400 м. Спортсмен пробежал 3,5 круга. Какой путь он пробежал?',f:[{l:'в метрах:',a:1400,u:'м'},{l:'в километрах:',a:1.4,u:'км'}],
+  hint:'Один круг — 400 м. Сколько метров в 3,5 круга?',
+  sol:'<p>s = 3,5 · 400 м = <b>1400 м</b>.</p><p>В километрах: 1400 : 1000 = <b>1,4 км</b>.</p>'},
+ {id:'b9',lv:3,type:'num',q:'Ночной поезд отправился в 22 ч 40 мин и прибыл в 6 ч 05 мин следующего утра. Сколько времени он был в пути?',f:[{l:'t =',a:7,u:'ч'},{l:'',a:25,u:'мин'}],
+  hint:'Посчитай отдельно: от 22:40 до полуночи (24:00) и от полуночи до 6:05.',
+  sol:'<ol class="steps"><li>22:40 → 24:00: это 1 ч 20 мин.</li><li>0:00 → 6:05: это 6 ч 5 мин.</li><li>Складываем: 1 ч 20 мин + 6 ч 5 мин = <b>7 ч 25 мин</b>.</li></ol>'}
+ ]},
+
+/* ================= § 16 ================= */
+{id:'t3', num:'§ 16', title:'Равномерное движение. Скорость. Единицы скорости',
+ lead:'Главная формула темы: v = s : t. И перевод км/ч в м/с без ошибок.',
+ tip:'Повтори треугольник формул (s = v · t, v = s : t, t = s : v) и перевод скорости: км/ч : 3,6 = м/с.',
+ theory:[
+ {id:'th3a',h:'Поступательное движение: тело можно заменить точкой',html:`
+ <p>Девочка съезжает на санках с горки. Посмотри на любые точки санок — переднюю, заднюю, середину. Все они движутся совершенно одинаково и проходят одинаковые пути.</p>
+ <div class="def">Движение, при котором все точки тела описывают одинаковые траектории, называется поступательным.</div>
+ <p>Раз все точки движутся одинаково, достаточно следить за одной. Поэтому в 7 классе тело заменяют <b>точкой</b>, не думая о его размерах и форме. Так машину на карте навигатора показывают просто кружочком.</p>`},
+ {id:'th3b',h:'Равномерное движение',html:`
+ <p>Поставим на тележку капельницу: она роняет каплю каждые 2 секунды. По следу из капель видно, как двигалась тележка.</p>
+ <figure class="fig">${drops([30,100,170,240,310,380],'Равномерно: расстояния между каплями равны','var(--sign)')}${drops([30,45,75,120,180,260],'Неравномерно: расстояния растут (разгон)','var(--bad)')}</figure>
+ <div class="def">Равномерное движение — движение, при котором тело за любые равные промежутки времени проходит равные пути.</div>
+ <div class="warn"><b>Почему слово «любые» важно?</b> Машина может за каждый час проезжать по 60 км, но внутри часа то разгоняться, то стоять у светофора. Такое движение не равномерное: за каждую минуту она проходит разный путь.</div>
+ <p>Примеры, близкие к равномерному: эскалатор метро, лента транспортёра, самолёт в полёте на одной высоте.</p>`},
+ {id:'th3c',h:'Скорость и три формулы',html:`
+ <p>Скорость показывает, <b>как быстро</b> тело движется: какой путь оно проходит за единицу времени.</p>
+ <p style="text-align:center"><span class="fm">v = ${F('s','t')}</span>  —  скорость равна пути, делённому на время.</p>
+ <div class="idea"><b>Смысл.</b> «Скорость 5 м/с» значит: каждую секунду тело проходит 5 метров. За 2 с — 10 м, за 3 с — 15 м. «60 км/ч» — каждый час 60 км.</div>
+ <div class="two"><figure class="fig"><svg viewBox="0 0 220 180" width="220" role="img" aria-label="Треугольник формул: s сверху, v и t снизу">
+ <path d="M110 12L208 168H12z" fill="var(--acc)" stroke="#16181d" stroke-width="3"/>
+ <line x1="52" y1="104" x2="168" y2="104" stroke="#16181d" stroke-width="3"/><line x1="110" y1="104" x2="110" y2="168" stroke="#16181d" stroke-width="3"/>
+ <text x="110" y="88" font-size="38" font-weight="800" text-anchor="middle" fill="#16181d">s</text>
+ <text x="72" y="152" font-size="34" font-weight="800" text-anchor="middle" fill="#16181d">v</text><text x="148" y="152" font-size="34" font-weight="800" text-anchor="middle" fill="#16181d">t</text></svg>
+ <figcaption>Закрой пальцем то, что ищешь, — увидишь формулу.</figcaption></figure>
+ <div><p><b>Ищем скорость</b> — закрываем v: остаётся s над t.<br><span class="fm">v = ${F('s','t')}</span></p>
+ <p><b>Ищем путь</b> — закрываем s: остаются v и t рядом.<br><span class="fm">s = v · t</span></p>
+ <p><b>Ищем время</b> — закрываем t: остаётся s над v.<br><span class="fm">t = ${F('s','v')}</span></p></div></div>
+ <p>При равномерном движении скорость <b>не меняется</b>: с течением времени растёт путь, а скорость остаётся той же.</p>`},
+ {id:'th3d',h:'Единицы скорости и перевод км/ч ↔ м/с',html:`
+ <p>Основная единица скорости в СИ — <b>метр в секунду (м/с)</b>. Для транспорта удобнее <b>км/ч</b>, для ракет и спутников — <b>км/с</b>.</p>
+ <p><b>Откуда берётся число 3,6?</b> 1 км/ч — это 1000 м за 3600 с: ${F('1000 м','3600 с')} = ${F('1','3,6')} м/с.</p>
+ <div class="two"><div class="def" style="margin:0">км/ч → м/с: <b>делим на 3,6</b><br>72 км/ч = 72 : 3,6 = 20 м/с</div><div class="def" style="margin:0">м/с → км/ч: <b>умножаем на 3,6</b><br>15 м/с = 15 · 3,6 = 54 км/ч</div></div>
+ <p><b>Полезно запомнить пары:</b></p>
+ <div class="chips"><span>18 км/ч = 5 м/с</span><span>36 км/ч = 10 м/с</span><span>54 км/ч = 15 м/с</span><span>72 км/ч = 20 м/с</span><span>90 км/ч = 25 м/с</span><span>108 км/ч = 30 м/с</span></div>
+ <div class="idea"><b>Проверка здравым смыслом.</b> В км/ч число всегда больше, чем в м/с (в 3,6 раза). Машина 20 м/с — это 72 км/ч, а не 5,5.</div>
+ <p><b>Рекорды природы.</b> Свет летит со скоростью около 300 000 км/с, звук в воздухе — около 340 м/с. Поэтому молнию мы видим сразу, а гром слышим позже: свет приходит почти мгновенно, а звук «идёт пешком».</p>`},
+ {id:'th3e',h:'Как оформлять задачу',html:`
+ <ol class="steps"><li><b>Дано:</b> выпиши величины с буквами (s, v, t) и единицами.</li><li><b>Единицы должны «дружить»:</b> км с часами (км/ч), метры с секундами (м/с). Если не дружат — переведи.</li><li><b>Формула:</b> выбери по треугольнику.</li><li><b>Подставь числа</b> и посчитай.</li><li><b>Ответ</b> обязательно с единицей и проверь здравым смыслом: пешеход 100 км/ч — ошибка!</li></ol>`}
+ ],
+ examples:[
+ {id:'ex3a',h:'Разбор 1. Находим скорость',html:`
+ <p><b>Задача.</b> Автобус равномерно проехал 14,0 км за 0,20 ч. С какой скоростью он ехал?</p>
+ <p><b>Дано:</b> s = 14,0 км, t = 0,20 ч. <b>Найти:</b> v.</p>
+ <p>Километры и часы дружат — переводить не нужно. v = ${F('s','t')} = ${F('14,0 км','0,20 ч')} = <b>70 км/ч</b>.</p>
+ <p>Проверка: 70 км/ч — нормальная скорость автобуса на трассе. Если нужно в м/с: 70 : 3,6 ≈ 19,4 м/с.</p>`},
+ {id:'ex3b',h:'Разбор 2. Находим путь: гроза',html:`
+ <p><b>Задача.</b> Человек услышал гром через 13 с после того, как увидел молнию. Скорость звука 340 м/с. На каком расстоянии ударила молния?</p>
+ <p>Свет дошёл почти мгновенно, поэтому 13 с — это время, за которое звук прошёл расстояние до молнии.</p>
+ <p>s = v · t = 340 м/с · 13 с = <b>4420 м ≈ 4,4 км</b>.</p>
+ <div class="idea"><b>Лайфхак.</b> Звук проходит примерно 1 км за 3 секунды. Считай секунды от вспышки до грома и дели на 3 — получишь расстояние до грозы в километрах.</div>`},
+ {id:'ex3c',h:'Разбор 3. Находим время, переводя единицы',html:`
+ <p><b>Задача.</b> Сколько минут нужно идти 1,8 км со скоростью 1,5 м/с?</p>
+ <p>Скорость в м/с, а путь в км — единицы не дружат. Переводим путь: 1,8 км = 1800 м.</p>
+ <p>t = ${F('s','v')} = ${F('1800 м','1,5 м/с')} = 1200 с. В минутах: 1200 : 60 = <b>20 мин</b>.</p>`},
+ {id:'ex3d',h:'Разбор 4. Сравниваем скорости в разных единицах',html:`
+ <p><b>Задача.</b> Что больше: 20 км/мин или 900 км/ч?</p>
+ <p>Сравнивать можно только в одинаковых единицах. За 1 мин — 20 км, значит за 1 ч (60 мин) — 20 · 60 = 1200 км. То есть 20 км/мин = 1200 км/ч.</p>
+ <p>1200 км/ч > 900 км/ч → <b>первая скорость больше</b>.</p>`}
+ ],
+ prep:[
+ {id:'p3a',type:'choice',q:'Тело движется равномерно со скоростью 3 м/с. Что это значит?',
+  opts:['Тело проходит 3 м за 3 с','Каждую секунду тело проходит 3 м','Тело двигалось 3 секунды','Тело всего прошло 3 м'],ans:1,
+  why:['Тогда скорость была бы 1 м/с.',null,'Скорость ничего не говорит о том, сколько всего длилось движение.','Скорость не говорит, сколько всего пройдено.'],
+  hint:'м/с читается «метров за секунду».',
+  sol:'<p>3 м/с — это <b>3 метра за каждую секунду</b>. За 2 с тело пройдёт 6 м, за 10 с — 30 м.</p>'},
+ {id:'p3b',type:'num',q:'Велосипедист равномерно проехал 100 м за 20 с. Найди его скорость.',f:[{l:'v =',a:5,u:'м/с',traps:[{v:2000,m:'Ты умножил путь на время. Скорость — это путь, делённый на время.'},{v:0.2,m:'Ты разделил время на путь. Надо наоборот: путь : время.'}]}],
+  hint:'v = s : t.',
+  sol:`<p>v = ${F('s','t')} = ${F('100 м','20 с')} = <b>5 м/с</b>.</p>`},
+ {id:'p3c',type:'num',q:'Переведи: 36 км/ч = ? м/с',f:[{l:'36 км/ч =',a:10,u:'м/с',traps:[{v:129.6,m:'Ты умножил на 3,6. Для перевода км/ч → м/с надо делить.'}]}],
+  hint:'Из км/ч в м/с — делим на 3,6.',
+  sol:'<p>36 : 3,6 = <b>10 м/с</b>. Проверка: 10 м/с · 3600 с = 36 000 м = 36 км за час. Верно.</p>'}
+ ],
+ tasks:[
+ {id:'c1',lv:1,type:'choice',q:'Какое из движений можно считать равномерным?',
+  opts:['Машина трогается от светофора','Эскалатор метро движется в обычном режиме','Яблоко падает с ветки','Автобус подъезжает к остановке'],ans:1,
+  why:['Машина разгоняется — скорость растёт.',null,'Падая, яблоко разгоняется.','Перед остановкой автобус тормозит.'],
+  hint:'Ищи движение, скорость которого не меняется.',
+  sol:'<p>Машина у светофора и падающее яблоко разгоняются, автобус тормозит. Эскалатор движется с постоянной скоростью — это <b>равномерное</b> движение.</p>'},
+ {id:'c2',lv:1,type:'num',q:'Пешеход равномерно прошёл 600 м за 10 мин. Найди его скорость.',f:[{l:'в м/мин:',a:60,u:'м/мин'},{l:'в м/с:',a:1,u:'м/с'}],
+  hint:'Для м/с переведи время в секунды: 10 мин = 600 с.',
+  sol:`<p>v = ${F('600 м','10 мин')} = <b>60 м/мин</b>.</p><p>В м/с: 10 мин = 600 с, v = ${F('600 м','600 с')} = <b>1 м/с</b>.</p>`},
+ {id:'c3',lv:1,type:'num',q:'Поезд едет равномерно со скоростью 80 км/ч. Какой путь он пройдёт за 3 ч?',f:[{l:'s =',a:240,u:'км'}],
+  hint:'s = v · t.',
+  sol:'<p>s = v · t = 80 км/ч · 3 ч = <b>240 км</b>.</p>'},
+ {id:'c4',lv:1,type:'num',q:'Самолёт летит со скоростью 900 км/ч. За какое время он пролетит 2700 км?',f:[{l:'t =',a:3,u:'ч'}],
+  hint:'t = s : v.',
+  sol:`<p>t = ${F('s','v')} = ${F('2700 км','900 км/ч')} = <b>3 ч</b>.</p>`},
+ {id:'c5',lv:2,type:'num',q:'Переведи скорости.',f:[{l:'54 км/ч =',a:15,u:'м/с'},{l:'25 м/с =',a:90,u:'км/ч'},{l:'7,2 км/ч =',a:2,u:'м/с'}],
+  hint:'км/ч → м/с: делим на 3,6. м/с → км/ч: умножаем на 3,6.',
+  sol:'<p>54 : 3,6 = <b>15 м/с</b>.</p><p>25 · 3,6 = <b>90 км/ч</b>.</p><p>7,2 : 3,6 = <b>2 м/с</b>.</p>'},
+ {id:'c6',lv:2,type:'choice',q:'Какая скорость больше: v₁ = 200 см/с или v₂ = 7,2 км/ч?',
+  opts:['v₁ больше','v₂ больше','Они равны','Сравнить нельзя: разные единицы'],ans:2,
+  why:['Переведи обе скорости в м/с и сравни ещё раз.','Переведи обе скорости в м/с и сравни ещё раз.',null,'Сравнить можно — нужно перевести в одинаковые единицы.'],
+  hint:'Переведи обе скорости в м/с.',
+  sol:'<p>v₁ = 200 см/с = 2 м/с (200 см = 2 м).</p><p>v₂ = 7,2 км/ч = 7,2 : 3,6 = 2 м/с.</p><p><b>Скорости равны.</b> Главное правило: сравнивать скорости можно только в одинаковых единицах.</p>'},
+ {id:'c7',lv:2,type:'num',q:'Гром услышали через 6 с после вспышки молнии. Скорость звука 340 м/с. На каком расстоянии ударила молния?',f:[{l:'s =',a:2040,u:'м'}],
+  hint:'Время 6 с — это время движения звука. s = v · t.',
+  sol:'<p>Свет дошёл почти мгновенно, значит 6 с шёл звук. s = v · t = 340 м/с · 6 с = <b>2040 м</b> (около 2 км).</p>'},
+ {id:'c8',lv:3,type:'num',q:'Автомобиль едет со скоростью 72 км/ч. Какой путь он проедет за 30 с?',f:[{l:'s =',a:600,u:'м',traps:[{v:2160,m:'Скорость в км/ч, а время в секундах — единицы не дружат. Сначала переведи 72 км/ч в м/с.'}]}],
+  hint:'Единицы не дружат: км/ч и секунды. Переведи скорость в м/с.',
+  sol:'<p>72 км/ч = 72 : 3,6 = 20 м/с.</p><p>s = v · t = 20 м/с · 30 с = <b>600 м</b>.</p>'},
+ {id:'c9',lv:3,type:'num',q:'Двое друзей едут на озеро, до которого 6 км. Один едет на велосипеде со скоростью 5 м/с, другой — на скутере со скоростью 36 км/ч. Сколько минут едет каждый и на сколько минут скутерист приедет раньше?',f:[{l:'велосипедист:',a:20,u:'мин'},{l:'скутерист:',a:10,u:'мин'},{l:'раньше на',a:10,u:'мин'}],
+  hint:'Переведи всё в метры и секунды: 6 км = 6000 м, 36 км/ч = 10 м/с. Потом t = s : v и переведи секунды в минуты.',
+  sol:'<p>s = 6 км = 6000 м; v₂ = 36 км/ч = 10 м/с.</p><p>Велосипедист: t₁ = 6000 м : 5 м/с = 1200 с = <b>20 мин</b>.</p><p>Скутерист: t₂ = 6000 м : 10 м/с = 600 с = <b>10 мин</b>.</p><p>Разница: 20 − 10 = <b>10 мин</b>.</p>'}
+ ]},
+
+/* ================= § 17 ================= */
+{id:'t4', num:'§ 17', title:'Графики пути и скорости при равномерном движении',
+ lead:'Учимся читать графики: находить путь, скорость и сравнивать движения.',
+ tip:'Повтори, как читать точку на графике (от оси времени вверх, потом влево) и что путь — это площадь под графиком скорости.',
+ theory:[
+ {id:'th4a',h:'Как читать график пути',html:`
+ <p>График — это «рисунок» того, как менялась величина со временем. По горизонтальной оси откладывают <b>время t</b>, по вертикальной — <b>путь s</b>.</p>
+ <p>Самолёт летит равномерно со скоростью 900 км/ч. Подвигай ползунок и посмотри, как по графику найти путь за любое время.</p>
+ <figure class="fig"><div id="plane"></div><div class="slider"><label for="tPlane">Время t:</label><input type="range" id="tPlane" min="0" max="5" step="0.5" value="4"><output id="oPlane"></output></div></figure>
+ <ol class="steps"><li>Найди нужное время на горизонтальной оси.</li><li>Поднимись вертикально вверх до линии графика.</li><li>От этой точки иди горизонтально влево до оси s и прочитай ответ.</li></ol>
+ <div class="def">При равномерном движении график пути — прямая, выходящая из начала координат (как y = kx в математике).</div>`},
+ {id:'th4b',h:'Чем круче график пути — тем больше скорость',html:`
+ ${fig(G({xm:3,xs:1,ym:300,ys:50,xl:'t, мин',yl:'s, м',al:'Графики пути Димы и Пети',ln:[{p:[[0,0],[1.5,300]],c:'var(--bad)',lab:'Петя'},{p:[[0,0],[3,300]],c:'var(--sign)',lab:'Дима'}],gd:[[1,200],[1,100]]}),'За 1 мин Петя проехал 200 м, а Дима прошёл 100 м.')}
+ <p>Возьмём одно и то же время, например 1 мин. Петя за это время проехал больше — его график поднимается <b>круче</b>. Значит, у Пети скорость больше.</p>
+ <p><b>Как найти скорость по графику пути:</b> выбери на прямой удобную точку (на пересечении клеточек), прочитай s и t и раздели: v = s : t. Для Пети: 200 м : 1 мин = 200 м/мин.</p>
+ <div class="idea"><b>Аналогия.</b> Горка: чем она круче, тем быстрее «набираешь высоту». Круче график — быстрее «набирается» путь.</div>`},
+ {id:'th4c',h:'График скорости и путь как площадь',html:`
+ <p>График скорости показывает, как скорость зависит от времени. При равномерном движении скорость не меняется, поэтому график скорости — <b>горизонтальная прямая</b> (параллельна оси времени).</p>
+ ${fig(G({xm:5,xs:1,ym:1200,ys:300,xl:'t, ч',yl:'v, км/ч',al:'График скорости самолёта с закрашенным прямоугольником',fill:[{p:[[0,0],[0,900],[2,900],[2,0]]}],ln:[{p:[[0,900],[5,900]],lab:'v = 900 км/ч',dy:-10}]}),'Закрашенный прямоугольник: высота 900 км/ч, ширина 2 ч.')}
+ <p>Путь самолёта за 2 ч: s = v · t = 900 км/ч · 2 ч = 1800 км. А ведь это произведение — <b>площадь</b> закрашенного прямоугольника: высота (900) умножить на ширину (2).</p>
+ <div class="def">Пройденный путь численно равен площади фигуры под графиком скорости.</div>
+ <div class="idea"><b>Аналогия.</b> Площадь прямоугольника на тетрадном листе: длина × ширина. Здесь «длина» — время, «высота» — скорость, а площадь — путь.</div>`},
+ {id:'th4d',h:'Два тела: догоняет или едут навстречу',html:`
+ <p>В задачах на два тела удобно думать о том, как быстро меняется расстояние <b>между</b> ними.</p>
+ <div class="two"><div class="idea" style="margin:0"><b>В одну сторону</b> (догоняет, обгоняет): расстояние меняется со скоростью, равной <b>разности</b> скоростей.<br>90 км/ч и 60 км/ч → 30 км/ч.</div>
+ <div class="idea" style="margin:0"><b>Навстречу:</b> тела сближаются со скоростью, равной <b>сумме</b> скоростей.<br>10 км/ч и 8 км/ч → 18 км/ч.</div></div>
+ <p>Представь, что ты идёшь за другом по коридору. Если вы идёте одинаково — расстояние не меняется (разность 0). А если идёте навстречу — встречаетесь очень быстро.</p>`}
+ ],
+ examples:[
+ {id:'ex4a',h:'Разбор 1. Путь и скорость по графику пути',html:`
+ <p><b>Задача.</b> По графику найди скорость автомобиля и путь за 3 ч.</p>
+ ${fig(G({xm:4,xs:1,ym:240,ys:40,xl:'t, ч',yl:'s, км',al:'График пути автомобиля',ln:[{p:[[0,0],[4,240]]}],gd:[[2,120]]}))}
+ <p>Берём удобную точку на пересечении клеточек: t = 2 ч, s = 120 км. v = ${F('120 км','2 ч')} = <b>60 км/ч</b>.</p>
+ <p>Путь за 3 ч: поднимаемся от t = 3 ч до графика и идём влево — <b>180 км</b>. Проверка формулой: s = 60 · 3 = 180 км.</p>`},
+ {id:'ex4b',h:'Разбор 2. Путь по графику скорости',html:`
+ <p><b>Задача.</b> По графику скорости найди путь тела за 4 с.</p>
+ ${fig(G({xm:6,xs:1,ym:20,ys:5,xl:'t, с',yl:'v, м/с',al:'График скорости 15 м/с',fill:[{p:[[0,0],[0,15],[4,15],[4,0]]}],ln:[{p:[[0,15],[6,15]]}]}))}
+ <p>Скорость не меняется: v = 15 м/с. Путь = площадь закрашенного прямоугольника: s = 15 м/с · 4 с = <b>60 м</b>.</p>`},
+ {id:'ex4c',h:'Разбор 3. Обгон на шоссе',html:`
+ <p><b>Задача.</b> Легковой автомобиль (90 км/ч) и грузовик (20 м/с) едут в одном направлении. Сначала они рядом. Какое будет расстояние между ними через 3 мин?</p>
+ <ol class="steps"><li>Переводим в СИ: v₁ = 90 км/ч = 25 м/с; t = 3 мин = 180 с.</li><li>Едут в одну сторону → расстояние растёт со скоростью v₁ − v₂ = 25 − 20 = 5 м/с.</li><li>l = 5 м/с · 180 с = <b>900 м = 0,9 км</b>.</li></ol>
+ <p>Другой путь: s₁ = 25 · 180 = 4500 м, s₂ = 20 · 180 = 3600 м, l = 4500 − 3600 = 900 м. Ответ тот же.</p>`}
+ ],
+ prep:[
+ {id:'p4a',type:'choice',q:'Как выглядит график скорости равномерного движения?',
+  opts:['Прямая, выходящая из начала координат','Горизонтальная прямая (параллельна оси времени)','Вертикальная прямая','Кривая линия'],ans:1,
+  why:['Так выглядит график пути, а не скорости.',null,'Вертикальная линия означала бы много скоростей в один момент — так не бывает.','При равномерном движении скорость постоянна, кривой не будет.'],
+  hint:'При равномерном движении скорость со временем не меняется.',
+  sol:'<p>Скорость постоянна: в любой момент времени её значение одно и то же. Поэтому график — <b>горизонтальная прямая</b>.</p>'},
+ {id:'p4b',type:'num',q:'По графику пути найди скорость тела.',fig:G({xm:6,xs:1,ym:30,ys:5,xl:'t, с',yl:'s, м',al:'График пути',ln:[{p:[[0,0],[6,30]]}]}),f:[{l:'v =',a:5,u:'м/с'}],
+  hint:'Найди точку прямой на пересечении клеточек, например при t = 4 с.',
+  sol:`<p>При t = 4 с путь s = 20 м. v = ${F('20 м','4 с')} = <b>5 м/с</b>. Можно взять любую точку: t = 6 с, s = 30 м — тоже 5 м/с.</p>`},
+ {id:'p4c',type:'choice',q:'На рисунке графики пути двух тел. У какого тела скорость больше?',fig:G({xm:4,xs:1,ym:40,ys:10,xl:'t, с',yl:'s, м',al:'Графики пути тел A и Б',ln:[{p:[[0,0],[2,40]],c:'var(--bad)',lab:'А'},{p:[[0,0],[4,20]],c:'var(--sign)',lab:'Б'}]}),
+  opts:['У тела А','У тела Б','Одинаковые'],ans:0,
+  why:[null,'Посмотри: при t = 2 с тело А прошло больше. Чей график круче?','Графики имеют разный наклон — скорости разные.'],
+  hint:'Чей график поднимается круче?',
+  sol:'<p>За 2 с тело А прошло 40 м, а тело Б — только 10 м. График А круче, значит, <b>скорость тела А больше</b> (20 м/с против 5 м/с).</p>'}
+ ],
+ tasks:[
+ {id:'d1',lv:1,type:'num',q:'По графику пути велосипедиста найди путь за 2 ч и его скорость.',fig:G({xm:4,xs:1,ym:60,ys:10,xl:'t, ч',yl:'s, км',al:'График пути велосипедиста',ln:[{p:[[0,0],[4,60]]}]}),f:[{l:'путь за 2 ч:',a:30,u:'км'},{l:'скорость:',a:15,u:'км/ч'}],
+  hint:'От t = 2 ч поднимись до графика и иди влево. Скорость — путь, делённый на время.',
+  sol:`<p>При t = 2 ч на графике s = <b>30 км</b>.</p><p>v = ${F('30 км','2 ч')} = <b>15 км/ч</b>.</p>`},
+ {id:'d2',lv:1,type:'sort',q:'На рисунке графики пути трёх тел. Ответь на вопросы.',fig:g42,
+  opts:['тело 1','тело 2','тело 3'],rows:[{l:'Наибольшая скорость у…',a:0},{l:'Наименьшая скорость у…',a:2},{l:'Больше всего времени на путь 30 м затратило…',a:2}],
+  hint:'Чем круче график, тем больше скорость. Для пути 30 м проведи горизонталь от s = 30 м и посмотри, кто дошёл до неё позже.',
+  sol:'<p>Самый крутой график — у тела 1: у него <b>наибольшая скорость</b>. Самый пологий — у тела 3: <b>наименьшая скорость</b>.</p><p>Путь 30 м тело 1 прошло за 1,5 с, тело 2 — за 3 с, тело 3 — за 6 с. Больше всего времени — у <b>тела 3</b>.</p>'},
+ {id:'d3',lv:2,type:'num',q:'По тем же графикам найди скорости тел 1 и 2.',fig:g42,f:[{l:'v₁ =',a:20,u:'м/с'},{l:'v₂ =',a:10,u:'м/с'}],
+  hint:'Тело 1 при t = 3 с прошло 60 м. Тело 2 при t = 6 с прошло 60 м.',
+  sol:`<p>v₁ = ${F('60 м','3 с')} = <b>20 м/с</b>.</p><p>v₂ = ${F('60 м','6 с')} = <b>10 м/с</b>.</p>`},
+ {id:'d4',lv:2,type:'num',q:'По графику скорости найди путь тела.',fig:G({xm:10,xs:2,ym:6,ys:1,xl:'t, с',yl:'v, м/с',al:'График скорости 4 м/с',ln:[{p:[[0,4],[10,4]]}]}),f:[{l:'за 10 с:',a:40,u:'м'},{l:'за 6 с:',a:24,u:'м'}],
+  hint:'Путь — площадь прямоугольника под графиком: скорость × время.',
+  sol:'<p>Скорость постоянна: v = 4 м/с.</p><p>За 10 с: s = 4 · 10 = <b>40 м</b> (площадь прямоугольника 4 × 10).</p><p>За 6 с: s = 4 · 6 = <b>24 м</b>.</p>'},
+ {id:'d5',lv:2,type:'choice',q:'На рисунке графики скорости двух тел. Какое тело пройдёт больший путь за одно и то же время и во сколько раз?',fig:G({xm:8,xs:1,ym:8,ys:1,xl:'t, с',yl:'v, м/с',al:'Графики скорости I и II',ln:[{p:[[0,6],[8,6]],c:'var(--bad)',lab:'II'},{p:[[0,3],[8,3]],c:'var(--sign)',lab:'I'}]}),
+  opts:['I, в 2 раза','II, в 2 раза','Пути одинаковые','II, в 3 раза'],ans:1,
+  why:['У тела I скорость меньше — значит, и прямоугольник под графиком ниже.',null,'Прямоугольники под графиками разной высоты — площади разные.','Сравни скорости: 6 и 3. Во сколько раз одна больше другой?'],
+  hint:'Сравни площади прямоугольников под графиками за одно и то же время, например за 5 с.',
+  sol:'<p>v₁ = 3 м/с, v₂ = 6 м/с. За 5 с: s₁ = 3 · 5 = 15 м, s₂ = 6 · 5 = 30 м.</p><p>Тело <b>II</b> пройдёт путь <b>в 2 раза больше</b> — во столько же раз, во сколько больше его скорость.</p>'},
+ {id:'d6',lv:2,type:'multi',q:'Отметь <b>все</b> графики, которые соответствуют равномерному движению.',grid:true,
+  opts:[mini({y:'s',ln:[{p:[[0,0],[4,3.4]]}]})+'<span>А. График пути</span>',mini({y:'v',ln:[{p:[[0,2.4],[4,2.4]]}]})+'<span>Б. График скорости</span>',mini({y:'s',ln:[{p:[[0,0],[1,0.2],[2,0.8],[3,1.8],[4,3.4]]}]})+'<span>В. График пути</span>',mini({y:'v',ln:[{p:[[0,0.4],[4,3.4]]}]})+'<span>Г. График скорости</span>'],ans:[0,1],
+  hint:'Равномерно: график пути — прямая из начала координат, график скорости — горизонтальная прямая.',
+  sol:'<p><b>А</b> — путь растёт по прямой: за равное время равные пути. Равномерное.</p><p><b>Б</b> — скорость не меняется. Равномерное.</p><p><b>В</b> — график пути изгибается вверх: путь за каждую секунду всё больше, тело разгоняется. Неравномерное.</p><p><b>Г</b> — скорость растёт. Неравномерное.</p>'},
+ {id:'d7',lv:3,type:'num',q:'Автомобиль, едущий со скоростью 90 км/ч, обгоняет мотоцикл, едущий в ту же сторону со скоростью 60 км/ч. Через сколько минут после обгона расстояние между ними будет 3 км?',f:[{l:'t =',a:6,u:'мин',traps:[{v:1.2,m:'Ты сложил скорости. Но они едут в одну сторону — расстояние растёт со скоростью, равной разности.'},{v:0.1,m:'0,1 — это время в часах. А в минутах?'}]}],
+  hint:'Едут в одну сторону → расстояние растёт со скоростью 90 − 60 = 30 км/ч.',
+  sol:`<p>Скорость «удаления»: 90 − 60 = 30 км/ч.</p><p>t = ${F('3 км','30 км/ч')} = 0,1 ч = 0,1 · 60 = <b>6 мин</b>.</p>`},
+ {id:'d8',lv:3,type:'num',q:'На рисунке графики пути пешехода Димы и велосипедиста Пети, которые выехали одновременно из одного места в одну сторону. Во сколько раз скорость Пети больше и на сколько метров Петя опередит Диму через 2 мин?',fig:G({xm:3,xs:1,ym:720,ys:120,xl:'t, мин',yl:'s, м',al:'Графики пути Димы и Пети',ln:[{p:[[0,0],[3,720]],c:'var(--bad)',lab:'Петя'},{p:[[0,0],[3,240]],c:'var(--sign)',lab:'Дима',dy:-10}]}),f:[{l:'во сколько раз:',a:3,u:'раз(а)'},{l:'опередит на',a:320,u:'м'}],
+  hint:'Смотри на момент t = 3 мин — там обе линии проходят через клеточки. Найди скорости, а потом пути за 2 мин.',
+  sol:'<p>При t = 3 мин: Петя проехал 720 м, Дима прошёл 240 м. v<sub>П</sub> = 720 : 3 = 240 м/мин, v<sub>Д</sub> = 240 : 3 = 80 м/мин.</p><p>Отношение: 240 : 80 = <b>3</b> раза.</p><p>За 2 мин: Петя 240 · 2 = 480 м, Дима 80 · 2 = 160 м. Разница: 480 − 160 = <b>320 м</b>.</p>'},
+ {id:'d9',lv:3,type:'num',q:'Из двух посёлков, расстояние между которыми 18 км, одновременно навстречу друг другу выехали два велосипедиста со скоростями 10 км/ч и 8 км/ч. Через сколько часов они встретятся и какой путь до встречи проедет первый?',f:[{l:'встретятся через',a:1,u:'ч',traps:[{v:9,m:'Ты вычел скорости. Но они едут навстречу — сближаются со скоростью, равной сумме.'}]},{l:'первый проедет',a:10,u:'км'}],
+  hint:'Навстречу → сближаются со скоростью 10 + 8 = 18 км/ч.',
+  sol:`<p>Скорость сближения: 10 + 8 = 18 км/ч.</p><p>t = ${F('18 км','18 км/ч')} = <b>1 ч</b>.</p><p>Первый за 1 ч: s₁ = 10 · 1 = <b>10 км</b> (второй — 8 км; вместе 18 км, сходится).</p>`}
+ ]},
+
+/* ================= § 18 ================= */
+{id:'t5', num:'§ 18', title:'Неравномерное движение. Средняя скорость',
+ lead:'Почти все движения в жизни неравномерные. Описываем их средней скоростью.',
+ tip:'Повтори: средняя скорость = весь путь : всё время (с остановками). Это не среднее арифметическое скоростей!',
+ theory:[
+ {id:'th5a',h:'Неравномерное движение',html:`
+ <p>Автобус подъезжает к остановке и тормозит, стоит, потом снова разгоняется. Его скорость всё время меняется.</p>
+ <div class="def">Движение, при котором скорость изменяется, называется неравномерным (переменным).</div>
+ <p>Почти все движения вокруг нас неравномерные: идут люди, летят птицы, едут поезда, падают яблоки (они разгоняются).</p>
+ <figure class="fig">${drops([30,45,75,120,180,260],'Яблоко падает: за каждые 2 с — всё больший путь','var(--bad)')}</figure>`},
+ {id:'th5b',h:'Средняя скорость',html:`
+ <p>Поезд идёт из Минска в Брест: 330 км за 4,5 ч. В пути он разгонялся до 120 км/ч, тормозил, стоял на станциях. Как одним числом описать, быстро ли он ехал?</p>
+ <div class="def">Средняя скорость равна всему пройденному пути, делённому на всё время движения: ⟨v⟩ = ${F('s (весь путь)','t (всё время)')}</div>
+ <p>Для поезда: ⟨v⟩ = ${F('330 км','4,5 ч')} ≈ <b>73 км/ч</b>.</p>
+ ${fig(G({xm:4.5,xs:0.5,ym:140,ys:20,xl:'t, ч',yl:'v, км/ч',al:'Скорость поезда меняется, средняя 73 км/ч',ln:[{p:[[0,0],[0.3,110],[1,110],[1.2,0],[1.4,0],[1.6,90],[2.4,120],[2.6,0],[2.8,0],[3.1,100],[4.2,100],[4.5,0]],c:'var(--sign)'},{p:[[0,73],[4.5,73]],c:'var(--bad)',lab:'⟨v⟩ ≈ 73'}]}),'Синий — настоящая скорость поезда (примерный рисунок), красный — средняя.')}
+ <div class="idea"><b>Смысл.</b> Средняя скорость — это скорость, с которой нужно было бы ехать <b>равномерно</b>, чтобы пройти тот же путь за то же время. Как средняя оценка: в четверти были и 6, и 9, но одним числом — «примерно 8».</div>
+ <div class="warn"><b>Остановки тоже считаются!</b> Если по дороге отдыхал или стоял — это время добавляется ко всему времени движения.</div>`},
+ {id:'th5c',h:'Главная ловушка: это не среднее арифметическое',html:`
+ <p>Спортсмен бежал 1,8 км от дома до парка со скоростью 4 м/с, а обратно шёл со скоростью 2 м/с. Хочется сказать: (4 + 2) : 2 = 3 м/с. <b>Это неверно!</b></p>
+ <ol class="steps"><li>Туда: t₁ = 1800 м : 4 м/с = 450 с.</li><li>Обратно: t₂ = 1800 м : 2 м/с = 900 с.</li><li>Весь путь: 1800 + 1800 = 3600 м. Всё время: 450 + 900 = 1350 с.</li><li>⟨v⟩ = 3600 : 1350 ≈ <b>2,7 м/с</b>, а не 3.</li></ol>
+ <div class="idea"><b>Почему меньше?</b> С маленькой скоростью он двигался дольше (900 с против 450 с). Медленный участок «весит» больше, и средняя скорость сдвигается к меньшей.</div>
+ <p><b>Правило:</b> всегда находи весь путь и всё время, а уже потом дели.</p>`},
+ {id:'th5d',h:'Средняя скорость по графику скорости',html:`
+ <p>Путь — это площадь под графиком скорости. Это правило работает при любом движении. Если график ломаный, разбей фигуру на простые: прямоугольники и треугольники.</p>
+ <div class="chips"><span>Прямоугольник: S = a · b</span><span>Прямоугольный треугольник: S = ${F('a · b','2')}</span></div>
+ <p>Треугольник — это ровно половина прямоугольника. Поэтому, когда тело разгоняется от нуля, путь равен половине «скорость × время».</p>
+ ${fig(G({xm:4,xs:1,ym:5,ys:1,xl:'t, с',yl:'v, м/с',al:'Разгон и равномерное движение',fill:[{p:[[0,0],[2,4],[2,0]],c:'var(--bad)'},{p:[[2,0],[2,4],[4,4],[4,0]]}],ln:[{p:[[0,0],[2,4],[4,4]]}]}),'Красный треугольник — разгон, жёлтый прямоугольник — равномерное движение.')}`}
+ ],
+ examples:[
+ {id:'ex5a',h:'Разбор 1. Прогулка с остановкой',html:`
+ <p><b>Задача.</b> Катя прошла 1,20 км за 25 мин, потом 20 мин разговаривала с подругой, после чего прошла ещё 0,80 км за 15 мин. Найди среднюю скорость Кати.</p>
+ <ol class="steps"><li>Весь путь: s = 1,20 + 0,80 = 2,00 км.</li><li>Всё время (с остановкой!): t = 25 + 20 + 15 = 60 мин = 1 ч.</li><li>⟨v⟩ = ${F('2,00 км','1 ч')} = <b>2,0 км/ч</b>.</li></ol>
+ <p>Если забыть про 20 минут разговора, получится 2 км : 40 мин = 3 км/ч — неверно.</p>`},
+ {id:'ex5b',h:'Разбор 2. Средняя скорость по графику',html:`
+ <p><b>Задача.</b> По графику скорости найди путь и среднюю скорость велосипедиста за 0,6 ч.</p>
+ ${fig(G({xm:0.6,xs:0.1,ym:24,ys:6,xl:'t, ч',yl:'v, км/ч',al:'График скорости велосипедиста',fill:[{p:[[0,0],[0.1,18],[0.1,0]],c:'var(--bad)'},{p:[[0.1,0],[0.1,18],[0.4,18],[0.4,0]]},{p:[[0.4,0],[0.4,18],[0.6,0]],c:'var(--sign)'}],ln:[{p:[[0,0],[0.1,18],[0.4,18],[0.6,0]],c:'var(--ink)'}]}))}
+ <ol class="steps"><li>Разгон (красный треугольник): s₁ = ${F('0,1 ч · 18 км/ч','2')} = 0,9 км.</li><li>Равномерно (жёлтый прямоугольник): s₂ = 0,3 ч · 18 км/ч = 5,4 км.</li><li>Торможение (синий треугольник): s₃ = ${F('0,2 ч · 18 км/ч','2')} = 1,8 км.</li><li>Весь путь: s = 0,9 + 5,4 + 1,8 = 8,1 км.</li><li>⟨v⟩ = ${F('8,1 км','0,6 ч')} = 13,5 ≈ <b>14 км/ч</b>.</li></ol>`},
+ {id:'ex5c',h:'Разбор 3. Падающее яблоко',html:`
+ <p><b>Задача.</b> Яблоко падало с высоты 2,2 м в течение 0,67 с. Была ли скорость постоянной? Найди среднюю скорость.</p>
+ <p>Скорость <b>не</b> постоянна: падая, яблоко разгоняется (вспомни капли, расстояние между которыми растёт).</p>
+ <p>⟨v⟩ = ${F('2,2 м','0,67 с')} ≈ <b>3,3 м/с</b>. В начале падения скорость меньше этого значения, в конце — больше.</p>`}
+ ],
+ prep:[
+ {id:'p5a',type:'choice',q:'Какое движение неравномерное?',
+  opts:['Автобус отъезжает от остановки','Эскалатор движется в обычном режиме','Лента транспортёра движется с постоянной скоростью','Самолёт летит с постоянной скоростью'],ans:0,
+  why:[null,'Эскалатор движется с постоянной скоростью — это равномерное движение.','Постоянная скорость — равномерное движение.','Постоянная скорость — равномерное движение.'],
+  hint:'Ищи движение, где скорость меняется.',
+  sol:'<p>Отъезжая от остановки, автобус разгоняется: его скорость растёт. Это <b>неравномерное</b> движение.</p>'},
+ {id:'p5b',type:'num',q:'Туристы прошли 12 км за 3 ч. Найди их среднюю скорость.',f:[{l:'⟨v⟩ =',a:4,u:'км/ч'}],
+  hint:'⟨v⟩ = весь путь : всё время.',
+  sol:`<p>⟨v⟩ = ${F('12 км','3 ч')} = <b>4 км/ч</b>.</p>`},
+ {id:'p5c',type:'choice',q:'Велосипедист 1 ч ехал, потом 1 ч отдыхал, потом снова ехал. Нужно ли учитывать время отдыха при расчёте средней скорости?',
+  opts:['Нет, учитывается только время езды','Да, в средней скорости учитывается всё время, включая остановки','Учитывается только половина времени отдыха'],ans:1,
+  why:['Средняя скорость считается по всему времени — и остановки тоже входят.',null,'Такого правила нет: время остановки входит полностью.'],
+  hint:'Вспомни формулу: весь путь делим на ВСЁ время.',
+  sol:'<p>⟨v⟩ = весь путь : <b>всё</b> время. Отдых — тоже часть времени, значит, его надо учитывать.</p>'}
+ ],
+ tasks:[
+ {id:'e1',lv:1,type:'num',q:'Мальчик пробежал 100 м за 20 с (сначала разгонялся, потом бежал быстрее). Найди его среднюю скорость.',f:[{l:'⟨v⟩ =',a:5,u:'м/с'}],
+  hint:'⟨v⟩ = s : t.',
+  sol:`<p>⟨v⟩ = ${F('100 м','20 с')} = <b>5 м/с</b>.</p>`},
+ {id:'e2',lv:1,type:'num',q:'Автобус проехал 150 км за 2,5 ч, включая остановки. Найди его среднюю скорость.',f:[{l:'⟨v⟩ =',a:60,u:'км/ч'}],
+  hint:'Время уже включает остановки — просто раздели путь на время.',
+  sol:`<p>⟨v⟩ = ${F('150 км','2,5 ч')} = <b>60 км/ч</b>.</p>`},
+ {id:'e3',lv:1,type:'choice',q:'Средняя скорость поезда на маршруте — 73 км/ч. Значит ли это, что всю дорогу спидометр показывал 73 км/ч?',
+  opts:['Да, средняя скорость — это и есть скорость в каждый момент','Нет: поезд то разгонялся, то тормозил, то стоял — скорость менялась','Да, если поезд не останавливался'],ans:1,
+  why:['Средняя скорость лишь заменяет все разные скорости одним числом.',null,'Даже без остановок поезд разгоняется и тормозит.'],
+  hint:'Средняя оценка 8 не значит, что все оценки были восьмёрками.',
+  sol:'<p>Средняя скорость — это скорость, с которой поезд прошёл бы тот же путь за то же время, если бы ехал равномерно. На самом деле он ехал то быстрее (до 120 км/ч), то медленнее, то стоял.</p>'},
+ {id:'e4',lv:2,type:'num',q:'Камень упал с высоты 20 м за 2 с. Найди среднюю скорость падения.',f:[{l:'⟨v⟩ =',a:10,u:'м/с'}],
+  hint:'Путь — высота падения.',
+  sol:`<p>⟨v⟩ = ${F('20 м','2 с')} = <b>10 м/с</b>. В начале падения камень двигался медленнее, в конце — быстрее.</p>`},
+ {id:'e5',lv:2,type:'num',q:'Группа туристов прошла 4 км за 0,8 ч, затем 0,7 ч отдыхала. Оставшиеся 2 км группа прошла за 0,5 ч. Найди среднюю скорость.',f:[{l:'весь путь:',a:6,u:'км'},{l:'всё время:',a:2,u:'ч',traps:[{v:1.3,m:'Ты забыл время отдыха — оно тоже входит во всё время!'}]},{l:'⟨v⟩ =',a:3,u:'км/ч',traps:[{v:4.615,t:0.02,m:'Похоже, ты не учёл отдых. Всё время: 0,8 + 0,7 + 0,5.'}]}],
+  hint:'Всё время = время ходьбы + время отдыха.',
+  sol:`<p>s = 4 + 2 = <b>6 км</b>.</p><p>t = 0,8 + 0,7 + 0,5 = <b>2 ч</b>.</p><p>⟨v⟩ = ${F('6 км','2 ч')} = <b>3 км/ч</b>.</p>`},
+ {id:'e6',lv:2,type:'num',q:'Турист выехал из Минска в 12 ч 00 мин в Гродно. Путь — 270 км, средняя скорость — 60 км/ч. Во сколько он приедет?',f:[{l:'в',a:16,u:'ч'},{l:'',a:30,u:'мин'}],
+  hint:'Сначала найди время в пути: t = s : ⟨v⟩. Потом прибавь его к 12:00.',
+  sol:`<p>t = ${F('270 км','60 км/ч')} = 4,5 ч = 4 ч 30 мин.</p><p>12:00 + 4 ч 30 мин = <b>16 ч 30 мин</b>.</p>`},
+ {id:'e7',lv:3,type:'num',q:'Автомобиль ехал 1 ч со скоростью 90 км/ч, а затем 2 ч — со скоростью 60 км/ч. Найди весь путь и среднюю скорость.',f:[{l:'весь путь:',a:210,u:'км'},{l:'⟨v⟩ =',a:70,u:'км/ч',traps:[{v:75,m:'Это среднее арифметическое (90 + 60) : 2. Так нельзя! Раздели весь путь на всё время.'}]}],
+  hint:'Найди путь на каждом участке: s = v · t. Сложи пути, сложи времена и раздели.',
+  sol:`<p>s₁ = 90 · 1 = 90 км; s₂ = 60 · 2 = 120 км. Весь путь: <b>210 км</b>.</p><p>Всё время: 1 + 2 = 3 ч.</p><p>⟨v⟩ = ${F('210 км','3 ч')} = <b>70 км/ч</b>. Не 75! Медленно машина ехала дольше, поэтому средняя ближе к 60.</p>`},
+ {id:'e8',lv:3,type:'num',q:'По графику скорости шарика найди путь и среднюю скорость за 4 с.',fig:G({xm:4,xs:1,ym:5,ys:1,xl:'t, с',yl:'v, м/с',al:'График скорости шарика',ln:[{p:[[0,0],[2,4],[4,4]]}]}),f:[{l:'путь:',a:12,u:'м'},{l:'⟨v⟩ =',a:3,u:'м/с'}],
+  hint:'Раздели фигуру под графиком на треугольник (0–2 с) и прямоугольник (2–4 с).',
+  sol:`<p>Треугольник (разгон): s₁ = ${F('2 с · 4 м/с','2')} = 4 м.</p><p>Прямоугольник: s₂ = 2 с · 4 м/с = 8 м.</p><p>Путь: 4 + 8 = <b>12 м</b>. ⟨v⟩ = ${F('12 м','4 с')} = <b>3 м/с</b>.</p>`},
+ {id:'e9',lv:3,type:'num',q:'Велосипедист ехал до озера (6 км) со скоростью 12 км/ч, а обратно — со скоростью 6 км/ч. Найди время туда, время обратно и среднюю скорость на всём пути.',f:[{l:'туда:',a:0.5,u:'ч'},{l:'обратно:',a:1,u:'ч'},{l:'⟨v⟩ =',a:8,u:'км/ч',traps:[{v:9,m:'Это ловушка: (12 + 6) : 2 = 9. Нужно весь путь (12 км) разделить на всё время.'}]}],
+  hint:'Весь путь — туда и обратно: 6 + 6 = 12 км.',
+  sol:`<p>t₁ = 6 : 12 = <b>0,5 ч</b>; t₂ = 6 : 6 = <b>1 ч</b>.</p><p>Весь путь 12 км, всё время 1,5 ч.</p><p>⟨v⟩ = ${F('12 км','1,5 ч')} = <b>8 км/ч</b> (а не 9!).</p>`},
+ {id:'e10',lv:3,type:'num',q:'Турист приблизился к зданию Национальной библиотеки на 120 м за 2,0 мин. С какой средней скоростью «движется» здание относительно туриста?',f:[{l:'⟨v⟩ =',a:1,u:'м/с',traps:[{v:60,m:'60 — это в м/мин. А в м/с? Переведи минуты в секунды.'}]}],
+  hint:'Вспомни § 14: относительно туриста здание приближается так же быстро, как турист — к зданию. Переведи 2 мин в секунды.',
+  sol:`<p>Относительно туриста расстояние до здания сокращается на 120 м за 2 мин = 120 с. Значит, здание «едет» к туристу со скоростью ⟨v⟩ = ${F('120 м','120 с')} = <b>1 м/с</b>.</p><p>Направление — навстречу туристу. Это снова относительность движения!</p>`}
+ ]}
+];
+
+/* ---------- state ---------- */
+const KEY='phys7-p14-18-v1';
+let S={got:{},it:{}};
+const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.it)S=d}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const st=id=>S.it[id]||(S.it[id]={ok:false,tries:0,first:false,h:false,s:false,v:null});
+
+const ALL={}; const TASKS=[]; const PREPS=[];
+T.forEach((t,ti)=>{t.prep.forEach((p,i)=>{p.no='Разминка '+(ti+1)+'.'+(i+1);p.topic=t;ALL[p.id]=p;PREPS.push(p)});t.tasks.forEach((p,i)=>{p.no='Задача '+(ti+1)+'.'+(i+1);p.topic=t;ALL[p.id]=p;TASKS.push(p)})});
+
+const LV=['','базовый','средний','повышенный'];
+function itemHTML(it){
+  const v=st(it.id).v;
+  let body='';
+  if(it.type==='choice'||it.type==='multi'){
+    const tp=it.type==='choice'?'radio':'checkbox';
+    body=`<div class="opts${it.grid?' gopts':''}">${it.opts.map((o,i)=>`<label class="opt"><input type="${tp}" name="${it.id}" value="${i}" ${v&&v.includes(i)?'checked':''}><span>${o}</span></label>`).join('')}</div>`;
+  } else if(it.type==='num'){
+    body=`<div class="nf">${it.f.map((f,i)=>`<label>${f.l?`<span>${f.l}</span>`:''}<input id="${it.id}-${i}" inputmode="decimal" autocomplete="off" aria-label="${(f.l||'ответ')+' '+f.u}" value="${v&&v[i]!=null?String(v[i]).replace(/"/g,''):''}"><span>${f.u}</span></label>`).join('')}</div>`;
+  } else if(it.type==='sort'){
+    body=it.rows.map((r,i)=>`<div class="srow"><span>${r.l}</span><select id="${it.id}-${i}" aria-label="${r.l}"><option value="">— выбери —</option>${it.opts.map((o,j)=>`<option value="${j}" ${v&&v[i]===String(j)?'selected':''}>${o}</option>`).join('')}</select></div>`).join('');
+  }
+  const lvl=it.lv?`<span class="lvl l${it.lv}">${LV[it.lv]}</span>`:'';
+  return `<div class="task${st(it.id).ok?' solved':''}" id="${it.id}"><div class="tq"><span class="tn">${it.no}.</span>${lvl}${it.q}</div>${it.fig?fig(it.fig):''}${body}
+  <div class="tb"><button class="chk" data-a="chk">Проверить</button><button data-a="hint">Подсказка</button><button data-a="sol">Подробное решение</button></div>
+  <div class="fb${st(it.id).ok?' y':''}">${st(it.id).ok?'✓ Решено верно':''}</div><div class="hint" hidden><p><b>Подсказка.</b> ${it.hint}</p></div><div class="sol" hidden><p><b>Подробное решение</b></p>${it.sol}</div></div>`;
+}
+function cardHTML(c){const d=S.got[c.id];return `<article class="card" id="${c.id}"><h4>${c.h}</h4>${c.html}<button class="ok-btn${d?' done':''}" data-ok="${c.id}">${d?'✓ Понятно':'Понятно'}</button></article>`}
+
+function render(){
+  document.getElementById('topics').innerHTML=T.map((t,ti)=>`<section class="band topic" id="${t.id}"><div class="wrap">
+  <div class="thead"><span class="pnum">${t.num}</span><div><h2>${t.title}</h2><p>${t.lead}</p></div></div>
+  <h3 class="part">Объяснение <small>нажми «Понятно» под каждым блоком</small></h3>${t.theory.map(cardHTML).join('')}
+  <h3 class="part">Разбор примеров <small>прочитай внимательно — так решаются задачи</small></h3>${t.examples.map(cardHTML).join('')}
+  <h3 class="part">Разминка <small>реши, чтобы открыть задачи</small></h3>${t.prep.map(itemHTML).join('')}
+  <h3 class="part">Задачи темы <small>от простых к сложным</small></h3>
+  <div class="lock" id="lock-${t.id}"></div><div class="tasks" id="tasks-${t.id}" hidden><p class="open-note">Задачи открыты — вперёд!</p>${t.tasks.map(itemHTML).join('')}</div>
+  </div></section>`).join('');
+  plane(); gates(); progress();
+}
+
+function plane(){
+  const box=document.getElementById('plane'),rng=document.getElementById('tPlane'),out=document.getElementById('oPlane');
+  if(!box)return;
+  const draw=()=>{const t=+rng.value;box.innerHTML=G({xm:5,xs:1,ym:4500,ys:900,xl:'t, ч',yl:'s, км',al:'График пути самолёта',ln:[{p:[[0,0],[5,4500]]}],gd:t>0?[[t,900*t]]:[]});out.textContent=`t = ${fmt(t)} ч  →  s = ${fmt(900*t)} км`};
+  rng.addEventListener('input',draw);draw();
+}
+
+function gates(){
+  T.forEach(t=>{
+    const cards=[...t.theory,...t.examples];
+    const nRead=cards.filter(c=>!S.got[c.id]).length;
+    const nPrep=t.prep.filter(p=>!st(p.id).ok).length;
+    const lock=document.getElementById('lock-'+t.id),box=document.getElementById('tasks-'+t.id);
+    const open=!nRead&&!nPrep;
+    lock.hidden=open;box.hidden=!open;
+    if(!open)lock.innerHTML=`<h4>Задачи пока закрыты</h4><p style="margin:0 0 4px">Чтобы открыть ${t.tasks.length} задач этой темы:</p><ul>
+    <li class="${nRead?'':'dn'}">Нажми «Понятно» под каждым объяснением и разбором${nRead?` — осталось ${nRead}`:''}</li>
+    <li class="${nPrep?'':'dn'}">Правильно реши разминку${nPrep?` — осталось ${nPrep}`:''}</li></ul>`;
+  });
+}
+function progress(){
+  const a=TASKS.filter(p=>st(p.id).ok).length,b=PREPS.filter(p=>st(p.id).ok).length;
+  document.getElementById('pTxt').textContent=`Задачи: ${a} из ${TASKS.length}`;
+  document.getElementById('pPrep').textContent=`Разминка: ${b} из ${PREPS.length}`;
+  document.getElementById('pBar').style.width=(a/TASKS.length*100)+'%';
+}
+
+const num=s=>{s=String(s).trim().replace(/\s/g,'').replace(',','.');if(!/^[-+]?\d*\.?\d+$/.test(s))return NaN;return parseFloat(s)};
+const near=(x,a,t)=>Math.abs(x-a)<=(t!=null?t:Math.max(Math.abs(a)*0.01,0.001));
+const PRAISE=['Верно! Отлично.','Правильно! Так держать.','Верно! Ты разобрался.','Точно! Молодец.'];
+
+function check(it,el){
+  const s=st(it.id),fb=el.querySelector('.fb');let ok=false,msg='';
+  if(it.type==='choice'||it.type==='multi'){
+    const sel=[...el.querySelectorAll('input:checked')].map(i=>+i.value);
+    s.v=sel;
+    if(!sel.length){fb.className='fb n';fb.textContent='Сначала выбери ответ.';save();return}
+    if(it.type==='choice'){ok=sel[0]===it.ans;if(!ok)msg=(it.why&&it.why[sel[0]])||'Неверно. Подумай ещё раз — или открой подсказку.'}
+    else{const A=new Set(it.ans);const extra=sel.filter(i=>!A.has(i)).length,miss=it.ans.filter(i=>!sel.includes(i)).length;ok=!extra&&!miss;
+      if(!ok)msg='Пока не совсем. '+(extra?`Лишних отметок: ${extra}. `:'')+(miss?`Не отмечено верных: ${miss}.`:'')}
+  } else if(it.type==='num'){
+    const vals=it.f.map((f,i)=>document.getElementById(it.id+'-'+i).value);s.v=vals;
+    if(vals.some(v=>v.trim()==='')){fb.className='fb n';fb.textContent='Заполни все поля ответа.';save();return}
+    let all=true,bad=false;
+    it.f.forEach((f,i)=>{const inp=document.getElementById(it.id+'-'+i),x=num(vals[i]);
+      if(isNaN(x)){bad=true;all=false;inp.className='badf';return}
+      const g=near(x,f.a,f.t);inp.className=g?'good':'badf';if(!g){all=false;(f.traps||[]).forEach(tr=>{if(!msg&&near(x,tr.v,tr.t))msg=tr.m})}});
+    ok=all;if(!ok&&!msg)msg=bad?'Вводи только число, например 2,5 (без единиц — они уже подписаны).':'Неверно в полях, обведённых красным. Проверь единицы и вычисления.';
+  } else if(it.type==='sort'){
+    const vals=it.rows.map((r,i)=>document.getElementById(it.id+'-'+i).value);s.v=vals;
+    if(vals.some(v=>v==='')){fb.className='fb n';fb.textContent='Выбери ответ в каждой строке.';save();return}
+    let n=0;it.rows.forEach((r,i)=>{const sel=document.getElementById(it.id+'-'+i),g=+vals[i]===r.a;sel.className=g?'good':'badf';if(!g)n++});
+    ok=!n;if(!ok)msg=`Ошибок: ${n} (строки обведены красным). Попробуй ещё раз.`;
+  }
+  if(!s.ok)s.tries++;
+  if(ok){if(!s.ok&&s.tries===1&&!s.h&&!s.s)s.first=true;s.ok=true;el.classList.add('solved');fb.className='fb y';fb.textContent='✓ '+PRAISE[Math.floor(Math.random()*PRAISE.length)]+(s.first?' С первой попытки!':'')}
+  else{fb.className='fb n';fb.textContent='✗ '+msg}
+  save();gates();progress();
+}
+
+document.getElementById('topics').addEventListener('click',e=>{
+  const ok=e.target.closest('[data-ok]');
+  if(ok){S.got[ok.dataset.ok]=true;ok.classList.add('done');ok.textContent='✓ Понятно';save();gates();return}
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const el=b.closest('.task'),it=ALL[el.id],s=st(it.id);
+  if(b.dataset.a==='chk')check(it,el);
+  else{const box=el.querySelector(b.dataset.a==='hint'?'.hint':'.sol'),show=box.hidden;box.hidden=!show;
+    if(b.dataset.a==='hint'){b.textContent=show?'Скрыть подсказку':'Подсказка';if(show&&!s.ok)s.h=true}
+    else{b.textContent=show?'Скрыть решение':'Подробное решение';if(show&&!s.ok)s.s=true}
+    save()}
+});
+
+document.getElementById('finalBtn').addEventListener('click',()=>{
+  const ok=TASKS.filter(p=>st(p.id).ok),first=TASKS.filter(p=>st(p.id).first),sol=TASKS.filter(p=>st(p.id).s);
+  const pct=Math.round(ok.length/TASKS.length*100),fp=Math.round(first.length/TASKS.length*100);
+  let verdict;
+  if(pct>=90&&fp>=70)verdict='Отличная подготовка! Ты готов к контрольной. Перед ней ещё раз пробеги глазами шпаргалку ниже.';
+  else if(pct>=70)verdict='Хорошо, ты почти готов. Повтори темы со слабым результатом и перерешай задачи из списка ниже.';
+  else if(pct>=40)verdict='Половина пути пройдена. Реши оставшиеся задачи; если застрял — открой подсказку, а потом попробуй ещё раз.';
+  else verdict='Пока решено мало задач. Двигайся по порядку: объяснение → разбор → разминка → задачи. Ты справишься!';
+  const rows=T.map(t=>{const n=t.tasks.length,o=t.tasks.filter(p=>st(p.id).ok).length,f=t.tasks.filter(p=>st(p.id).first).length;return {t,n,o,f}});
+  const weak=rows.filter(r=>r.o<r.n||r.f<r.n*0.6);
+  const todo=TASKS.filter(p=>!st(p.id).ok||!st(p.id).first);
+  document.getElementById('res').innerHTML=`<div class="res-top"><div><b>${ok.length} из ${TASKS.length}</b>задач решено верно (${pct}%)</div><div><b>${first.length}</b>с первой попытки, без подсказок</div><div><b>${sol.length}</b>решено после просмотра решения</div></div>
+  ${rows.map(r=>`<div class="trow"><span>${r.t.num} ${r.t.title.split('.')[0]}</span><span class="tr"><i style="width:${r.o/r.n*100}%"></i></span><span>${r.o} из ${r.n}</span></div>`).join('')}
+  <div class="verdict">${verdict}</div>
+  ${weak.length?`<p><b style="color:#fff">Что повторить:</b></p><ul>${weak.map(r=>`<li>${r.t.num}: ${r.t.tip}</li>`).join('')}</ul>`:''}
+  ${todo.length?`<p class="todo"><b style="color:#fff">Перерешай эти задачи</b> (не решены или решены не с первой попытки): ${todo.map(p=>`<a href="#${p.id}">${p.no.replace('Задача ','')}</a>`).join(', ')}</p>`:'<p>Все задачи решены с первой попытки. Великолепно!</p>'}`;
+});
+
+let resetArm=false;
+document.getElementById('resetBtn').addEventListener('click',e=>{
+  if(!resetArm){resetArm=true;e.target.textContent='Точно стереть весь прогресс? Нажми ещё раз';setTimeout(()=>{resetArm=false;e.target.textContent='Начать заново'},4000);return}
+  S={got:{},it:{}};save();resetArm=false;e.target.textContent='Начать заново';document.getElementById('res').innerHTML='';render();
+});
+
+window.claude?.hot?.snapshot?.(()=>S);
+const start=d=>{if(d&&d.it)S=d;else load();render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
