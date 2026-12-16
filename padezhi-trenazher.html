@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Падежи — тренажёр</title>
+<style>
+:root{--bg:#f7f7f2;--card:#fff;--text:#1f2328;--muted:#5d6470;--line:#e6e4dc;--accent:#2f6fde;--ok:#1f9d55;--okbg:#e8f7ee;--bad:#d64545;--badbg:#fdeceb;--hl:#fff1a8;
+--I:#2f6fde;--R:#d97f00;--D:#14966b;--V:#d64545;--T:#7a4fd6;--P:#d0408a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:22px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px 160px}
+h1{font-size:42px;line-height:1.15;margin:28px 0 10px}
+h2{font-size:31px;line-height:1.2;margin:0 0 14px}
+h3{font-size:25px;line-height:1.25;margin:18px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:28px}
+li{margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 22px;margin:22px 0;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.big{font-size:60px;line-height:1.1;margin-bottom:8px}
+.lead{font-size:24px;color:var(--muted)}
+.small{font-size:18px;color:var(--muted)}
+.pill{display:inline-block;padding:1px 14px;border-radius:999px;color:#fff;font-weight:700;white-space:nowrap}
+.bI{background:var(--I)}.bR{background:var(--R)}.bD{background:var(--D)}.bV{background:var(--V)}.bT{background:var(--T)}.bP{background:var(--P)}
+.tI{color:var(--I)}.tR{color:var(--R)}.tD{color:var(--D)}.tV{color:var(--V)}.tT{color:var(--T)}.tP{color:var(--P)}
+.tA{color:var(--accent)}
+.sent{font-size:30px;line-height:1.55;margin:14px 0 18px;padding:16px 18px;background:#fbfbf7;border-radius:16px;border:1px solid var(--line)}
+.ex{font-size:26px;margin:8px 0}
+.tgt{background:var(--hl);border-bottom:4px solid #e0b400;padding:0 5px;border-radius:6px;font-weight:700}
+.tgt2{font-weight:700;border-bottom:4px solid currentColor}
+.gov{border-bottom:4px dotted var(--accent);color:var(--accent);font-weight:700}
+.blank{display:inline-block;min-width:80px;border-bottom:3px solid var(--text);text-align:center;color:var(--muted)}
+.prompt{font-size:24px;font-weight:700;margin-bottom:6px}
+.tlabel{font-size:17px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.hint{background:#eef4ff;border-radius:14px;padding:10px 14px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+button{font:inherit;-webkit-tap-highlight-color:transparent}
+.opt{min-height:66px;padding:10px 8px;border-radius:16px;border:2px solid var(--line);background:#fff;font-size:22px;cursor:pointer;color:var(--text);line-height:1.2;transition:border-color .15s}
+.opt small{display:block;font-size:17px;color:var(--muted);margin-top:3px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default;color:var(--text)}
+.opt.right{background:var(--okbg);border-color:var(--ok);opacity:1}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);opacity:1}
+.opt.dim{opacity:.4}
+.next,.go{display:block;width:100%;min-height:66px;margin-top:20px;border:0;border-radius:16px;background:var(--accent);color:#fff;font-size:24px;font-weight:700;cursor:pointer}
+.next:active,.go:active{transform:translateY(1px)}
+.row{display:flex;gap:10px;margin-top:6px}
+.inp{flex:1;min-width:0;font-size:28px;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--text)}
+.inp:focus{outline:none;border-color:var(--accent)}
+.inp.right{border-color:var(--ok);background:var(--okbg)}.inp.wrong{border-color:var(--bad);background:var(--badbg)}
+.check{border:0;border-radius:14px;background:var(--accent);color:#fff;font-size:22px;font-weight:700;padding:0 18px;cursor:pointer}
+.check:disabled{opacity:.5}
+.fb{margin-top:18px;padding:16px 18px;border-radius:16px}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb h4{margin:0 0 10px;font-size:27px}
+.fb p{margin-bottom:10px}
+.verdict{font-size:24px;font-weight:700}
+details summary{cursor:pointer;color:var(--accent);font-size:20px;margin-top:4px}
+details[open] summary{margin-bottom:10px}
+.trap{background:#fff6dc;border-left:6px solid #e0a800;padding:12px 14px;border-radius:12px;margin:12px 0}
+.wchip{display:inline-block;padding:3px 10px;margin:4px 2px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:27px;cursor:pointer;color:var(--text);line-height:1.3}
+.wchip:disabled{cursor:default}
+.wchip.right{background:var(--okbg);border-color:var(--ok)}.wchip.wrong{background:var(--badbg);border-color:var(--bad)}
+.wchip sub{font-size:15px;font-weight:700;margin-left:3px}
+.cheat{display:grid;gap:10px;margin:12px 0}
+.crow{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fcfcf9}
+.crow .pill{grid-row:span 2}
+.crow .cq{font-size:22px}
+.crow .cp{font-size:17px;color:var(--muted);grid-column:2}
+.cheatbtn{background:none;border:1px dashed var(--line);border-radius:12px;padding:6px 12px;font-size:18px;color:var(--muted);cursor:pointer;margin-bottom:8px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.tile{border-radius:16px;padding:12px 8px;text-align:center;border:2px solid var(--line);background:#fff}
+.tile .w{font-size:26px;font-weight:700}
+.tile .n{font-size:16px;color:var(--muted)}
+.step{display:flex;gap:14px;align-items:flex-start;margin:14px 0}
+.step .num{flex:none;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:24px;display:flex;align-items:center;justify-content:center}
+.lessonhead{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.lessonhead .big{margin:0}
+.fact{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:24px;margin:12px 0}
+.fact b{white-space:nowrap}
+.mnem{font-size:26px;line-height:1.4}
+.mnem b{font-size:32px}
+.reset{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:18px;cursor:pointer;margin-top:12px}
+.center{text-align:center}
+.strike{text-decoration:line-through;color:var(--bad)}
+@media(max-width:560px){
+ body{font-size:20px}
+ h1{font-size:33px}h2{font-size:26px}h3{font-size:22px}
+ .sent{font-size:25px;padding:14px}
+ .ex{font-size:22px}
+ .opts{grid-template-columns:repeat(2,1fr);gap:10px}
+ .opt{font-size:20px;min-height:62px}
+ .card{padding:20px 16px;border-radius:18px;margin:16px 0}
+ .tiles{grid-template-columns:repeat(2,1fr)}
+ .wchip{font-size:23px}
+ .fact{font-size:21px}
+ .inp{font-size:24px}
+ .mnem{font-size:22px}.mnem b{font-size:27px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Падежи: раз и навсегда 🚀</h1>
+<p class="lead">Читай сверху вниз. Сначала — коротко и с картинками. Потом — тренировка, которая никогда не кончается и сама находит, что нужно повторить.</p>
+
+<div class="card">
+  <div class="big">🎭</div>
+  <h2>Зачем вообще нужны падежи?</h2>
+  <p>Слово в предложении — как <b>актёр</b>. В разных сценах актёр надевает разные костюмы. А слово меняет свой «костюм» — <b>окончание</b>.</p>
+  <p>Смотри, одна и та же кошка в шести костюмах:</p>
+  <div class="tiles">
+    <div class="tile"><div class="w tI">кошка</div><div class="n">🐱 спит</div></div>
+    <div class="tile"><div class="w tR">кошки</div><div class="n">нет 🚫</div></div>
+    <div class="tile"><div class="w tD">кошке</div><div class="n">дать 🎁</div></div>
+    <div class="tile"><div class="w tV">кошку</div><div class="n">вижу 👀</div></div>
+    <div class="tile"><div class="w tT">кошкой</div><div class="n">доволен 😊</div></div>
+    <div class="tile"><div class="w tP">о кошке</div><div class="n">думаю 💭</div></div>
+  </div>
+  <p>Эти шесть «костюмов» и есть <b>шесть падежей</b>.</p>
+
+  <h3>Что умеют окончания</h3>
+  <p class="ex"><span class="tI"><b>Мама</b></span> дала <span class="tD"><b>дочке</b></span> <span class="tV"><b>куклу</b></span>.</p>
+  <p class="ex"><span class="tV"><b>Куклу</b></span> дала <span class="tD"><b>дочке</b></span> <span class="tI"><b>мама</b></span>.</p>
+  <p class="ex"><span class="tD"><b>Дочке</b></span> <span class="tI"><b>мама</b></span> дала <span class="tV"><b>куклу</b></span>.</p>
+  <p>Слова переставили, а смысл тот же! Окончания сами подсказывают: кто дал, кому дал и что дал.</p>
+  <p>А теперь без падежей:</p>
+  <p class="ex"><span class="strike">Мама дала дочка кукла.</span> 🤯</p>
+  <p>Кто кому что дал? Непонятно! Вот зачем нужны падежи — чтобы слова <b>дружили</b> между собой и всё было понятно.</p>
+
+  <h3>Что тебе даст знание падежей</h3>
+  <ul>
+    <li>✍️ Будешь <b>правильно писать окончания</b>: «на берёз<b>е</b>» или «на берёз<b>и</b>»? Без падежа не узнать!</li>
+    <li>🧩 Будешь легко делать <b>разбор слова</b> на русском.</li>
+    <li>🏆 На контрольной задание «определи падеж» станет <b>самым лёгким</b>.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="big">6️⃣</div>
+  <h2>Шесть падежей</h2>
+  <p>У каждого падежа есть <b>слово-помощник</b> и свои <b>вопросы</b>. Помощники выучить легко — их всего шесть:</p>
+  <p class="mnem center"><b class="tI">есть</b> · <b class="tR">нет</b> · <b class="tD">дать</b> · <b class="tV">вижу</b> · <b class="tT">доволен</b> · <b class="tP">думаю</b></p>
+  <div id="cheatStatic"></div>
+  <p>А порядок падежей запомнить помогает смешная фраза — первые буквы как у падежей:</p>
+  <p class="mnem"><b class="tI">И</b>ван <b class="tR">Р</b>одил <b class="tD">Д</b>евчонку, <b class="tV">В</b>елел <b class="tT">Т</b>ащить <b class="tP">П</b>елёнку.</p>
+</div>
+
+<div class="card">
+  <div class="big">🧭</div>
+  <h2>Как определить падеж: 3 шага</h2>
+  <p>Это самое главное. Запомни 3 шага — и падеж найдётся всегда.</p>
+  <div class="sent">Мы <span class="gov">подошли</span> к <span class="tgt">реке</span>.</div>
+  <div class="step"><div class="num">1</div><div><b>🔎 Найди главное слово</b> — то, от которого зависит наше слово. Обычно это действие.<br><span class="small">Подошли к реке. Главное слово — <span class="gov">подошли</span>.</span></div></div>
+  <div class="step"><div class="num">2</div><div><b>❓ Задай вопрос</b> от главного слова к нашему.<br><span class="small">Подошли — <b>к чему?</b> — к реке.</span></div></div>
+  <div class="step"><div class="num">3</div><div><b>🔑 Подставь помощника</b> с таким же вопросом.<br><span class="small"><b>Дать</b> кому? <b>чему?</b> — подходит! Значит, падеж <span class="pill bD">Дательный</span>.</span></div></div>
+  <div class="trap">⚠️ <b>Главная ошибка:</b> задавать вопрос не от главного слова, а «просто так». Всегда сначала ищи, <b>от какого слова</b> идёт вопрос.</div>
+  <p class="small">Предлог (к, в, на, о…) ставим перед вопросом: подошли <b>к</b> чему? думаю <b>о</b> ком?</p>
+</div>
+
+<div class="card" id="startCard">
+  <div class="big">🏁</div>
+  <h2>Тренировка</h2>
+  <p>Как это устроено:</p>
+  <ul>
+    <li>Сначала — очень лёгкие задания, по одному падежу.</li>
+    <li>Потом разберём <b>все ловушки</b>, которые бывают на контрольных.</li>
+    <li>Дальше задания идут бесконечно. На каждое — <b>одна попытка</b>.</li>
+    <li>Баллов нет. Ошибся — не страшно: тренажёр запомнит и даст это ещё раз.</li>
+  </ul>
+  <button class="go" id="startBtn">Начинаем тренировку ↓</button>
+  <div class="center"><button class="reset" id="resetBtn" style="display:none">Начать всё с самого начала</button></div>
+</div>
+
+<div id="feed"></div>
+</div>
+
+<script>
+"use strict";
+/* ================= ДАННЫЕ ================= */
+const ORDER=['I','R','D','V','T','P'];
+const CASES={
+ I:{name:'Именительный',helper:'есть',q:'кто? что?',preps:'не бывает с предлогом'},
+ R:{name:'Родительный',helper:'нет',q:'кого? чего?',preps:'у, без, из, до, от, для, около, после, вокруг, с (откуда?)'},
+ D:{name:'Дательный',helper:'дать',q:'кому? чему?',preps:'к, по'},
+ V:{name:'Винительный',helper:'вижу',q:'кого? что?',preps:'в, на, за, под (куда?), про, через'},
+ T:{name:'Творительный',helper:'доволен',q:'кем? чем?',preps:'с (с кем? с чем?), над, под, за, перед, между'},
+ P:{name:'Предложный',helper:'думаю',q:'о ком? о чём?',preps:'о, об, при, в, на (где?)'}
+};
+const MAMA={I:'мама',R:'мамы',D:'маме',V:'маму',T:'мамой',P:'маме'};
+const MAMA_TO={'мама':'I','мамы':'R','маму':'V','мамой':'T'};
+const CAT={I:'кошка',R:'кошки',D:'кошке',V:'кошку',T:'кошкой',P:'о кошке'};
+
+const LESSON={
+ I:{emoji:'🙋',story:'Это падеж-«начальник». Так слово записано в словаре. И так стоит <b>главный герой</b> предложения — тот, о ком рассказывают.',pic:'🐱 <b>Кошка</b> спит. Кто спит? — кошка.',ex:['[Кошка] спит на диване.','[Солнце] светит ярко.','Во дворе играют [дети].'],tip:'У Именительного <b>никогда не бывает предлога</b>. Видишь предлог — это точно не он!'},
+ R:{emoji:'🚫',story:'Падеж «нет». Нужен, когда чего-то <b>нет</b>, чего-то <b>много</b>, когда что-то <b>чьё-то</b> (хвост лисы) или <b>откуда-то</b> (из дома).',pic:'🥛❌ Нет <b>молока</b>. Нет чего? — молока.',ex:['Нет [молока].','Хвост [лисы] пушистый.','Я вышел из [дома].'],tip:'Предлоги-подсказки: <b>у, без, из, до, от, для, около, после, вокруг</b>.'},
+ D:{emoji:'🎁',story:'Падеж «подарка». Показывает, <b>кому</b> что-то дают, и <b>к чему</b> идут или едут.',pic:'🎁➡️👦 Дал <b>другу</b> мяч. Дал кому? — другу.',ex:['Я дал [другу] мяч.','Мы подошли к [реке].','Лодка плывёт по [морю].'],tip:'Предлоги-подсказки: <b>к, по</b>. Предлог <b>к</b> — это почти всегда Дательный!'},
+ V:{emoji:'👀',story:'Падеж «вижу». Показывает, <b>что видим</b> и <b>что делаем</b> с предметом: читаем книгу, ловим рыбу. А ещё — <b>куда</b> идём.',pic:'👀🏠 Вижу <b>дом</b>. Вижу что? — дом.',ex:['Я вижу [дом].','Девочка читает [книгу].','Мы пошли в [лес].'],tip:'Предлоги: <b>в, на, за, под</b> (когда вопрос <b>куда?</b>), <b>про, через</b>.'},
+ T:{emoji:'✏️',story:'Падеж-«инструмент». Показывает, <b>чем</b> делаем (пишу ручкой) и <b>с кем</b> вместе (гуляю с собакой).',pic:'✏️ Пишу <b>ручкой</b>. Пишу чем? — ручкой.',ex:['Я пишу [ручкой].','Мы гуляли с [собакой].','Птица летит над [лесом].'],tip:'Окончания часто звучат как <b>-ой, -ей, -ом, -ем, -ами</b>: ручкой, мамой, лесом. Предлоги: <b>с, над, под, за, перед, между</b>.'},
+ P:{emoji:'💭',story:'Падеж «мыслей и мест». О ком <b>думаем</b> и говорим, и <b>где</b> что-то находится.',pic:'💭 Думаю о <b>маме</b>. Думаю о ком? — о маме.',ex:['Я думаю о [маме].','Кошка спит на [диване].','Рыба живёт в [реке].'],tip:'У Предложного <b>всегда есть предлог</b> (о, об, в, на, при) — потому он так и называется: пред-лог!'}
+};
+
+const TRAP_ORDER=['subject','IV','RV','prepVP','ending','prepS','prepZa','plural'];
+const TRAPS={
+ subject:{name:'Ловушка «главный герой»',
+  body:`<p>Слово, о котором рассказывается (кто? что? делает), всегда стоит в <span class="pill bI">Именительном</span>. И у него <b>никогда нет предлога</b>.</p>
+  <p class="ex">[Кошка] спит. — <span class="small">кто спит? → Именительный</span></p>
+  <p>Но будь внимателен: главный герой может стоять <b>в конце</b> предложения!</p>
+  <p class="ex">Во дворе играют [дети]. — <span class="small">кто играет? дети → Именительный</span></p>
+  <p>А первое слово — не всегда главный герой:</p>
+  <p class="ex">[Книгу] читает девочка. — <span class="small">читает что? книгу → Винительный</span></p>
+  <p class="ex">У [кошки] есть котята. — <span class="small">есть предлог «у» → не Именительный!</span></p>`,
+  short:'Главный герой предложения — всегда Именительный и всегда без предлога. Он может стоять и в конце, а первое слово — не обязательно главный герой.'},
+ IV:{name:'Ловушка «что?»',
+  body:`<p>На вопрос <b>ЧТО?</b> отвечают два падежа: <span class="pill bI">Именительный</span> и <span class="pill bV">Винительный</span>. Как различить?</p>
+  <p><b>Способ 1.</b> Подставь помощника: <b>есть</b> что? или <b>вижу</b> что?</p>
+  <p><b>Способ 2 (самый надёжный).</b> Замени слово на <b>мама</b>:</p>
+  <p class="ex">[Мяч] лежит под столом. → <b>Мама</b> лежит. → <span class="pill bI">И</span></p>
+  <p class="ex">Я купил [мяч]. → Я купил <b>маму</b> 😄 → <span class="pill bV">В</span></p>`,
+  short:'На «что?» отвечают Именительный и Винительный. Замени слово на «мама»: получилось «мама» — Именительный, «маму» — Винительный.'},
+ RV:{name:'Ловушка «кого?»',
+  body:`<p>На вопрос <b>КОГО?</b> отвечают два падежа: <span class="pill bR">Родительный</span> и <span class="pill bV">Винительный</span>.</p>
+  <p>Подставь помощника: <b>нет</b> кого? или <b>вижу</b> кого? Или замени на <b>мама</b>:</p>
+  <p class="ex">У [кота] длинные усы. → У <b>мамы</b> → <span class="pill bR">Р</span></p>
+  <p class="ex">Охотник заметил [волка]. → заметил <b>маму</b> → <span class="pill bV">В</span></p>
+  <p class="small">«Волка» и «кота» звучат одинаково в обоих падежах — поэтому мама-проверка так помогает!</p>`,
+  short:'На «кого?» отвечают Родительный и Винительный. Замени на «мама»: «мамы» — Родительный, «маму» — Винительный.'},
+ prepVP:{name:'Ловушка «в» и «на»',
+  body:`<p>Предлоги <b>В</b> и <b>НА</b> бывают с двумя падежами. Спроси: <b>куда?</b> или <b>где?</b></p>
+  <p class="ex">Поехали на [дачу] — <b>куда?</b> → <span class="pill bV">Винительный</span></p>
+  <p class="ex">Отдыхали на [даче] — <b>где?</b> → <span class="pill bP">Предложный</span></p>
+  <p class="ex">Мяч упал в [воду] — куда? → <span class="pill bV">В</span> &nbsp; Утка плавает в [воде] — где? → <span class="pill bP">П</span></p>`,
+  short:'С предлогами «в» и «на»: куда? — Винительный (в лес), где? — Предложный (в лесу).'},
+ ending:{name:'Ловушка «одинаковые окончания»',
+  body:`<p>Не смотри только на окончание — оно может обмануть! Одинаковые окончания бывают в разных падежах:</p>
+  <p class="ex">к [сестре] — <span class="pill bD">Д</span> &nbsp; о [сестре] — <span class="pill bP">П</span></p>
+  <p class="ex">нет [тетради] — <span class="pill bR">Р</span> &nbsp; к [тетради] — <span class="pill bD">Д</span> &nbsp; о [тетради] — <span class="pill bP">П</span></p>
+  <p>Решают только <b>вопрос</b> и <b>предлог</b>. Предлог <b>к</b> → Дательный. Предлоги <b>о, в, на, при</b> → Предложный.</p>`,
+  short:'Одинаковое окончание бывает в разных падежах. Решают вопрос и предлог: «к сестре» — Дательный, «о сестре» — Предложный.'},
+ prepS:{name:'Ловушка «предлог С»',
+  body:`<p>Предлог <b>С</b> бывает с двумя падежами:</p>
+  <p class="ex">Упало с [ветки] — <b>откуда? с чего?</b> → <span class="pill bR">Родительный</span></p>
+  <p class="ex">Чай с [лимоном], гуляю с [другом] — <b>с чем? с кем?</b> → <span class="pill bT">Творительный</span></p>
+  <p>Мама-проверка: «с мамы» — Родительный, «с мамой» — Творительный.</p>`,
+  short:'Предлог «с»: откуда? (с ветки) — Родительный; с кем? с чем? (с другом) — Творительный.'},
+ prepZa:{name:'Ловушка «за» и «под»',
+  body:`<p>Предлоги <b>ЗА</b> и <b>ПОД</b> тоже бывают с двумя падежами. Снова спроси: <b>куда?</b> или <b>где?</b></p>
+  <p class="ex">Солнце спряталось за [тучу] — куда? за что? → <span class="pill bV">Винительный</span></p>
+  <p class="ex">Кот сидит за [шкафом] — где? за чем? → <span class="pill bT">Творительный</span></p>`,
+  short:'С «за» и «под»: куда? (за шкаф) — Винительный; где? (за шкафом) — Творительный.'},
+ plural:{name:'Ловушка «много предметов»',
+  body:`<p>Когда предметов много, окончания совсем другие: ябл<b>ок</b>, гост<b>ям</b>, деревь<b>ями</b>, о книг<b>ах</b>. Не пугайся!</p>
+  <p>Способ тот же: <b>главное слово → вопрос → помощник</b>.</p>
+  <p class="ex">В лесу нет [волков]. — нет кого? → <span class="pill bR">Р</span></p>
+  <p class="ex">Я рад [гостям]. — рад кому? → <span class="pill bD">Д</span></p>
+  <p>Мама-проверка тоже работает: замени на «мама» (одна мама): нет <b>мамы</b> → Родительный.</p>`,
+  short:'Во множественном числе окончания другие, но способ тот же: вопрос от главного слова и помощник. Для мама-проверки бери одну маму.'}
+};
+const CONF={IV:['I','V'],RV:['R','V'],prepVP:['V','P'],ending:['D','P'],prepS:['R','T'],prepZa:['V','T']};
+
+/* падеж|уровень|ловушки|вопрос|предложение  ({главное слово}, [наше слово]) */
+const RAW_ITEMS=[
+'I|1||кто?|[Кошка] спит на диване.','I|1||что?|[Солнце] светит ярко.','I|1||кто?|[Мальчик] читает книгу.','I|1||что?|[Снег] лежит на крыше.','I|1||кто?|[Папа] чинит велосипед.',
+'I|2|subject|что?|На столе стоит [ваза].','I|2|plural subject|кто?|Во дворе играют [дети].','I|2|plural|кто?|Утром запели [птицы].','I|2|plural|что?|В небе плывут [облака].','I|2||что?|[Ветер] качает деревья.','I|2||кто?|[Ёжик] нашёл гриб.',
+'I|3|subject|кто?|У Маши есть [собака].','I|3|IV|что?|[Озеро] замёрзло.','I|3|IV|что?|[Мяч] лежит под столом.','I|3|IV subject|что?|Под крышей висит [фонарь].','I|3|subject|кто?|Книгу читает [девочка].',
+'R|1||чего?|{Нет} [молока].','R|1||у кого?|У [бабушки] {живёт} кот.','R|1||из чего?|Я {вышел} из [дома].','R|1||для кого?|Я {купил} подарок для [мамы].','R|1||без чего?|Я {пришёл} без [зонта].',
+'R|2||до чего?|Мы {гуляли} до [вечера].','R|2|plural|чего?|В вазе {много} [яблок].','R|2||чего?|Дай мне {стакан} [воды].','R|2||около чего?|Кот {сидит} около [печки].','R|2||после чего?|Мы {вернулись} после [урока].','R|2||от кого?|Письмо {пришло} от [друга].','R|2||кого?|{Хвост} [лисы] пушистый.','R|2|plural|кого?|В лесу {нет} [волков].','R|2||у кого?|Я {был} у [сестры].','R|2||из чего?|Мы {вышли} из [леса].',
+'R|3|RV|кого?|Малыш {боится} [собаки].','R|3|RV|у кого?|У [кота] длинные {усы}.','R|3|prepS|с чего?|Яблоко {упало} с [ветки].','R|3|prepS|с чего?|Мальчик {вернулся} с [прогулки].','R|3|ending|чего?|{Нет} [тетради].','R|3|ending|около чего?|Около [площади] {растут} липы.','R|3|subject|у кого?|У [кошки] {есть} котята.',
+'D|1||кому?|Я {дал} [другу] мяч.','D|1||к чему?|Мы {подошли} к [реке].','D|1||кому?|Мама {помогает} [папе].','D|1||по чему?|Лодка {плывёт} по [морю].','D|1||кому?|Внук {позвонил} [бабушке].',
+'D|2|plural|кому?|Я {рад} [гостям].','D|2||к чему?|Дети {бегут} к [дому].','D|2||по чему?|Мы {гуляли} по [парку].','D|2|plural|кому?|Учитель {объяснил} [ученикам] задачу.','D|2|plural|по чему?|Белка {прыгает} по [веткам].','D|2||кому?|Я {пишу} письмо [дедушке].','D|2||кому?|Собака {радуется} [хозяину].',
+'D|3|ending|кому?|{Подари} [сестре] цветы.','D|3|ending|к кому?|Я {иду} к [сестре].','D|3|ending|к чему?|Мальчик {подошёл} к [площади].','D|3|ending|к чему?|Мяч {подкатился} к [двери].',
+'V|1||что?|Я {вижу} [дом].','V|1||что?|Мама {мыла} [раму].','V|1||что?|Девочка {читает} [книгу].','V|1||что?|Папа {поймал} [рыбу].','V|1||кого?|Кот {увидел} [мышку].',
+'V|2||что?|Я {люблю} [зиму].','V|2|prepVP|во что?|Мы {пошли} в [лес].','V|2|prepVP|на что?|Брат {положил} книгу на [стол].','V|2||про кого?|Мы {рассказали} про [кота].','V|2||через что?|Мальчик {перешёл} через [дорогу].',
+'V|3|RV|кого?|Охотник {заметил} [волка].','V|3|RV|кого?|Дети {слепили} [снеговика].','V|3|IV|что?|Я {нарисовал} [солнце].','V|3|IV|что?|Бабушка {вяжет} [шарф].','V|3|IV|что?|Мы {увидели} [озеро].','V|3|IV|что?|Я {купил} [мяч].','V|3|RV plural|кого?|Мы {встретили} [друзей].','V|3|IV plural|что?|Ветер {сорвал} [листья].','V|3|prepVP|на что?|Мы {поехали} на [дачу].','V|3|prepVP|во что?|Мяч {упал} в [воду].','V|3|prepZa|за что?|Солнце {спряталось} за [тучу].','V|3|prepZa|под что?|Мяч {закатился} под [диван].','V|3|RV|кого?|Собака {догнала} [кота].','V|3|RV|кого?|Мы {видели} [лису].','V|3|subject|что?|[Книгу] {читает} девочка.',
+'T|1||чем?|Я {пишу} [ручкой].','T|1||с кем?|Мы {гуляли} с [собакой].','T|1||кем?|Папа {доволен} [сыном].','T|1||над чем?|Птица {летит} над [лесом].','T|1||под чем?|Кот {спит} под [столом].',
+'T|2||чем?|Я {ем} суп [ложкой].','T|2||кем?|Мама {стала} [врачом].','T|2||перед чем?|Машина {стоит} перед [домом].','T|2||чем?|Брат {занимается} [спортом].','T|2|plural|между чем?|Дом {стоит} между [деревьями].','T|2|plural|чем?|{Пахнет} [пирогами].','T|2||чем?|Мы {любуемся} [закатом].','T|2||чем?|Поле {покрыто} [снегом].',
+'T|3|prepS|с чем?|Я {пью} чай с [лимоном].','T|3|prepS|с кем?|Я {дружу} с [Колей].','T|3|prepZa|за чем?|Кот {сидит} за [шкафом].','T|3|prepZa|за чем?|Мальчик {спрятался} за [деревом].','T|3|prepZa|под чем?|Мяч {лежит} под [диваном].',
+'P|1||о ком?|Я {думаю} о [маме].','P|1||на чём?|Кошка {спит} на [диване].','P|1||в чём?|Рыба {живёт} в [реке].','P|1||о чём?|Мы {говорили} о [погоде].','P|1||на чём?|Книга {лежит} на [полке].',
+'P|2|prepVP|в чём?|Дети {учатся} в [школе].','P|2||о чём?|Он {рассказал} об [отпуске].','P|2|plural|на чём?|Птицы {сидят} на [ветках].','P|2|plural|на чём?|Мы {катались} на [лыжах].','P|2||о чём?|Я {мечтаю} о [велосипеде].','P|2||в чём?|Я {был} в [зоопарке].','P|2|plural|о чём?|Мы {спорили} о [книгах].','P|2|plural|на чём?|Лодка {качается} на [волнах].',
+'P|3|ending|о ком?|Сестра {рассказала} о [подруге].','P|3|ending|о ком?|Я {вспомнил} о [сестре].','P|3|ending prepVP|на чём?|Мы {гуляли} на [площади].','P|3|prepVP|на чём?|Мы {отдыхали} на [даче].','P|3|prepVP|в чём?|Утка {плавает} в [воде].','P|3|ending|в чём?|Цветы {растут} в [саду].','P|3|subject|на чём?|На [крыше] {сидит} голубь.'
+];
+/* падеж|предложение с ___|начальная форма|ответы через / */
+const RAW_FORMS=[
+'R|Нет ___.|кошка|кошки','R|Я вышел из ___.|дом|дома','R|Подарок для ___.|мама|мамы','R|У ___ болит лапа.|собака|собаки','R|Мы гуляли до ___.|вечер|вечера','R|Хвост ___.|лиса|лисы','R|Без ___ холодно.|шапка|шапки',
+'D|Я иду к ___.|бабушка|бабушке','D|Мяч катится по ___.|дорога|дороге','D|Дай корм ___.|кот|коту','D|Мы подошли к ___.|река|реке','D|Скажи спасибо ___.|папа|папе',
+'V|Я вижу ___.|кошка|кошку','V|Мама купила ___.|рыба|рыбу','V|Мы пошли в ___.|школа|школу','V|Мальчик поймал ___.|мяч|мяч','V|Я люблю ___.|зима|зиму','V|Кот увидел ___.|мышка|мышку',
+'T|Я рисую ___.|карандаш|карандашом','T|Мы гуляли с ___.|собака|собакой','T|Папа гордится ___.|сын|сыном','T|Птица летит над ___.|река|рекой','T|Я ем суп ___.|ложка|ложкой',
+'P|Я думаю о ___.|мама|маме','P|Кошка спит на ___.|диван|диване','P|Рыба живёт в ___.|река|реке','P|Мы говорили о ___.|погода|погоде','P|Книга лежит на ___.|полка|полке',
+'I|В лесу живёт ___.|ёж|ёж'
+];
+const RAW_PICK=[
+'Мальчик:I подарил маме:D цветы:V.','Папа:I приехал с работы:R на машине:P.','Птица:I вьёт гнездо:V на дереве:P.','Девочка:I пишет письмо:V подруге:D ручкой:T.',
+'У бабушки:R живёт кот:I с пушистым хвостом:T.','Дети:I катались на санках:P с горки:R.','Мама:I рассказала сыну:D о море:P.','Кошка:I спряталась под столом:T от собаки:R.',
+'Ученики:I подошли к доске:D с мелом:T.','Ёжик:I нёс грибы:V на спине:P.','Без шапки:R мальчик:I замёрз на ветру:P.','Брат:I помог сестре:D решить задачу:V.',
+'Солнце:I осветило поляну:V лучами:T.','Внук:I пишет письмо:V дедушке:D о школе:P.','Летом мы гуляли в лесу:P с папой:T.','Около дома:R растёт берёза:I.','Кот:I смотрит на птичку:V из окна:R.'
+];
+const RAW_PREPS={R:['без','у','из','до','от','для','около','после','вокруг'],D:['к'],V:['про','через'],T:['над','перед','между'],P:['о','об','при']};
+const PREPSET=new Set(['в','во','на','о','об','у','из','до','от','для','без','около','после','с','со','к','ко','по','про','через','за','под','над','перед','между','при','вокруг']);
+
+/* ================= УТИЛИТЫ ================= */
+const $=s=>document.querySelector(s);
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+const rnd=n=>Math.floor(Math.random()*n);
+const pick=a=>a[rnd(a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function wpick(arr,wf){let t=0;const ws=arr.map(x=>{const w=wf(x);t+=w;return w});let r=Math.random()*t;for(let i=0;i<arr.length;i++){r-=ws[i];if(r<=0)return arr[i]}return arr[arr.length-1]}
+const norm=s=>String(s).toLowerCase().replace(/ё/g,'е').replace(/[.,!?;:«»"'()]/g,'').replace(/\s+/g,' ').trim();
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const pill=c=>`<span class="pill b${c}">${CASES[c].name}</span>`;
+const PRAISE=['Верно! 🎉','Точно! 👍','Молодец! ⭐','Так держать! 💪','Отлично! 🌟','В яблочко! 🎯'];
+const OOPS=['Не совсем. Смотри, как надо 👇','Почти! Давай разберём 👇','Ничего страшного, разберёмся 👇'];
+
+/* ================= РАЗБОР ДАННЫХ ================= */
+const ITEMS=RAW_ITEMS.map((r,i)=>{const [c,l,tags,q,s]=r.split('|');const tgt=s.match(/\[([^\]]+)\]/)[1];const g=s.match(/\{([^}]+)\}/);const pm=s.match(/(\S+)\s+\[/);const pw=pm?pm[1].toLowerCase():'';return {id:'i'+i,c,lvl:+l,tags:tags?tags.split(' '):[],q,s,tgt,gov:g?g[1]:'',prep:PREPSET.has(pw)?pw:''}});
+const FORMS=RAW_FORMS.map((r,i)=>{const [c,t,base,ans]=r.split('|');return {id:'f'+i,c,t,base,ans:ans.split('/').map(norm)}});
+const PICKS=RAW_PICK.map((s,i)=>({id:'p'+i,tokens:s.split(' ').map(w=>{const m=w.match(/^(.+?)(?::([IRDVTP]))?([.,!?]*)$/);return {w:m[1],c:m[2]||'',p:m[3]}})}));
+
+const CANDS=[];
+ITEMS.forEach(it=>{['caseChoice','typeCase','questionChoice','mama'].forEach(k=>CANDS.push({kind:k,it,key:it.id,c:it.c,tags:it.tags,lvl:it.lvl,skills:[it.c,...it.tags]}))});
+FORMS.forEach(f=>CANDS.push({kind:'formType',f,key:f.id,c:f.c,tags:[],lvl:1,skills:[f.c,'form']}));
+PICKS.forEach(p=>{const cs=[...new Set(p.tokens.filter(t=>t.c).map(t=>t.c))];cs.forEach(c=>CANDS.push({kind:'pickWord',p,key:p.id,c,tags:[],lvl:2,skills:[c]}))});
+for(const c in RAW_PREPS)RAW_PREPS[c].forEach(w=>CANDS.push({kind:'prepChoice',prep:w,key:'pr'+w,c,tags:[],lvl:1,skills:[c,'prep']}));
+const KW={caseChoice:4,typeCase:2,questionChoice:1.2,mama:1.5,formType:2.2,pickWord:1.6,prepChoice:1};
+
+/* ================= СОСТОЯНИЕ ================= */
+const KEY='padezhi_trainer_v1';
+let S={w:{},lite:false,traps:0};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.w)S=x}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const W=k=>S.w[k]!=null?S.w[k]:(TRAPS[k]?1.5:1);
+const unlocked=t=>TRAP_ORDER.indexOf(t)>-1&&TRAP_ORDER.indexOf(t)<S.traps;
+const allowed=c=>c.tags.every(unlocked);
+let plan=[],taskNo=0,mixedCount=0,recent=[],review=[],forced=[];
+const feed=$('#feed');
+
+/* ================= ПРЕДЛОЖЕНИЯ ================= */
+function sentHTML(it,mode){
+ let s=it.s.replace(/\{([^}]+)\}/g,(m,a)=>(mode==='hint'||mode==='ans')?`<span class="gov">${a}</span>`:a);
+ return s.replace(/\[([^\]]+)\]/g,(m,a)=>mode==='blank'?'<span class="blank">?</span>':mode==='ans'?`<span class="tgt2 t${it.c}">${a}</span>`:`<span class="tgt">${a}</span>`);
+}
+function exHTML(s,c){return s.replace(/\[([^\]]+)\]/g,(m,a)=>c?`<span class="tgt2 t${c}">${a}</span>`:`<span class="tgt">${a}</span>`)}
+function mamaSentence(it,form){
+ const m=form||MAMA[it.c];
+ let s=it.s.replace(/\{([^}]+)\}/g,'$1').replace(/(^|\s)об\s+\[/,'$1о [').replace(/(^|\s)Об\s+\[/,'$1О [').replace(/(^|\s)во\s+\[/,'$1в [').replace(/(^|\s)ко\s+\[/,'$1к [').replace(/(^|\s)со\s+\[/,'$1с [');
+ const atStart=/^\[/.test(s);
+ s=s.replace(/\[[^\]]+\]/,`<b>${atStart?cap(m):m}</b>`);
+ return s.replace(/[.!?]$/,'');
+}
+function mamaBlank(it){
+ let s=it.s.replace(/\{([^}]+)\}/g,'$1').replace(/(^|\s)об\s+\[/,'$1о [').replace(/(^|\s)Об\s+\[/,'$1О [').replace(/(^|\s)во\s+\[/,'$1в [');
+ return s.replace(/\[[^\]]+\]/,'<span class="blank">?</span>');
+}
+
+/* ================= ОБЪЯСНЕНИЯ ================= */
+function helperLine(c){return `<p>🔑 Помощник: <b>${CASES[c].helper}</b> ${CASES[c].q}</p>`}
+function verdict(c){return `<p class="verdict">Это ${pill(c)} падеж.</p>`}
+function explainItem(it){
+ let h='';
+ if(!it.gov){h+=`<p>🔎 «${it.tgt}» — главный герой предложения: о нём рассказывают. Предлога нет.</p><p>❓ Вопрос: <b>${it.q}</b> — ${it.tgt.toLowerCase()}</p>`}
+ else{const g=it.gov.toLowerCase();h+=`<p>🔎 Главное слово: <span class="gov">${g}</span></p><p>❓ ${g} — <b>${it.q}</b> — ${it.prep?it.prep+' ':''}${it.tgt}</p>`}
+ h+=helperLine(it.c);
+ h+=`<p>🧪 Мама-проверка: «${mamaSentence(it)}»</p>`;
+ if(it.c==='D'||it.c==='P')h+=`<p class="small">«Маме» бывает в двух падежах. С предлогами <b>о, об, в, на, при</b> — Предложный. Без предлога или с <b>к, по</b> — Дательный.</p>`;
+ return h+verdict(it.c);
+}
+function trapNotes(tags,chosen,right){
+ const set=new Set(tags.filter(t=>TRAPS[t]));
+ if(chosen&&right&&chosen!==right)for(const t in CONF){if(CONF[t].includes(chosen)&&CONF[t].includes(right)&&unlocked(t))set.add(t)}
+ return [...set].map(t=>`<div class="trap">⚠️ <b>${TRAPS[t].name}.</b> ${TRAPS[t].short}</div>`).join('');
+}
+function explain(cand,chosen){
+ const c=cand.c;let full='',short=verdict(c);
+ if(cand.kind==='caseChoice'||cand.kind==='typeCase'){full=`<div class="sent">${sentHTML(cand.it,'ans')}</div>`+explainItem(cand.it)+trapNotes(cand.tags,chosen,c)}
+ else if(cand.kind==='questionChoice'){short=`<p>Вопрос: <b>${cand.it.q}</b></p>`+short;full=`<p>Правильный вопрос: <b>${CASES[c].q}</b></p>`+explainItem(cand.it)+(cand.it.prep?`<p class="small">Предлог «${cand.it.prep}» ставим перед вопросом: <b>${cand.it.q}</b></p>`:'')+trapNotes(cand.tags,chosen,c)}
+ else if(cand.kind==='mama'){short=`<p>«${mamaSentence(cand.it)}»</p>`+short;full=`<p>Правильно: «${mamaSentence(cand.it)}»</p>`+explainItem(cand.it)+trapNotes(cand.tags,chosen,c)}
+ else if(cand.kind==='formType'){const f=cand.f;const sent=f.t.replace('___',`<b>${f.ans[0]}</b>`);short=`<p>${sent}</p>`+short;
+  full=`<p>Правильно: <b>${sent}</b></p><p>Это ${pill(c)} падеж.</p>`+helperLine(c)+(f.ans[0]===norm(f.base)?'<p class="small">Здесь слово не изменилось — так бывает: «вижу мяч», «есть мяч». Поэтому и нужна мама-проверка!</p>':`<p class="small">Как подобрать форму: задай вопрос от главного слова, а потом скажи слово так, чтобы звучало естественно.</p>`)}
+ else if(cand.kind==='pickWord'){const ws=cand.p.tokens.filter(t=>t.c===c).map(t=>'«'+t.w+'»').join(', ');
+  short=`<p>Ответ: ${ws}</p>`;full=`<p>В падеже ${pill(c)}: <b>${ws}</b></p>`+helperLine(c)+`<p class="small">Посмотри: над каждым словом теперь написана первая буква его падежа.</p>`}
+ else if(cand.kind==='prepChoice'){short=`<p>«${cand.prep}» → ${pill(c)}</p>`;full=`<p>Предлог «<b>${cand.prep}</b>» дружит только с падежом ${pill(c)}.</p><p>Все его предлоги-подсказки: <b>${CASES[c].preps}</b>.</p>`}
+ return {short,full};
+}
+
+/* ================= ШПАРГАЛКА И КАРТОЧКИ ================= */
+function cheatHTML(){return '<div class="cheat">'+ORDER.map(k=>`<div class="crow"><span class="pill b${k}">${CASES[k].name}</span><span class="cq"><b>${CASES[k].helper}</b> ${CASES[k].q}</span><span class="cp">предлоги: ${CASES[k].preps}</span></div>`).join('')+'</div>'}
+$('#cheatStatic').innerHTML=cheatHTML();
+function addCheat(card){const b=el('button','cheatbtn','📋 Шпаргалка');const d=el('div','',cheatHTML());d.style.display='none';b.onclick=()=>{d.style.display=d.style.display==='none'?'block':'none'};card.append(b,d)}
+function lessonHTML(k,remind){
+ const L=LESSON[k],C=CASES[k];
+ return `${remind?'<div class="tlabel">Напоминалка — здесь были ошибки</div>':'<div class="tlabel">Знакомимся</div>'}
+ <div class="lessonhead"><div class="big">${L.emoji}</div><h2><span class="t${k}">${C.name}</span> падеж</h2></div>
+ <p>${L.story}</p>
+ <div class="fact"><b>Помощник:</b><span class="t${k}"><b>${C.helper}</b></span><b>Вопросы:</b><span>${C.q}</span><b>Кошка:</b><span>${CAT[k]}</span><b>Мама:</b><span>${k==='P'?'о маме':MAMA[k]}</span></div>
+ <p class="hint">${L.pic}</p>
+ ${L.ex.map(s=>`<p class="ex">${exHTML(s,k)}</p>`).join('')}
+ <div class="trap">💡 ${L.tip}</div>`;
+}
+const MAMA_LESSON=`<div class="tlabel">Секретное оружие</div><div class="lessonhead"><div class="big">👩</div><h2>Волшебное слово «мама»</h2></div>
+ <p>Ты уже знаешь все падежи! Теперь — хитрость, которая выручает почти всегда.</p>
+ <p><b>Замени наше слово на «мама»</b> и послушай, как получится. По слову «мама» падеж видно сразу:</p>
+ <div class="tiles"><div class="tile"><div class="w tI">мама</div><div class="n">Именительный</div></div><div class="tile"><div class="w tR">мамы</div><div class="n">Родительный</div></div><div class="tile"><div class="w tD">маме</div><div class="n">Дательный</div></div><div class="tile"><div class="w tV">маму</div><div class="n">Винительный</div></div><div class="tile"><div class="w tT">мамой</div><div class="n">Творительный</div></div><div class="tile"><div class="w tP">о маме</div><div class="n">Предложный</div></div></div>
+ <p class="ex">Я вижу [дом]. → Я вижу <b>маму</b>. → ${pill('V')}</p>
+ <p class="ex">Нет [молока]. → Нет <b>мамы</b>. → ${pill('R')}</p>
+ <p>Звучит смешно, но работает! Особенно помогает, когда слово не меняется: «вижу мяч» и «мяч лежит» звучат одинаково, а «вижу маму» и «мама лежит» — по-разному.</p>
+ <div class="trap">💡 «Маме» бывает в двух падежах. С предлогом <b>о, в, на, при</b> — Предложный. Иначе — Дательный.</div>`;
+const FORM_LESSON=`<div class="tlabel">Напоминалка — здесь были ошибки</div><div class="lessonhead"><div class="big">🧩</div><h2>Как поставить слово в нужную форму</h2></div>
+ <div class="step"><div class="num">1</div><div>Задай вопрос от главного слова: «нет — <b>чего?</b>», «иду к — <b>кому?</b>».</div></div>
+ <div class="step"><div class="num">2</div><div>Скажи вопрос и сразу слово, чтобы звучало как в жизни: «нет чего? — <b>кошки</b>».</div></div>
+ <div class="step"><div class="num">3</div><div>Проверь «мамой»: если там «маму», то и наше слово как «маму»: «вижу <b>кошку</b>».</div></div>
+ <div class="tiles"><div class="tile"><div class="w tI">кошка</div></div><div class="tile"><div class="w tR">кошки</div></div><div class="tile"><div class="w tD">кошке</div></div><div class="tile"><div class="w tV">кошку</div></div><div class="tile"><div class="w tT">кошкой</div></div><div class="tile"><div class="w tP">о кошке</div></div></div>`;
+const PREP_LESSON=`<div class="tlabel">Напоминалка — здесь были ошибки</div><div class="lessonhead"><div class="big">🔗</div><h2>Предлоги-подсказки</h2></div>
+ <p>Некоторые предлоги дружат <b>только с одним</b> падежом. Увидел такой — падеж уже почти известен!</p>
+ <p>${pill('R')} у, без, из, до, от, для, около, после, вокруг</p><p>${pill('D')} к</p><p>${pill('V')} про, через</p><p>${pill('T')} над, перед, между</p><p>${pill('P')} о, об, при</p>
+ <div class="trap">⚠️ Предлоги <b>в, на, с, за, под</b> бывают с двумя падежами — тут нужно спрашивать «куда?» или «где?», «откуда?» или «с кем?».</div>`;
+function trapHTML(t,remind){return `<div class="tlabel">${remind?'Напоминалка — здесь были ошибки':'Ловушка с контрольных №'+(TRAP_ORDER.indexOf(t)+1)}</div><div class="lessonhead"><div class="big">🪤</div><h2>${TRAPS[t].name}</h2></div>`+TRAPS[t].body.replace(/\[([^\]]+)\]/g,'<span class="tgt">$1</span>')}
+function infoCard(html,btn){const card=el('div','card',html);const b=el('button','next',btn||'Понятно! Дальше ↓');b.onclick=()=>{b.remove();next()};card.appendChild(b);feed.appendChild(card);return card}
+
+/* ================= ЗАДАНИЯ ================= */
+function newCard(o){taskNo++;const card=el('div','card task');card.appendChild(el('div','tlabel',o.label||('Задание '+taskNo)));feed.appendChild(card);return card}
+function optBox(card,list,right,cb){
+ const box=el('div','opts');
+ list.forEach(x=>{const b=el('button','opt',x.html);b.dataset.k=x.k;b.onclick=()=>{
+  [...box.children].forEach(y=>{y.disabled=true;if(y.dataset.k===right)y.classList.add('right');else if(y!==b)y.classList.add('dim')});
+  if(x.k!==right)b.classList.add('wrong');
+  cb(x.k===right,x.k)};box.appendChild(b)});
+ card.appendChild(box);return box;
+}
+function caseOpts(helpers){return ORDER.map(k=>({k,html:CASES[k].name+(helpers?`<small>${CASES[k].helper}</small>`:'')}))}
+function inputRow(card,ph,onGo){
+ const row=el('div','row');const inp=el('input','inp');inp.placeholder=ph;inp.setAttribute('autocomplete','off');inp.setAttribute('autocapitalize','off');inp.setAttribute('autocorrect','off');inp.setAttribute('spellcheck','false');
+ const b=el('button','check','Проверить');row.append(inp,b);card.appendChild(row);
+ const go=()=>{if(!norm(inp.value)){inp.focus();return}inp.disabled=true;b.disabled=true;const ok=onGo(inp.value);inp.classList.add(ok?'right':'wrong')};
+ b.onclick=go;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}});
+ if(!(window.matchMedia&&matchMedia('(pointer:coarse)').matches))setTimeout(()=>inp.focus({preventScroll:true}),400);
+ return inp;
+}
+function matchCase(v){
+ v=norm(v).replace(/падеж/g,'').replace(/\s/g,'');if(!v)return null;
+ if(/^[ирдвтп]п$/.test(v)||v.length===1){const k=ORDER.find(k=>norm(CASES[k].name)[0]===v[0]);return k||null}
+ for(const k of ORDER){const n=norm(CASES[k].name);if(n.startsWith(v))return k;if(v.length>=4&&n.slice(0,3)===v.slice(0,3))return k}
+ return null;
+}
+
+function runTask(cand,o){
+ const card=newCard(o);
+ const fin=(ok,chosen)=>done(card,cand,ok,chosen,o);
+ if(cand.kind==='caseChoice'){const it=cand.it;
+  card.appendChild(el('p','prompt','В каком падеже выделенное слово?'));
+  card.appendChild(el('div','sent',sentHTML(it,o.hint?'hint':'q')));
+  if(o.hint)card.appendChild(el('p','hint',it.gov?`💡 Задай вопрос от слова <span class="gov">${it.gov.toLowerCase()}</span>`:'💡 Это главный герой: о нём рассказывают.'));
+  if(!o.helpers)addCheat(card);
+  optBox(card,caseOpts(o.helpers),it.c,fin);
+ }else if(cand.kind==='typeCase'){const it=cand.it;
+  card.appendChild(el('p','prompt','Напиши, в каком падеже выделенное слово.'));
+  card.appendChild(el('div','sent',sentHTML(it,'q')));
+  addCheat(card);
+  inputRow(card,'например: дательный',v=>{const k=matchCase(v);const ok=k===it.c;fin(ok,k);return ok});
+  card.appendChild(el('p','small','Можно написать только начало: «род», «дат», «твор»…'));
+ }else if(cand.kind==='questionChoice'){const it=cand.it;
+  card.appendChild(el('p','prompt','На какой вопрос отвечает выделенное слово?'));
+  card.appendChild(el('div','sent',sentHTML(it,'q')));
+  card.appendChild(el('p','small','Задай вопрос от главного слова. Предлог не считаем.'));
+  optBox(card,shuffle(ORDER).map(k=>({k,html:CASES[k].q})),it.c,fin);
+ }else if(cand.kind==='mama'){const it=cand.it;
+  card.appendChild(el('p','prompt','Замени выделенное слово на «мама». Как правильно?'));
+  card.appendChild(el('div','sent',sentHTML(it,'q')+'<br><span class="small">→</span> '+mamaBlank(it)));
+  optBox(card,['мама','мамы','маме','маму','мамой'].map(f=>({k:f,html:f})),MAMA[it.c],(ok,k)=>fin(ok,MAMA_TO[k]||null));
+ }else if(cand.kind==='formType'){const f=cand.f;
+  card.appendChild(el('p','prompt',`Вставь слово «${f.base}» в нужной форме.`));
+  card.appendChild(el('div','sent',f.t.replace('___','<span class="blank">?</span>')));
+  inputRow(card,f.base,v=>{const ok=f.ans.includes(norm(v));fin(ok,null);return ok});
+ }else if(cand.kind==='pickWord'){const p=cand.p,c=cand.c;
+  card.appendChild(el('p','prompt',`Нажми на слово, которое стоит в падеже ${pill(c)}`));
+  card.appendChild(el('p','small',`Помощник: <b>${CASES[c].helper}</b> ${CASES[c].q}`));
+  const box=el('div','sent');const chips=[];
+  p.tokens.forEach(t=>{const b=el('button','wchip',t.w);b.onclick=()=>{
+   chips.forEach(x=>{x.b.disabled=true;if(x.t.c){x.b.classList.add('t'+x.t.c);x.b.innerHTML=x.t.w+`<sub>${CASES[x.t.c].name[0]}</sub>`}if(x.t.c===c)x.b.classList.add('right')});
+   if(t.c!==c)b.classList.add('wrong');fin(t.c===c,t.c||null)};
+   chips.push({b,t});box.appendChild(b);if(t.p)box.appendChild(document.createTextNode(t.p));box.appendChild(document.createTextNode(' '))});
+  card.appendChild(box);
+ }else if(cand.kind==='prepChoice'){
+  card.appendChild(el('p','prompt',`С каким падежом всегда дружит предлог «${cand.prep}»?`));
+  card.appendChild(el('div','sent',`<span class="tgt">${cand.prep}</span> …`));
+  optBox(card,caseOpts(false),cand.c,fin);
+ }
+ return card;
+}
+
+function done(card,cand,ok,chosen,o){
+ record(cand,ok,chosen);
+ const ex=explain(cand,chosen);
+ const fb=el('div','fb '+(ok?'ok':'bad'));
+ let h=`<h4>${ok?pick(PRAISE):pick(OOPS)}</h4>`;
+ if(ok&&!o.full)h+=ex.short+`<details><summary>Почему так?</summary>${ex.full}</details>`;else h+=ex.full;
+ if(!ok)h+='<p class="small">🔁 Это задание ещё вернётся — так оно лучше запомнится.</p>';
+ fb.innerHTML=h;card.appendChild(fb);
+ const b=el('button','next','Дальше ↓');b.onclick=()=>{b.remove();next()};card.appendChild(b);
+ setTimeout(()=>fb.scrollIntoView({behavior:'smooth',block:'nearest'}),80);
+}
+
+function altCand(cand){
+ if(!cand.it)return cand;
+ const alts=CANDS.filter(x=>x.key===cand.key&&x.kind!==cand.kind);
+ return alts.length?pick(alts):cand;
+}
+function record(cand,ok,chosen){
+ recent.push(cand.key);if(recent.length>8)recent.shift();
+ if(ok){cand.skills.forEach(s=>S.w[s]=Math.max(1,W(s)*0.8))}
+ else{
+  cand.skills.forEach(s=>S.w[s]=Math.min(12,W(s)+2));
+  if(chosen&&CASES[chosen]&&chosen!==cand.c){
+   S.w[chosen]=Math.min(12,W(chosen)+0.5);
+   for(const t in CONF){if(CONF[t].includes(cand.c)&&CONF[t].includes(chosen)&&unlocked(t))S.w[t]=Math.min(12,W(t)+1.5)}
+  }
+  if(!review.some(r=>r.cand.key===cand.key)){
+   review.push({cand,due:taskNo+3+rnd(3)});
+   if(review.length<10)review.push({cand:altCand(cand),due:taskNo+9+rnd(4)});
+  }
+  if(review.length>12)review.splice(0,review.length-12);
+ }
+ save();
+}
+
+/* ================= ВЫБОР СЛЕДУЮЩЕГО ================= */
+function pool(){return ORDER.concat(TRAP_ORDER.filter(unlocked),['form','prep'])}
+function chooseCand(filter){
+ let cs=CANDS.filter(c=>filter(c)&&allowed(c)&&!recent.includes(c.key));
+ if(!cs.length)cs=CANDS.filter(c=>filter(c)&&allowed(c));
+ if(!cs.length)return null;
+ const kinds=[...new Set(cs.map(c=>c.kind))];
+ const kind=wpick(kinds,k=>KW[k]);
+ return pick(cs.filter(c=>c.kind===kind));
+}
+function runMixed(){
+ mixedCount++;
+ const ri=Math.random()<0.7?review.findIndex(r=>r.due<=taskNo):-1;
+ if(ri>=0){const r=review.splice(ri,1)[0];return runTask(r.cand,{label:'Ещё раз 🔁'})}
+ let skill;
+ if(forced.length)skill=forced.shift();
+ else if(mixedCount%12===0){
+  const top=pool().reduce((a,b)=>W(b)>W(a)?b:a);
+  if(W(top)>=4){forced=[top,top];
+   const html=CASES[top]?lessonHTML(top,true):TRAPS[top]?trapHTML(top,true):top==='form'?FORM_LESSON:PREP_LESSON;
+   return infoCard(html);}
+  skill=wpick(pool(),W);
+ }else skill=wpick(pool(),W);
+ let cand=chooseCand(c=>c.skills.includes(skill));
+ if(!cand)cand=chooseCand(()=>true);
+ return runTask(cand,{});
+}
+function runTrapTask(st){
+ const kindsPref=st.kind;
+ let cand=chooseCand(c=>c.tags.includes(st.t)&&c.kind===kindsPref)||chooseCand(c=>c.tags.includes(st.t)&&c.it);
+ if(!cand)return runMixed();
+ return runTask(cand,{helpers:st.kind==='caseChoice',full:true});
+}
+function candOf(kind,it){return CANDS.find(c=>c.kind===kind&&c.it===it)}
+
+function litePlan(){
+ const p=[];
+ ORDER.forEach((k,i)=>{
+  p.push({type:'lesson',k});
+  const l1=shuffle(ITEMS.filter(x=>x.lvl===1&&x.c===k));
+  p.push({type:'task',cand:candOf('caseChoice',l1[0]),o:{hint:true,helpers:true,full:true}});
+  if(k==='I')p.push({type:'task',cand:candOf('questionChoice',l1[1]),o:{full:true}});
+  else{const f=pick(FORMS.filter(x=>x.c===k));p.push({type:'task',cand:CANDS.find(c=>c.kind==='formType'&&c.f===f),o:{full:true}})}
+  if(i>0){const prev=pick(ORDER.slice(0,i));const it=pick(ITEMS.filter(x=>x.lvl===1&&x.c===prev));p.push({type:'task',cand:candOf('caseChoice',it),o:{helpers:true,full:true,label:'Повторяем пройденное'}})}
+ });
+ p.push({type:'card',html:MAMA_LESSON});
+ shuffle(ITEMS.filter(x=>x.lvl===1&&'IRVT'.includes(x.c))).slice(0,2).forEach(it=>p.push({type:'task',cand:candOf('mama',it),o:{full:true}}));
+ p.push({type:'do',fn:()=>{S.lite=true;save()}});
+ return p;
+}
+function trapPlan(){
+ const p=[];
+ for(let i=S.traps;i<TRAP_ORDER.length;i++){const t=TRAP_ORDER[i];
+  p.push({type:'trap',t},{type:'do',fn:()=>{S.traps=Math.max(S.traps,i+1);save()}});
+  ['caseChoice','mama','typeCase'].forEach(kind=>p.push({type:'trapTask',t,kind}));
+  p.push({type:'mixed'},{type:'mixed'});
+ }
+ p.push({type:'card',html:`<div class="big">🏆</div><h2>Все ловушки пройдены!</h2><p>Теперь ты знаешь все хитрости контрольных. Дальше задания идут без конца и сами подбираются туда, где были ошибки.</p><p>Занимайся понемногу, но часто — 10–15 заданий в день творят чудеса.</p>`,btn:'Поехали! ↓'});
+ return p;
+}
+
+function next(){
+ let st;
+ for(;;){st=plan.shift()||{type:'mixed'};if(st.type==='do'){st.fn();continue}break}
+ let node;
+ if(st.type==='lesson')node=infoCard(lessonHTML(st.k,false));
+ else if(st.type==='trap')node=infoCard(trapHTML(st.t,false));
+ else if(st.type==='card')node=infoCard(st.html,st.btn);
+ else if(st.type==='task')node=runTask(st.cand,st.o||{});
+ else if(st.type==='trapTask')node=runTrapTask(st);
+ else node=runMixed();
+ if(node)setTimeout(()=>node.scrollIntoView({behavior:'smooth',block:'start'}),60);
+}
+
+function start(){
+ $('#startBtn').style.display='none';$('#resetBtn').style.display='none';
+ plan=[];
+ if(!S.lite)plan=plan.concat(litePlan());
+ else plan.push({type:'card',html:'<div class="big">👋</div><h2>С возвращением!</h2><p>Продолжаем с того места, где остановились. Повторение — мать учения!</p>',btn:'Продолжаем ↓'});
+ if(S.traps<TRAP_ORDER.length)plan=plan.concat(trapPlan());
+ next();
+}
+if(S.lite){$('#startBtn').textContent='Продолжить тренировку ↓';$('#resetBtn').style.display='inline-block'}
+$('#startBtn').onclick=start;
+$('#resetBtn').onclick=()=>{if(confirm('Начать всё сначала? Тренажёр забудет, где были ошибки.')){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+</script>
+</body>
+</html>
