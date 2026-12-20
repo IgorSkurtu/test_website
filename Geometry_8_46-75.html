@@ -624,7 +624,7 @@ function updateProgress(){
   document.getElementById("pfill").style.width=(allTasks.length?d/allTasks.length*100:0)+"%";
   topicsUI.forEach(function(t){t.refresh();});
   var pct=allTasks.length?Math.round(d/allTasks.length*100):0;
-  document.getElementById("finaltxt").innerHTML=d===allTasks.length?"Все задания решены. Тренажёр пройден полностью, можно идти на аттестацию.":"Решено "+d+" из "+allTasks.length+" заданий ("+pct+"%). Темы с нерешёнными заданиями отмечены в заголовках.";
+  document.getElementById("finaltxt").innerHTML=d===allTasks.length?"Все задания решены. Тренажёр пройден полностью.":"Решено "+d+" из "+allTasks.length+" заданий ("+pct+"%). Темы с нерешёнными заданиями отмечены в заголовках.";
 }
 
 function renderQ(q,id,label,isCheck,onSolved){
