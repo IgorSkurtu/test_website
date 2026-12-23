@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Уравнения с нуля, 5 класс</title>
+<style>
+:root{--ink:#1b2340;--soft:#55608a;--line:#d5dced;--card:#fff;--blue:#2456c7;--ok:#0b7a4b;--okbg:#e2f6ec;--bad:#b3261e;--badbg:#fdebe9;--x:#a3124c;--w:#7a4300;--wb:#ffe0a6;--a:#173c91;--ab:#d5e2ff;--b:#0a5646;--bb:#c6f0e6;--warn:#fff3d1;
+color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;color:var(--ink);font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:21px;line-height:1.5;background-color:#eef3fb;background-image:linear-gradient(#e2eaf8 1px,transparent 1px),linear-gradient(90deg,#e2eaf8 1px,transparent 1px);background-size:26px 26px}
+[hidden]{display:none!important}
+.wrap{background:#eef3fb;max-width:780px;margin:0 auto;padding:64px 16px 120px}
+.top{position:fixed;left:0;right:0;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px}
+.top div{max-width:748px;margin:0 auto;display:flex;align-items:center;gap:14px;font-size:17px;font-weight:700;white-space:nowrap}
+.track{flex:1;height:12px;border-radius:6px;background:#e3e9f5;overflow:hidden;display:block}
+.track i{display:block;height:100%;width:0;background:var(--ok);border-radius:6px;transition:width .4s}
+h1{font-size:46px;line-height:1.1;margin:26px 0 14px;letter-spacing:-.01em}
+h2{font-size:36px;line-height:1.15;margin:0 0 6px}
+h3{font-size:26px;line-height:1.25;margin:0 0 12px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:28px}li{margin-bottom:8px}
+.lead{font-size:23px;color:var(--soft);margin-bottom:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin:18px 0}
+.topic{margin-top:84px}
+.thead{background:var(--ink);color:#fff;border-radius:18px;padding:22px 26px}
+.thead .lead{color:#cfd8f3}
+.thead .m i{color:#ffb3cf}
+.thead .no{font-size:19px;font-weight:700;color:#ffd27a}
+.sec{font-size:28px;margin:40px 0 4px}
+.secp{color:var(--soft);margin:0 0 4px}
+.m{white-space:nowrap;font-weight:600}
+.m.long{white-space:normal}
+.m i{font-family:Georgia,"Times New Roman",serif;color:var(--x);font-weight:700;font-size:1.08em}
+.m .w,.m .a,.m .b{border-radius:7px;padding:0 .28em}
+.m .w{background:var(--wb);color:var(--w)}.m .a{background:var(--ab);color:var(--a)}.m .b{background:var(--bb);color:var(--b)}
+.eq{font-size:34px;line-height:1.3;margin:12px 0 16px;text-align:center}
+.pic{display:block;width:100%;height:auto;margin:14px auto 18px}
+.pic text{font-family:inherit}
+.warn{background:var(--warn);border-radius:12px;padding:12px 16px;margin:0 0 14px}
+details.more{margin:0 0 14px}
+details.more summary{cursor:pointer;color:var(--blue);font-weight:700;padding:6px 0}
+.rows{margin:0 0 14px}
+.rows div{padding:12px 0;border-top:1px solid var(--line)}
+.rows div:first-child{border-top:0}
+.rows .m{font-size:26px;display:block;margin-bottom:4px}
+.rows span span.m,.rows em .m{font-size:1em;display:inline;margin:0}
+.rows em{font-style:normal}
+button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid transparent;min-height:52px;padding:8px 20px;font-weight:700;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,summary:focus-visible,label:focus-within{outline:3px solid #ffb23e;outline-offset:2px}
+.ok-btn{background:var(--blue);color:#fff;width:100%;font-size:23px;margin-top:8px}
+.ok-btn.done{background:var(--okbg);color:var(--ok);border-color:#a9dcc3}
+.check{background:var(--blue);color:#fff}
+.ghost{background:#fff;color:var(--blue);border-color:#b9c8ec}
+button:disabled{opacity:.45;cursor:default}
+.ghost[aria-expanded=true]{background:#e9effc}
+.ok-btn:hover,.check:hover{background:#1c469f}.ok-btn.done:hover{background:var(--okbg)}.ghost:hover{border-color:var(--blue)}
+.task .q{font-size:22px;margin:0 0 6px}
+.task .eq{text-align:left;font-size:36px;margin:2px 0 14px}
+.task .n{color:var(--soft);font-size:18px;font-weight:700;display:flex;justify-content:space-between;gap:10px}
+.task.solved{border-color:#8fd0b0;box-shadow:inset 6px 0 0 #36a878}
+.task.solved .n b{color:var(--ok)}
+.ans{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 14px}
+.ans .lbl{font-size:30px}
+input[type=text]{font:inherit;font-size:28px;font-weight:700;width:150px;height:58px;border:2px solid #9fb0d8;border-radius:12px;text-align:center;color:var(--ink);background:#fff;padding:0 8px}
+input.cell{width:92px;height:54px;margin:4px 0}
+input.right{border-color:var(--ok);background:var(--okbg);opacity:1;-webkit-text-fill-color:var(--ink)}
+input.wrong{border-color:var(--bad);background:var(--badbg)}
+.frow{font-size:30px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.fills{margin:0 0 12px}
+.opts{display:grid;gap:10px;margin:0 0 14px}
+.opts label{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:12px;padding:10px 16px;cursor:pointer;font-size:23px;min-height:56px}
+.opts label:hover{border-color:#9fb0d8}
+.opts input{width:22px;height:22px;flex:none;margin:0;accent-color:#2456c7}
+.opts label.sel{border-color:var(--blue);background:#eff4ff}
+.opts label.right{border-color:var(--ok);background:var(--okbg)}.opts label.wrong{border-color:var(--bad);background:var(--badbg)}
+.help{display:flex;flex-wrap:wrap;gap:10px}
+.msg{border-radius:12px;padding:12px 16px;margin:0 0 14px}
+.msg p{margin:0 0 6px}.msg p:last-child{margin:0}
+.msg.good{background:var(--okbg)}.msg.bad{background:var(--badbg)}.msg.note{background:var(--warn)}
+.msg b.v{font-size:24px}.msg.good b.v{color:var(--ok)}.msg.bad b.v{color:var(--bad)}
+.panel{margin-top:14px;border-top:2px dashed var(--line);padding-top:14px}
+.panel h4{margin:0 0 8px;font-size:22px}
+.panel.hint{border-top:0;background:#e9effc;border-radius:12px;padding:12px 16px}
+.panel.hint p{margin:0}
+.step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;margin:0 0 18px}
+.step>.num{align-self:start;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center}
+.step p{margin:2px 0 8px}
+.step .in{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center}
+.step .in .pic{width:210px;margin:0}
+.ln{font-size:28px;line-height:1.45}
+.sch{font-size:18px;color:var(--soft);margin:8px 0 0!important}
+.proof{background:var(--okbg);border-radius:12px;padding:12px 16px;margin:0 0 14px}
+.lock{background:#fff;border:3px dashed #9fb0d8;border-radius:18px;padding:22px 26px;margin:18px 0;display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:start}
+.lock h3{margin-bottom:6px}.lock p{margin:0 0 12px}
+.opened{background:var(--okbg);color:var(--ok);border-radius:12px;padding:12px 18px;font-weight:700;margin:14px 0}
+.wid{background:#f6f8fd;border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px;text-align:center}
+.wid .pic{margin:0 auto 10px}
+.wid .out{font-size:25px;min-height:76px;margin:0 0 8px}
+.wid .out small{display:block;font-size:19px;color:var(--soft);font-weight:400}
+.wid .btns{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;align-items:center}
+.wid .cnt{min-width:150px;font-size:22px}
+.wid [data-c]{cursor:pointer}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 18px}
+.planc{background:#f6f8fd;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.planc svg{width:100%;max-width:130px;display:block;margin:0 auto 8px}
+.planc b,.planc span{display:block;line-height:1.25}.planc span{font-size:18px;color:var(--soft);margin-top:4px}
+.res{border-top:1px solid var(--line);padding:12px 0}
+.res .r1{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.res .r1 span{white-space:nowrap}
+.res p{font-size:19px;margin:6px 0 0;color:var(--soft)}
+.res a{color:var(--blue);font-weight:700;margin-right:6px;display:inline-block;padding:4px 2px}
+.score{font-size:34px;line-height:1.2;font-weight:800;margin:0 0 8px}
+.quiet{background:none;border:0;color:var(--soft);text-decoration:underline;font-weight:400;font-size:18px;padding:8px 0;min-height:44px}
+@media(max-width:600px){
+body{font-size:19px}
+h1{font-size:35px}h2{font-size:28px}h3{font-size:23px}.sec{font-size:25px}.lead{font-size:20px}
+.wrap{padding:60px 10px 90px}
+.card,.lock,.thead{padding:18px 16px;border-radius:16px}
+.topic{margin-top:60px}
+.eq{font-size:27px}.task .eq{font-size:27px}
+.rows .m{font-size:22px}
+.ln{font-size:24px}.frow{font-size:23px;gap:4px 5px}
+input.cell{width:58px;font-size:23px;height:50px;padding:0 2px}
+input[type=text].big{width:112px}
+.ans .check,.help button{flex:1 1 auto}
+.step{grid-template-columns:30px minmax(0,1fr);gap:4px 10px}
+.step>.num{width:28px;height:28px;font-size:16px}
+.lock{grid-template-columns:40px minmax(0,1fr);gap:12px}
+.plan{grid-template-columns:1fr}
+.planc{display:flex;align-items:center;gap:14px;text-align:left}
+.planc svg{width:90px;flex:none;margin:0}
+}
+@media(max-width:350px){.eq,.task .eq{font-size:22px}.ln{font-size:21px}.frow{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track i{transition:none}}
+
+</style>
+</head>
+<body>
+<div class="top"><div><span id="num">Решено 0</span><span class="track"><i id="bar"></i></span></div></div>
+<main class="wrap">
+<h1>Уравнения с нуля</h1>
+<p class="lead">От мешочка с конфетами до скобок и подобных слагаемых. Листай сверху вниз, приготовь тетрадь и ручку.</p>
+<noscript><p class="warn">Сейчас открыт только предпросмотр, поэтому тем и кнопок не видно. Открой этот файл в браузере, лучше всего на компьютере.</p></noscript>
+<div class="card">
+<h3>Как здесь заниматься</h3>
+<ol>
+<li>Прочитай объяснение. Стало ясно? Нажми <b>«Понятно»</b>. Если нет, перечитай медленнее, торопиться некуда.</li>
+<li>Реши <b>пробные примеры</b>. После них откроются задания темы.</li>
+<li>Решай в тетради, а сюда пиши ответ и нажимай <b>«Проверить»</b>. Ошибаться можно сколько угодно: страница подскажет, что не сошлось.</li>
+<li>Не получается? Сначала <b>«Подсказка»</b>, и только потом <b>«Объяснение и решение»</b>.</li>
+</ol>
+<p>Не нужно проходить всё за один день. Одна тема за раз уже хорошо.</p>
+</div>
+<div id="topics"></div>
+<section class="topic" id="final">
+<header class="thead"><h2>Общий результат</h2><p class="lead">Узнай, что уже получается, а что стоит повторить перед контрольной.</p></header>
+<div class="card">
+<button type="button" class="ok-btn" data-act="result">Проверить общий результат</button>
+<div id="out" role="status" style="margin-top:20px"></div>
+</div>
+<p><button type="button" class="quiet" id="reset" data-act="reset">Начать всё заново</button></p>
+<div class="card" id="sure" hidden><p>Все ответы и отметки «Понятно» сотрутся. Точно начать заново?</p><div class="help"><button type="button" class="ghost" data-act="yes">Да, стереть</button><button type="button" class="check" data-act="no">Нет, оставить</button></div></div>
+</section>
+</main>
+<script>
+(function(){
+"use strict";
+/* ===== Математика: разбор, подстановка, вычисление ===== */
+function tokenize(s){
+  s=s.replace(/\[[wabk]:([^\]]*)\]/g,'$1').replace(/\s+/g,'');
+  var out=[],i=0;
+  while(i<s.length){
+    var c=s[i];
+    if(/\d/.test(c)){var j=i;while(j<s.length&&/\d/.test(s[j]))j++;out.push({t:'n',v:+s.slice(i,j)});i=j;}
+    else if('x+−·:()'.indexOf(c)>=0){out.push({t:c});i++;}
+    else throw new Error('Непонятный знак «'+c+'» в «'+s+'»');
+  }
+  return out;
+}
+function parseExpr(s){
+  var T=tokenize(s),p=0;
+  function peek(){return T[p]?T[p].t:null;}
+  function sum(){var l=prod();while(peek()==='+'||peek()==='−'){var o=T[p++].t;l={o:o,l:l,r:prod()};}return l;}
+  function prod(){var l=tight();while(peek()==='·'||peek()===':'){var o=T[p++].t;l={o:o,l:l,r:tight()};}return l;}
+  function tight(){
+    var a=atom();
+    while(peek()==='x'||peek()==='('){a={o:'·',l:a,r:atom()};}
+    return a;
+  }
+  function atom(){
+    var k=T[p++];
+    if(!k)throw new Error('Обрыв: '+s);
+    if(k.t==='n')return {n:k.v};
+    if(k.t==='x')return {x:1};
+    if(k.t==='('){var e=sum();if(!T[p]||T[p++].t!==')')throw new Error('Нет скобки: '+s);return e;}
+    throw new Error('Лишний знак: '+s);
+  }
+  var r=sum();
+  if(p!==T.length)throw new Error('Не дочитано: '+s);
+  return r;
+}
+function substNode(e,v){
+  if(e.x)return {n:v};
+  if(e.n!==undefined)return {n:e.n};
+  return {o:e.o,l:substNode(e.l,v),r:substNode(e.r,v)};
+}
+function prec(e){return e.o?(e.o==='+'||e.o==='−'?1:2):3;}
+function show(e){
+  if(e.x)return 'x';
+  if(e.n!==undefined)return ''+e.n;
+  var l=show(e.l),r=show(e.r),p=prec(e);
+  if(prec(e.l)<p)l='('+l+')';
+  if(prec(e.r)<p||(prec(e.r)===p&&(e.o==='−'||e.o===':')))r='('+r+')';
+  return l+' '+e.o+' '+r;
+}
+function calc(o,a,b){
+  if(o==='+')return a+b;
+  if(o==='·')return a*b;
+  if(o==='−'){if(a<b)throw {why:'min',a:a,b:b};return a-b;}
+  if(b===0)throw {why:'zero',a:a,b:b};
+  if(a%b!==0)throw {why:'div',a:a,b:b};
+  return a/b;
+}
+function evalNode(e){return e.n!==undefined?e.n:calc(e.o,evalNode(e.l),evalNode(e.r));}
+function flat(e){return e.n!==undefined||((e.o==='+'||e.o==='−')&&flat(e.l)&&e.r.n!==undefined);}
+function pass(e){
+  if(e.n!==undefined)return e;
+  if(e.l.n!==undefined&&e.r.n!==undefined)return {n:calc(e.o,e.l.n,e.r.n)};
+  return {o:e.o,l:pass(e.l),r:pass(e.r)};
+}
+/* цепочка «3 · 5 + 5 = 15 + 5 = 20» */
+function chain(expr,v){
+  var e=substNode(parseExpr(expr),v),out=[show(e)],g=0;
+  while(e.n===undefined&&g++<12){
+    e=flat(e)?{n:evalNode(e)}:pass(e);
+    out.push(show(e));
+  }
+  return {text:out.join(' = '),value:e.n};
+}
+function sides(eq){var a=eq.split('=');return {l:a[0].trim(),r:a[1].trim()};}
+function twoSides(eq){var s=sides(eq);return /x/.test(s.l)&&/x/.test(s.r);}
+/* в какой части стоит x, если он только с одной стороны */
+function xSide(eq){var s=sides(eq);return /x/.test(s.l)?{e:s.l,c:s.r}:{e:s.r,c:s.l};}
+
+/* ===== Картинки (всё рисуется кодом) ===== */
+var CANDY=['#4f8df0','#f0a02c','#2fb39b','#8b6ce0'];
+function svg(w,h,inner,label,max){
+  return '<svg class="pic" viewBox="0 0 '+w+' '+h+'" style="max-width:'+(max||w*1.25)+'px" role="img" aria-label="'+label+'">'+inner+'</svg>';
+}
+function txt(x,y,s,size,o){
+  o=o||{};
+  var body=(''+s).replace(/x/g,'<tspan font-style="italic" font-family="Georgia,serif">x</tspan>');
+  return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+(o.a||'middle')+'" fill="'+(o.f||'#1b2340')+'" font-weight="'+(o.w||700)+'">'+(o.raw?s:body)+'</text>';
+}
+function bag(cx,by,s,label){
+  return '<g transform="translate('+cx+','+by+') scale('+s+')">'+
+  '<path d="M-10,-48 C-34,-38 -38,0 -22,0 H22 C38,0 34,-38 10,-48 Z" fill="#fbc3d7" stroke="#c2185b" stroke-width="2.6"/>'+
+  '<path d="M-10,-48 L-17,-63 Q0,-55 17,-63 L10,-48 Z" fill="#f38bb0" stroke="#c2185b" stroke-width="2.6" stroke-linejoin="round"/>'+
+  '<path d="M-12,-48 H12" stroke="#8a1040" stroke-width="5" stroke-linecap="round"/>'+
+  txt(0,-10,label===undefined?'x':label,27,{f:'#8a1040'})+'</g>';
+}
+function candy(cx,cy,i,s){
+  var c=CANDY[(i||0)%4];s=s||1;
+  return '<g transform="translate('+cx+','+cy+') scale('+s+')"><path d="M-6,0 L-14,-6 V6 Z M6,0 L14,-6 V6 Z" fill="'+c+'" opacity=".65"/><circle r="8" fill="'+c+'"/><path d="M-4,-3 Q0,-6 4,-3" stroke="#fff" stroke-width="1.8" fill="none" opacity=".8"/></g>';
+}
+function candies(n,x0,y0,per,gx,gy,s){
+  var o='';for(var i=0;i<n;i++)o+=candy(x0+(i%per)*(gx||30),y0+Math.floor(i/per)*(gy||22),i,s);return o;
+}
+function cross(cx,cy,r){return '<path d="M'+(cx-r)+','+(cy-r)+' L'+(cx+r)+','+(cy+r)+' M'+(cx+r)+','+(cy-r)+' L'+(cx-r)+','+(cy+r)+'" stroke="#c62828" stroke-width="5" stroke-linecap="round"/>';}
+function rr(x,y,w,h,r,f,st,sw,d){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" stroke="'+(st||'none')+'" stroke-width="'+(sw||2)+'"'+(d?' stroke-dasharray="'+d+'"':'')+'/>';}
+
+/* весы: t от -1 (левая чаша легче) до 1 (левая тяжелее) */
+function scalePic(left,right,t,label){
+  var a=(t||0)*0.16,cx=210,cy=36,R=125;
+  var lx=cx-R*Math.cos(a),ly=cy+R*Math.sin(a),rx=cx+R*Math.cos(a),ry=cy-R*Math.sin(a);
+  function pan(x,y,inner){
+    return '<path d="M'+x+','+y+' L'+(x-68)+','+(y+120)+' M'+x+','+y+' L'+(x+68)+','+(y+120)+'" stroke="#7b86a6" stroke-width="2"/>'+
+    '<g transform="translate('+x+','+(y+120)+')">'+inner+'</g>'+
+    '<path d="M'+(x-76)+','+(y+120)+' H'+(x+76)+' Q'+(x+66)+','+(y+140)+' '+x+','+(y+140)+' Q'+(x-66)+','+(y+140)+' '+(x-76)+','+(y+120)+' Z" fill="#c9d3ea" stroke="#54608a" stroke-width="2.5"/>';
+  }
+  return svg(420,232,
+   '<path d="M210,36 V212" stroke="#54608a" stroke-width="8" stroke-linecap="round"/><path d="M160,222 Q210,196 260,222 Z" fill="#54608a"/>'+
+   '<path d="M'+lx+','+ly+' L'+rx+','+ry+'" stroke="#54608a" stroke-width="7" stroke-linecap="round"/><circle cx="210" cy="36" r="9" fill="#f0a02c" stroke="#54608a" stroke-width="3"/>'+
+   pan(lx,ly,left)+pan(rx,ry,right),label||'Весы',470);
+}
+/* полоска: целое сверху, части снизу */
+function bar(whole,parts,label){
+  var W=400,x=10,o=rr(10,8,W,42,8,'#ffe0a6','#b86a00')+txt(210,37,whole,22,{f:'#7a4300'}),tot=0,i;
+  for(i=0;i<parts.length;i++)tot+=parts[i].v;
+  var C={a:['#d5e2ff','#2456c7','#173c91'],b:['#c6f0e6','#0f8069','#0a5646'],x:['#fbd3e1','#c2185b','#8a1040'],g:['#e8ebf3','#7b86a6','#47517a']};
+  for(i=0;i<parts.length;i++){
+    var w=W*parts[i].v/tot,c=C[parts[i].c];
+    o+=rr(x,56,w,42,8,c[0],c[1])+txt(x+w/2,85,parts[i].l,w<90&&(''+parts[i].l).length>6?15:20,{f:c[2]});x+=w;
+  }
+  return svg(420,106,o,label||'Полоска: целое и части',500);
+}
+/* треугольник: w целое, a и b низ, op «+» или «·», f что ищем */
+function tri(w,a,b,op,f,small){
+  function fs(s,m,room){return Math.min(m,Math.floor(room/((''+s).length*0.56)));}
+  var hi=function(k,c){return f===k?'#fbd3e1':c;},tc=function(k,c){return f===k?'#a3124c':c;};
+  var inv=op==='+'?'−':':';
+  function badge(x,y,s){return '<circle cx="'+x+'" cy="'+y+'" r="13" fill="#fff" stroke="#54608a" stroke-width="2"/>'+txt(x,y+(s==='·'||s===':'?7:7),s,s==='·'?28:21,{f:'#1b2340'});}
+  var o='<path data-c="w" d="M160,6 L238,97 H82 Z" fill="'+hi('w','#ffe0a6')+'"/>'+
+   '<path data-c="a" d="M82,97 H160 V188 H4 Z" fill="'+hi('a','#d5e2ff')+'"/>'+
+   '<path data-c="b" d="M160,97 H238 L316,188 H160 Z" fill="'+hi('b','#c6f0e6')+'"/>'+
+   '<path d="M160,6 L316,188 H4 Z M82,97 H238 M160,97 V188" fill="none" stroke="#54608a" stroke-width="3.5" stroke-linejoin="round" pointer-events="none"/>'+
+   '<g pointer-events="none">'+txt(160,82,w,fs(w,28,72),{f:tc('w','#7a4300')})+
+   txt(97,163,a,fs(a,30,104),{f:tc('a','#173c91')})+txt(223,163,b,fs(b,30,104),{f:tc('b','#0a5646')})+
+   badge(160,146,op)+badge(118,97,inv)+badge(202,97,inv)+'</g>';
+  return svg(320,196,o,'Треугольник: наверху '+w+', внизу '+a+' и '+b,small?210:300);
+}
+function giftBox(x,y,w,h,label){
+  return rr(x,y+14,w,h-14,6,'#d9ccff','#6a45c4',2.6)+rr(x-5,y,w+10,20,5,'#b9a2f7','#6a45c4',2.6)+
+  '<path d="M'+(x+w/2)+','+y+' q-24,-22 -26,-4 q2,8 26,4 q24,-22 26,-4 q-2,8 -26,4" fill="#f0a02c" stroke="#a86200" stroke-width="2"/>'+
+  txt(x+w/2,y+h-18,label,27,{f:'#41258a'});
+}
+var P={
+ bagPlus3:function(){return svg(420,96,bag(70,86,1.05)+txt(130,66,'+',32)+candies(3,170,58,3)+txt(268,66,'=',32)+candies(8,308,46,4,28,26),'Мешочек x и ещё 3 конфеты, всего 8 конфет');},
+ threeX:function(){return svg(420,110,bag(70,84,1)+bag(140,84,1)+bag(210,84,1)+txt(140,106,'3x',22,{f:'#8a1040'})+txt(262,62,'=',30)+txt(345,64,'3 · x',30,{f:'#8a1040'}),'Три мешочка: 3x значит 3 умножить на x');},
+ share:function(){
+  var o='';for(var i=0;i<3;i++){o+=bag(75+i*135,80,1)+rr(20+i*135,96,110,58,10,'#eef3ff','#9fb2dc')+candies(4,44+i*135+16,114,2,32,24);}
+  return svg(420,160,o,'12 конфет разложены поровну в 3 мешочка, по 4 в каждом');},
+ boxClosed:function(){return svg(420,120,giftBox(30,28,110,84,'?')+txt(180,82,'+',34)+candies(5,222,64,3,32,26)+txt(326,82,'=',34)+txt(376,84,'20',34),'Закрытая коробка плюс 5 равно 20');},
+ boxOpen:function(){return svg(420,120,rr(14,22,176,92,8,'#efe8ff','#6a45c4',2.6)+bag(48,106,.76)+bag(102,106,.76)+bag(156,106,.76)+txt(236,82,'=',34)+txt(310,84,'15',34)+txt(310,112,'в коробке',17,{w:500}),'В коробке 3 мешочка, вместе в них 15');},
+ nest:function(){return svg(420,176,rr(20,8,380,160,20,'#fff1d6','#b86a00',3)+rr(56,38,190,118,18,'#dfe9ff','#2456c7',3)+bag(110,146,1.15)+txt(194,118,'· 3',32,{f:'#173c91'})+txt(320,112,'+ 5',38,{f:'#7a4300'})+txt(323,146,'надели последним',14,{w:500,f:'#7a4300'}),'Матрёшка: внутри x, на него надели умножение на 3, сверху надели плюс 5');},
+ chain:function(){
+  function node(cx,a,b){return rr(cx-46,62,92,66,14,'#fff','#54608a',2.6)+txt(cx,90,a,23,{f:'#8a1040'})+txt(cx,118,b,22,{f:'#1b2340'});}
+  function arc(x1,x2,y,up,l,c){var m=(x1+x2)/2,d=up?-44:44;return '<path d="M'+x1+','+y+' Q'+m+','+(y+d)+' '+x2+','+y+'" fill="none" stroke="'+c+'" stroke-width="3.5"/><path d="M'+x2+','+y+' l'+(x2>x1?-13:13)+','+(up?-3:3)+' l'+(x2>x1?7:-7)+','+(up?-9:9)+' Z" fill="'+c+'"/>'+txt(m,up?y-30:y+44,l,23,{f:c});}
+  return svg(420,196,node(58,'x','5')+node(210,'3x','15')+node(362,'3x + 5','20')+
+   arc(70,192,58,1,'· 3','#2456c7')+arc(228,350,58,1,'+ 5','#2456c7')+arc(350,228,132,0,'− 5','#c2410c')+arc(192,70,132,0,': 3','#c2410c'),'Туда: умножить на 3, прибавить 5. Обратно: вычесть 5, разделить на 3',480);},
+ like32:function(){
+  var o='',i;for(i=0;i<3;i++)o+=bag(20+i*35,60,.53);o+=txt(120,50,'+',24);for(i=0;i<2;i++)o+=bag(151+i*35,60,.53);o+=txt(217,50,'=',24);for(i=0;i<5;i++)o+=bag(251+i*36,60,.53);
+  return svg(420,96,o+txt(55,88,'3x',21,{f:'#8a1040'})+txt(169,88,'2x',21,{f:'#8a1040'})+txt(323,88,'5x',21,{f:'#8a1040'}),'3 мешочка и 2 мешочка вместе 5 мешочков');},
+ like6m1:function(){
+  var o='',i;for(i=0;i<6;i++)o+=bag(30+i*47,66,.66);o+=cross(265,46,17);
+  return svg(420,96,o+txt(318,54,'=',28)+txt(368,55,'5x',30,{f:'#8a1040'})+txt(148,90,'6x − x',20,{f:'#8a1040'}),'Было 6 мешочков, один убрали, осталось 5');},
+ mix:function(){
+  var o=bag(74,62,.62)+bag(118,62,.62)+bag(162,62,.62)+candies(4,206,32,2,32,24)+bag(286,62,.62)+bag(330,62,.62);
+  o+=txt(202,92,'всё вперемешку',16,{w:500});
+  o+='<path d="M202,100 V124 m-9,-9 l9,10 l9,-10" stroke="#54608a" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  o+=rr(8,136,226,72,12,'#fdeaf1','#c2185b')+rr(248,136,164,72,12,'#eef3ff','#2456c7');
+  for(var i=0;i<5;i++)o+=bag(36+i*42.5,194,.6);
+  o+=candies(4,282,172,4,32,24)+txt(121,232,'кучка мешочков: 5x',17)+txt(330,232,'кучка конфет: 4',17);
+  return svg(420,240,o,'Мешочки сложили в одну кучку, конфеты в другую: 5x + 4');},
+ seven:function(){
+  var o='',i;for(i=0;i<7;i++)o+=bag(22+i*39,60,.56);o+=cross(217,44,14)+cross(256,44,14);
+  o+=txt(294,50,'+',26)+candies(5,326,34,3,30,24);
+  return svg(420,92,o+txt(138,86,'7x − 2x = 5x',18,{f:'#8a1040'}),'Семь мешочков, два убрали, и ещё 5 конфет');},
+ sets:function(){
+  var o='',i;for(i=0;i<3;i++){var x=8+i*138;o+=rr(x,8,128,72,12,'#efe8ff','#6a45c4',2.6)+bag(x+34,72,.85)+candies(4,x+78,32,2,30,26);}
+  o+='<path d="M210,88 V112 m-9,-9 l9,10 l9,-10" stroke="#54608a" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  o+=rr(8,122,168,82,12,'#fdeaf1','#c2185b')+rr(190,122,222,82,12,'#eef3ff','#2456c7');
+  for(i=0;i<3;i++)o+=bag(38+i*54,194,.76);
+  o+=candies(12,216,142,6,34,22)+txt(92,226,'3x',22,{f:'#8a1040'})+txt(301,226,'3 · 4 = 12',21,{f:'#173c91'});
+  o=o.replace(/<\/g>$/,'</g>');
+  return svg(420,234,o,'Три набора, в каждом мешочек и 4 конфеты. Распаковали: 3 мешочка и 12 конфет');},
+ sets2:function(){
+  var o='',i;for(i=0;i<3;i++){var x=8+i*138;o+=rr(x,8,128,92,12,'#efe8ff','#6a45c4',2.6)+bag(x+36,62,.7)+bag(x+92,62,.7)+candies(5,x+16,82,5,24,20,.8);}
+  return svg(420,130,o+txt(210,124,'мешочков 3 · 2 = 6, конфет 3 · 5 = 15',18),'Три набора, в каждом 2 мешочка и 5 конфет');},
+ area:function(){
+  var o='',i,j;o+=rr(48,34,150,120,4,'#fbd3e1','#c2185b',2.6);
+  for(i=0;i<3;i++)for(j=0;j<4;j++)o+=rr(198+j*48,34+i*40,48,40,2,'#d5e2ff','#2456c7',1.6);
+  o+='<path d="M48,74 H198 M48,114 H198" stroke="#c2185b" stroke-width="1.6" stroke-dasharray="5 5"/>';
+  o+=rr(66,78,114,34,8,'#fff','#c2185b',1.6)+txt(123,102,'3 · x = 3x',19,{f:'#8a1040'})+rr(236,78,116,34,8,'#fff','#2456c7',1.6)+txt(294,102,'3 · 4 = 12',19,{f:'#173c91'});
+  o+=txt(123,24,'x',26,{f:'#8a1040'})+txt(294,24,'4',24,{f:'#173c91'})+txt(26,102,'3',26);
+  return svg(420,162,o,'Прямоугольник: 3 ряда, в каждом x и ещё 4 клетки');},
+ arrows:function(){
+  return svg(420,112,txt(120,84,'3',40)+txt(150,84,'(',40)+txt(182,84,'x',40,{f:'#8a1040'})+txt(222,84,'+',36)+txt(262,84,'4',40,{f:'#173c91'})+txt(290,84,')',40)+
+  '<path d="M120,48 Q150,14 180,50" fill="none" stroke="#c2185b" stroke-width="3.5"/><path d="M182,56 l-13,-6 l12,-8 Z" fill="#c2185b"/><path d="M120,48 Q190,-26 258,42" fill="none" stroke="#2456c7" stroke-width="3.5"/><path d="M262,50 l-13,-5 l11,-9 Z" fill="#2456c7"/>','Стрелочки от числа 3 к x и к 4',420);},
+ minusIn:function(){
+  var o='',i;for(i=0;i<4;i++)o+=bag(56+i*102,72,1)+'<path d="M'+(56+i*102)+',78 v12 m-6,-6 l6,7 l6,-7" stroke="#c62828" stroke-width="3" fill="none"/>'+candies(2,42+i*102,104,2,30);
+  return svg(420,142,o+txt(210,137,'из 4 мешочков достали по 2 конфеты: 4 · 2 = 8',16.5),'Из каждого из четырёх мешочков достали по 2 конфеты');},
+ twoBars:function(){
+  var L=function(x,y,w,l,f,st,c){return rr(x,y,w,44,8,f,st)+txt(x+w/2,y+30,l,20,{f:c});};
+  var o=txt(210,18,'левая сторона: 6x + 4',16,{w:500})+L(10,26,118,'2x','#e8ebf3','#7b86a6','#47517a')+L(128,26,235,'4x','#fbd3e1','#c2185b','#8a1040')+L(363,26,47,'4','#d5e2ff','#2456c7','#173c91');
+  o+=L(10,80,118,'2x','#e8ebf3','#7b86a6','#47517a')+L(128,80,282,'24','#d5e2ff','#2456c7','#173c91')+txt(210,142,'правая сторона: 2x + 24',16,{w:500});
+  o+='<path d="M20,64 L118,32 M20,118 L118,86" stroke="#c62828" stroke-width="4" stroke-linecap="round"/>';
+  return svg(420,150,o,'Две равные полоски: 2x, 4x и 4 сверху, 2x и 24 снизу. Кусочки 2x зачёркнуты, остаётся 4x + 4 = 24',500);},
+ plan:function(){
+  function c(i,t,s,p){return '<div class="planc"><svg viewBox="0 0 110 74" aria-hidden="true">'+p+'</svg><div><b>'+i+'. '+t+'</b><span>'+s+'</span></div></div>';}
+  return '<div class="plan">'+c(1,'Распакуй','раскрой скобки',rr(8,30,46,36,5,'#efe8ff','#6a45c4')+'<path d="M8,30 L0,16 M54,30 L62,16" stroke="#6a45c4" stroke-width="3"/>'+bag(31,60,.55)+candies(2,82,34,1,10,22))+
+  c(2,'Разложи по кучкам','мешочки к мешочкам, числа к числам',bag(20,62,.55)+bag(42,62,.55)+'<path d="M61,10 V70" stroke="#9fb2dc" stroke-width="2" stroke-dasharray="4 4"/>'+candies(4,76,34,2,24,20,.8))+
+  c(3,'Реши','с помощью треугольника','<path d="M55,6 L102,68 H8 Z" fill="#ffe0a6" stroke="#54608a" stroke-width="3" stroke-linejoin="round"/><path d="M31.500,37 H78.500 M55,37 V68" stroke="#54608a" stroke-width="3"/>')+'</div>';}
+};
+
+/* ===== Кирпичики решений ===== */
+var K={
+ sum:function(X,p,q,r){return {t:'{'+X+'} и {'+p+'} складывают, и получается {'+q+'}. Значит, {'+q+'} — это целое, а {'+X+'} — это часть. Чтобы найти часть, из целого вычитаем другую часть.',
+   l:[X+' = '+q+' − '+p,X+' = '+r],tri:[q,X,p,'+','a'],sch:'чтобы найти неизвестное слагаемое, нужно из суммы вычесть известное слагаемое.'};},
+ min:function(X,p,q,r){return {t:'От {'+X+'} отняли {'+p+'}, и осталось {'+q+'}. Отнимают всегда от целого, значит, {'+X+'} — это целое. Чтобы найти целое, складываем обе части.',
+   l:[X+' = '+q+' + '+p,X+' = '+r],tri:[X,p,q,'+','w'],sch:'чтобы найти неизвестное уменьшаемое, нужно к разности прибавить вычитаемое.'};},
+ sub:function(p,X,q,r){return {t:'Целое здесь {'+p+'}: от него отняли {'+X+'}, и осталось {'+q+'}. Значит, {'+X+'} — это часть. Из целого вычитаем ту часть, которую знаем.',
+   l:[X+' = '+p+' − '+q,X+' = '+r],tri:[p,X,q,'+','a'],sch:'чтобы найти неизвестное вычитаемое, нужно из уменьшаемого вычесть разность.'};},
+ fac:function(X,p,q,r){return {t:'{'+X+'} умножают на {'+p+'}, и получается {'+q+'}. Целое здесь {'+q+'}, оно наверху треугольника, а {'+X+'} внизу. Верх делим на тот низ, который знаем.',
+   l:[X+' = '+q+' : '+p,X+' = '+r],tri:[q,X,p,'·','a'],sch:'чтобы найти неизвестный множитель, нужно произведение разделить на известный множитель.'};},
+ bags:function(p,q,r){return {t:'{'+p+'x} — это '+p+' '+(p%10>1&&p%10<5&&(p<10||p>20)?'одинаковых мешочка':'одинаковых мешочков')+', во всех вместе {'+q+'}. Чтобы узнать, сколько в одном, делим {'+q+'} на {'+p+'}.',
+   l:['x = '+q+' : '+p,'x = '+r],tri:[q,'x',p,'·','a'],sch:'чтобы найти неизвестный множитель, нужно произведение разделить на известный множитель.'};},
+ dvd:function(X,p,q,r){return {t:'{'+X+'} делят на {'+p+'}. Делят всегда целое, значит, {'+X+'} наверху треугольника. Чтобы найти верх, перемножаем то, что внизу.',
+   l:[X+' = '+q+' · '+p,X+' = '+r],tri:[X,p,q,'·','w'],sch:'чтобы найти неизвестное делимое, нужно частное умножить на делитель.'};},
+ dvs:function(p,X,q,r){return {t:'Целое здесь {'+p+'}, его делят на {'+X+'}. Значит, {'+p+'} наверху треугольника, а {'+X+'} внизу. Верх делим на тот низ, который знаем.',
+   l:[X+' = '+p+' : '+q,X+' = '+r],tri:[p,X,q,'·','a'],sch:'чтобы найти неизвестный делитель, нужно делимое разделить на частное.'};},
+ st:function(t){return {t:t,l:[].slice.call(arguments,1)};}
+};
+var st=K.st;
+/* задания: eq уравнение, a ответ, h подсказка, s шаги, tr частые ошибки */
+function E(eq,a,h,s,tr){return {k:'x',eq:eq,a:a,h:h,s:s,tr:tr||{}};}
+function N(q,a,h,s,tr){return {k:'num',q:q,a:a,h:h,s:s,tr:tr||{}};}
+function C(q,o,a,h,s,tr){return {k:'ch',q:q,o:o,a:a,h:h,s:s,tr:tr||{}};}
+function F(q,rows,a,h,s,root,tr){return {k:'fill',q:q,rows:rows,a:a,h:h,s:s,root:root,tr:tr||{}};}
+/* разобранный пример внутри объяснения */
+function W(eq,a,s){return {w:1,eq:eq,a:a,s:s};}
+
+var TOPICS=[
+/* ---------------------------------------------------------------- 1 */
+{id:0,t:'Что такое уравнение',
+ lead:'Сначала разберёмся, что за буква стоит среди чисел и чего от нас хотят.',
+ ex:[
+ {t:'x — это мешочек с секретом',b:[
+  'На столе лежит мешочек с конфетами. Сколько их внутри, не видно. Рядом лежат ещё 3 конфеты. А всего конфет 8.',
+  {pic:'bagPlus3'},
+  'Число конфет в мешочке мы пока не знаем. Поэтому дадим ему имя: **x** (читается «икс»). Теперь всю картинку можно записать коротко:',
+  {eq:'x + 3 = 8'},
+  'Это и есть **уравнение**: равенство, в котором спряталось неизвестное число. Буква x не страшная. Это просто имя для числа, которого мы ещё не знаем.']},
+ {t:'Решить уравнение — значит найти, что в мешочке',b:[
+  'Представь весы. На левой чаше мешочек и 3 конфеты, на правой 8 конфет. Знак {=} говорит: чаши весят поровну. Нажимай на плюс и минус, пока весы не встанут ровно.',
+  {w:'scale'},
+  'Ровно стало, когда в мешочке 5 конфет: {5 + 3 = 8}. Значит, **x = 5**. Такое число называют **корнем уравнения**.',
+  'Запомни главный секрет: себя всегда можно проверить. Поставь своё число на место x и посчитай. Слева и справа вышло одинаково? Значит, решено верно. На контрольной это тоже работает.']},
+ {t:'Что значит 3x',b:[
+  'Если мешочков три и в каждом поровну, пишут {3x}. Это значит {3 · x}: три раза по x. Знак умножения между числом и буквой просто не пишут, так короче.',
+  {pic:'threeX'},
+  'Пусть в каждом мешочке 4 конфеты, то есть {x = 4}. Тогда {3x} — это {3 · 4 = 12}.',
+  {warn:'Осторожно: это не 34! Число 4 не приклеивается к тройке. Три мешочка по 4 конфеты — это 12 конфет.'}]}
+ ],
+ prep:[
+  N('В мешочке 5 конфет: {x = 5}. Сколько будет {x + 9}?',14,'Убери букву x и поставь на её место число 5.',[st('Ставим 5 на место x и считаем.','5 + 9 = 14')],{}),
+  N('В каждом мешочке 6 конфет: {x = 6}. Сколько конфет в {4x}?',24,'4x — это четыре мешочка. В каждом по 6.',[st('{4x} — это {4 · x}, четыре мешочка по 6 конфет.','4 · 6 = 24')],{46:'Получилось 46: шестёрка приклеилась к четвёрке. А {4x} — это 4 мешочка по 6 конфет, тут нужно умножать.',10:'Здесь {4 + 6}. А {4x} — это 4 мешочка, в каждом по 6. Нужно умножить.'}),
+  E('x + 2 = 6',4,'В мешочке сколько-то конфет. Добавили 2, стало 6. Сколько было в мешочке?',[st('Какое число нужно сложить с двойкой, чтобы вышло 6? Это 4.','x = 4','4 + 2 = 6')],{8:'Кажется, здесь 6 и 2 сложили. Но 6 — это уже всё вместе: и мешочек, и две конфеты.'})
+ ],
+ task:[
+  C('Какая из записей уравнение?',['{7 + 5 = 12}','{x + 5 = 12}','{x + 5}'],1,'В уравнении есть две вещи сразу: буква x и знак равно.',
+   [st('В {7 + 5 = 12} всё известно, искать нечего. В {x + 5} нет знака равно, неизвестно, сколько должно получиться. А в {x + 5 = 12} есть и неизвестное, и знак равно. Это уравнение.')],
+   {0:'Здесь нет буквы, все числа известны. Искать нечего.',2:'Буква есть, а знака равно нет. Мы не знаем, сколько должно получиться.'}),
+  C('Какое число будет корнем уравнения {x − 4 = 6}?',['2','10','24'],1,'Поставь каждое число на место x и посчитай. Где получится 6?',
+   [st('Проверяем числа по очереди. Число 2 не подходит: от 2 нельзя отнять 4. Пробуем 10:','10 − 4 = 6'),st('Получилось 6, как и нужно. А 24 не подходит:','24 − 4 = 20')],
+   {0:'Подставь 2 вместо x: от 2 отнять 4 не получится, конфет не хватит.',2:'Подставь 24: {24 − 4 = 20}, а нужно 6.'}),
+  C('Какое число будет корнем уравнения {3x = 21}?',['7','18','24'],0,'3x — это три одинаковых мешочка. В них вместе 21 конфета.',
+   [st('Пробуем 7: три мешочка по 7 конфет.','3 · 7 = 21'),st('Получилось 21, значит, 7 подходит. Число 18 дало бы 54, а 24 дало бы 72:','3 · 18 = 54','3 · 24 = 72')],
+   {1:'Подставь 18: {3 · 18 = 54}. Слишком много. Здесь не плюс, а умножение.',2:'Подставь 24: {3 · 24 = 72}. Слишком много. Здесь не плюс, а умножение.'}),
+  N('Пусть {x = 3}. Сколько будет {5x + 4}?',19,'Сначала узнай, сколько в пяти мешочках, потом прибавь 4 конфеты.',[st('{5x} — это {5 · x}. Ставим 3 на место x. Сначала умножение, потом сложение.','5 · 3 + 4 = 15 + 4 = 19')],{57:'Здесь вышло {53 + 4}: тройка приклеилась к пятёрке. А {5x} — это {5 · 3}.',12:'Здесь всё сложили: {5 + 3 + 4}. А {5x} — это 5 мешочков, нужно умножить: {5 · 3}.',35:'Похоже, сначала сложили, а потом умножили. Умножение делают раньше сложения.'})
+ ]},
+/* ---------------------------------------------------------------- 2 */
+{id:1,t:'Треугольник для плюса и минуса',
+ lead:'Один рисунок заменит три правила. Учить их наизусть не придётся.',
+ ex:[
+ {t:'Целое и две его части',b:[
+  'Вот 12 конфет. Разложим их на две кучки: 5 и 7.',
+  {bar:['12',[{v:5,l:'5',c:'a'},{v:7,l:'7',c:'b'}]]},
+  '12 — это **целое**. 5 и 7 — это **части**. Целое всегда самое большое: в нём сидят обе части.',
+  'Из этой картинки сразу видно два правила:',
+  {list:['Хочешь **целое**? Сложи части: {5 + 7 = 12}.','Хочешь **часть**? Убери из целого другую часть: {12 − 5 = 7} и {12 − 7 = 5}.']},
+  'И всё. Больше никаких правил для плюса и минуса нет.']},
+ {t:'Волшебный треугольник',b:[
+  'Нарисуем то же самое треугольником. **Наверху целое, внизу две части.** Закрой пальцем число, которое ищешь, и треугольник сам подскажет, что делать.',
+  {w:'tri',a:[12,5,7,'+']},
+  {list:['Закрыли верх: внизу остались два числа рядом. Между ними **плюс**, складываем.','Закрыли низ: одно число наверху, другое под ним. Между ними **минус**, из верхнего вычитаем нижнее.']}]},
+ {t:'Где в уравнении целое',b:[
+  'Осталось научиться видеть, какое число ставить наверх. Смотри на знак. Целое всегда жёлтое, части синяя и зелёная. А когда мы рисуем треугольник, розовым будет то, что ищем.',
+  {rows:[['[a:x] + [b:7] = [w:12]','Есть плюс: части складывают, целое получается. Оно по другую сторону от знака равно.'],['[w:x] − [a:7] = [b:5]','Есть минус: целое стоит первым, ведь отнимают от целого.'],['[w:12] − [a:x] = [b:5]','Снова минус: целое опять первое, это 12. А x здесь часть, которую забрали.']]},
+  'Иногда уравнение написано наоборот: {12 = x + 7}. Это то же самое, что {x + 7 = 12}. Весы ведь не меняются, если обойти их с другой стороны.',
+  {more:'Придумай историю про конфеты. {x − 7 = 5}: в мешочке было x конфет, 7 съели, осталось 5. Сколько было сначала? Конечно, больше всего: и съеденные, и оставшиеся. Поэтому x — целое. А {12 − x = 5}: было 12, сколько-то съели, осталось 5. Съели только часть, поэтому x — часть.'}]},
+ {t:'Разбираем пример: x прячется в сумме',b:[
+  'К мешочку добавили 8 конфет, и всего стало 15.',W('x + 8 = 15',7,[K.sum('x',8,15,7)])]},
+ {t:'Разбираем пример: x стоит первым перед минусом',b:[
+  'Из мешочка взяли 6 конфет, и в нём осталось 9. Сколько было в самом начале?',W('x − 6 = 9',15,[K.min('x',6,9,15)]),
+  {warn:'В уравнении стоит минус, а мы складываем. Это не ошибка! Вернём в мешочек 6 конфет, которые взяли, и станет как было.'}]},
+ {t:'Разбираем пример: x стоит после минуса',b:[
+  'Было 14 конфет. Мешочек с конфетами подарили другу, осталось 5. Сколько конфет было в мешочке?',
+  {bar:['14',[{v:9,l:'x подарили',c:'x'},{v:5,l:'5 осталось',c:'b'}]]},
+  W('14 − x = 5',9,[K.sub(14,'x',5,9)]),
+  {warn:'Самая частая ошибка: увидеть минус и сразу сложить 14 и 5. Вышло бы 19. Но как подарить 19 конфет, если было всего 14? Здесь x — часть, а часть не бывает больше целого.'}]}
+ ],
+ prep:[
+  C('{x − 9 = 4}. Чем здесь будет x?',['Целым','Частью'],0,'Отнимают всегда от целого. А что стоит перед минусом?',[st('От x отнимают 9. Отнимают от целого, значит, x — целое.')],{1:'Посмотри, от чего отнимают. x стоит первым, перед минусом.'}),
+  C('{16 − x = 7}. Чем здесь будет x?',['Целым','Частью'],1,'Что стоит первым, перед минусом? Это целое.',[st('Первым стоит 16, от него отнимают. Значит, целое — это 16. А x — это часть, которую забрали.')],{0:'Целое стоит первым, перед минусом. Здесь это 16.'}),
+  E('x + 6 = 14',8,'Нарисуй треугольник: наверху 14, внизу x и 6. Закрой x.',[K.sum('x',6,14,8)],{20:'Здесь 14 и 6 сложили. Но 14 — это уже целое, x внутри него. Из целого вычитаем часть.'}),
+  E('x − 5 = 8',13,'x стоит первым перед минусом, значит, это целое. Как найти целое из двух частей?',[K.min('x',5,8,13)],{3:'Здесь из 8 вычли 5. Но x — это целое, он самый большой. Части нужно сложить.'}),
+  E('12 − x = 9',3,'Целое — это 12. x и 9 — это его части.',[K.sub(12,'x',9,3)],{21:'Здесь 12 и 9 сложили. Но от 12 нельзя забрать 21. x — это часть, она меньше целого.'})
+ ],
+ task:[
+  E('x + 9 = 17',8,'Целое — это 17. Какой части не хватает?',[K.sum('x',9,17,8)],{26:'Здесь 17 и 9 сложили. Но 17 — это уже целое. Часть находят вычитанием.'}),
+  E('25 + x = 60',35,'x стоит вторым, но это ничего не меняет: 25 и x — две части, а 60 — целое.',[K.sum('x',25,60,35)],{85:'60 — это уже всё вместе. Чтобы найти часть, из 60 вычти 25.',45:'Проверь вычитание: {60 − 25}. Сначала отними 20, потом ещё 5.'}),
+  E('x − 12 = 8',20,'От x отняли 12, осталось 8. Верни всё обратно.',[K.min('x',12,8,20)],{4:'Здесь из 12 вычли 8. Но x — целое, он больше обеих частей. Сложи их.'}),
+  E('30 − x = 11',19,'Было 30, осталось 11. Сколько забрали?',[K.sub(30,'x',11,19)],{41:'Забрать 41 из 30 нельзя. x — это часть, её находят вычитанием.',21:'Проверь вычитание: {30 − 11}. Сначала отними 10, потом ещё 1.'}),
+  E('x − 37 = 45',82,'Что наверху треугольника? То, от чего отнимают.',[K.min('x',37,45,82)],{8:'Здесь вычли {45 − 37}. Но x стоит первым перед минусом, это целое. Части складываем.',72:'Почти! Проверь сложение: {45 + 37}. Семь и пять дают 12, один десяток переходит дальше.'}),
+  E('100 − x = 64',36,'100 — это целое. Внизу x и 64.',[K.sub(100,'x',64,36)],{164:'x — это часть от 100, он не может быть больше 100.',46:'Проверь вычитание: {64 + 46 = 110}, а нужно 100.'}),
+  E('74 = x + 28',46,'Прочитай справа налево: {x + 28 = 74}. Где целое?',[st('Уравнение можно прочитать с другой стороны, смысл тот же.','x + 28 = 74'),K.sum('x',28,74,46)],{102:'Целое здесь 74, а x его часть. Нужно вычесть.',56:'Проверь вычитание: {74 − 28}. Из 4 нельзя вычесть 8, занимаем десяток.'}),
+  E('402 − x = 175',227,'Числа большие, а правило то же. Закрой x в треугольнике.',[K.sub(402,'x',175,227)],{577:'x — это часть от 402, он не может быть больше 402. Нужно вычесть.',373:'Похоже, в каждом столбике из большей цифры вычли меньшую. Но из 2 вычесть 5 нельзя, нужно занять. Десятков в числе 402 нет, поэтому сначала занимаем сотню.',327:'Проверь сотни в вычитании {402 − 175}: одну сотню мы заняли.'})
+ ]},
+/* ---------------------------------------------------------------- 3 */
+{id:2,t:'Треугольник для умножения и деления',
+ lead:'Рисунок тот же самый, только знаки другие.',
+ ex:[
+ {t:'Поровну в каждый мешочек',b:[
+  '12 конфет разложили поровну в 3 мешочка. В каждом оказалось по 4.',
+  {pic:'share'},
+  'Здесь целое 12. А два маленьких числа — это «сколько мешочков» и «сколько в каждом».',
+  {list:['Хочешь узнать **сколько всего**? Умножай: {3 · 4 = 12}.','Хочешь узнать **сколько в каждом**? Дели всё на число мешочков: {12 : 3 = 4}.','Хочешь узнать **сколько мешочков**? Дели всё на то, что в одном: {12 : 4 = 3}.']}]},
+ {t:'Второй волшебный треугольник',b:[
+  '**Наверху целое, внизу два множителя.** Закрой то, что ищешь.',
+  {w:'tri',a:[12,3,4,'·']},
+  {list:['Закрыли верх: внизу два числа рядом, **умножаем**.','Закрыли низ: одно число над другим, верхнее **делим** на нижнее.']},
+  'Сравни с прошлой темой. Там было «рядом складываем, сверху вниз вычитаем». Теперь «рядом умножаем, сверху вниз делим».']},
+ {t:'Где в уравнении верх',b:[
+  {rows:[['[a:4] · [b:x] = [w:20]','Умножают: наверху то, что получилось. Это 20.'],['[w:x] : [a:4] = [b:5]','Делят: наверху то, что делят. Оно стоит первым, это x.'],['[w:20] : [a:x] = [b:5]','Снова делят: первым стоит 20, оно наверху. А x внизу.']]},
+  'Помнишь минус? Там целое тоже стояло первым. Легко запомнить: **перед минусом и перед знаком деления стоит целое**.']},
+ {t:'Разбираем пример: сколько в одном мешочке',b:[
+  'В 6 одинаковых мешочках вместе 42 конфеты.',W('6x = 42',7,[K.bags(6,42,7)]),
+  {warn:'Здесь нельзя вычитать 6 из 42. Между 6 и x спрятано умножение, а не плюс. Умножение отменяют делением.'}]},
+ {t:'Разбираем пример: x делят',b:[
+  'Мешочек раздали поровну 5 друзьям, каждому досталось 8 конфет. Сколько было в мешочке?',W('x : 5 = 8',40,[K.dvd('x',5,8,40)]),
+  'В уравнении деление, а мы умножаем. Всё верно: мы собираем розданные конфеты обратно в мешочек.']},
+ {t:'Разбираем пример: делят на x',b:[
+  '36 конфет раздали поровну, каждому досталось по 4. Сколько было друзей?',W('36 : x = 4',9,[K.dvs(36,'x',4,9)]),
+  {more:'Проверь себя вопросом: «Кто здесь самый большой?» Делили 36 конфет, больше взять негде. Значит, 36 наверху, а x маленький, он внизу. Поэтому делим, а не умножаем.'}]}
+ ],
+ prep:[
+  C('{x : 3 = 7}. Где в треугольнике x?',['Наверху','Внизу'],0,'Что стоит перед знаком деления? Именно это делят.',[st('x делят на 3. Делят целое, значит, x наверху.')],{1:'Внизу стоят 3 и 7. А x делят, он целое.'}),
+  E('5x = 30',6,'5 мешочков, всего 30 конфет. Сколько в одном?',[K.bags(5,30,6)],{25:'Здесь из 30 вычли 5. Но {5x} — это 5 мешочков, а не плюс 5. Нужно делить.',150:'30 — это уже всё вместе. Нужно не умножать, а делить на 5 мешочков.'}),
+  E('x : 4 = 6',24,'Раздали четверым, каждому досталось 6. Собери всё обратно.',[K.dvd('x',4,6,24)],{10:'Здесь 4 и 6 сложили. А в треугольнике деления рядом стоит умножение.',2:'x — это целое, он больше, чем 6. Чтобы найти верх, умножь.'}),
+  E('18 : x = 3',6,'Целое — это 18. x внизу.',[K.dvs(18,'x',3,6)],{54:'x внизу треугольника, он меньше 18. Нужно делить.',15:'Здесь вычли. А в уравнении деление, поэтому нужен второй треугольник: верх делим на низ.'})
+ ],
+ task:[
+  E('7x = 56',8,'7 одинаковых мешочков, всего 56 конфет.',[K.bags(7,56,8)],{49:'Здесь вычли 7. Но {7x} — это умножение, его отменяет деление.',9:'Проверь таблицу умножения: {7 · 9 = 63}, это больше, чем 56.'}),
+  E('x · 6 = 54',9,'x внизу треугольника, 54 наверху.',[K.fac('x',6,54,9)],{48:'Здесь вычли 6. А между x и 6 стоит умножение. Дели.',8:'Проверь таблицу умножения: {8 · 6 = 48}, это меньше, чем 54.'}),
+  E('x : 8 = 5',40,'x делят, значит, это целое.',[K.dvd('x',8,5,40)],{13:'Здесь сложили. Чтобы найти верх в треугольнике деления, нужно умножить.',3:'x — это целое, он самый большой. Умножь 5 на 8.'}),
+  E('45 : x = 9',5,'Целое — это 45. Закрой x и посмотри, что осталось.',[K.dvs(45,'x',9,5)],{405:'x внизу, он меньше 45. Верх нужно разделить на 9.',36:'Здесь вычли. А в уравнении деление: верх делим на низ.'}),
+  E('12x = 84',7,'Сколько раз по 12 помещается в 84? Попробуй 5, 6, 7.',[K.bags(12,84,7)],{72:'Здесь вычли 12. Но {12x} — это 12 мешочков, нужно делить.',6:'Почти: {12 · 6 = 72}. До 84 не хватает ещё 12.'}),
+  E('x : 15 = 6',90,'Собери обратно: 15 человек, каждому по 6.',[K.dvd('x',15,6,90)],{21:'Здесь сложили. В треугольнике деления то, что рядом, умножают.',60:'Проверь умножение: {10 · 6 = 60}, и ещё {5 · 6 = 30}.'}),
+  E('91 = 13x',7,'Прочитай справа налево: {13x = 91}.',[st('Читаем уравнение с другой стороны, смысл тот же.','13x = 91'),K.bags(13,91,7)],{78:'Здесь вычли 13. Но {13x} — это умножение, нужно делить.'}),
+  E('240 : x = 16',15,'240 наверху, x и 16 внизу. Дели столбиком.',[K.dvs(240,'x',16,15)],{224:'Здесь вычли. А в уравнении деление: верх делим на низ.',3840:'x внизу треугольника, он меньше 240. Нужно делить.'})
+ ]},
+/* ---------------------------------------------------------------- 4 */
+{id:3,t:'Уравнения в два шага',
+ lead:'x спрятали поглубже. Будем доставать его слой за слоем, как в матрёшке.',
+ ex:[
+ {t:'Спрячь кусочек в коробку',b:[
+  'Посмотри: {3x + 5 = 20}. Здесь сразу и умножение, и сложение. Страшно? Закрой {3x} ладошкой, как будто убираешь его в коробку.',
+  {pic:'boxClosed'},
+  'Осталось: коробка плюс 5 равно 20. А это мы уже умеем! Коробка — это часть, значит, в ней {20 − 5 = 15}.',
+  {pic:'boxOpen'},
+  'Теперь открываем коробку. Внутри {3x}, то есть три мешочка, и в них вместе 15. Получилось совсем простое уравнение: {3x = 15}, и {x = 5}.',
+  'Вот весь фокус: **сложное уравнение — это два простых, одно в другом**.']},
+ {t:'Что прятать в коробку',b:[
+  'x собирался на улицу. Сначала его умножили на 3, потом прибавили 5. Плюс 5 надели последним.',
+  {pic:'nest'},
+  'Когда ты приходишь домой, первым снимаешь то, что надето последним: сначала куртку, потом свитер. С x так же. **Первым снимаем последнее действие**, а всё, что под ним, прячем в коробку.',
+  {pic:'chain'},
+  'Как найти последнее действие? Вспомни порядок: сначала скобки, потом умножение и деление, и в самом конце плюс и минус. Что делается в конце, то и снимаем первым.',
+  {more:'Поставь на место x любое число, например 2, и посчитай {3 · 2 + 5}. Сначала ты умножишь, получится 6. Потом прибавишь 5. Прибавление было последним. Значит, с него и начинаем распутывать.'}]},
+ {t:'Разбираем пример: коробка после минуса',b:[
+  'Было 40 конфет, отдали 4 мешочка, осталось 12.',
+  W('40 − 4x = 12',7,[K.sub(40,'4x',12,28),K.bags(4,28,7)])]},
+ {t:'Разбираем пример: скобка — это готовая коробка',b:[
+  'Скобки словно говорят: «Мы вместе, мы один кусочек». Поэтому {(x + 4)} — это уже коробка.',
+  W('(x + 4) · 3 = 27',5,[K.fac('x + 4',3,27,9),K.sum('x',4,9,5)])]},
+ {t:'Разбираем пример: коробка после деления',b:[
+  W('60 : (x − 2) = 12',7,[K.dvs(60,'x − 2',12,5),K.min('x',2,5,7)]),
+  'Обрати внимание: каждый шаг — это один треугольник. Сколько действий с x, столько и треугольников.']}
+ ],
+ prep:[
+  C('{2x + 7 = 19}. Какое действие здесь последнее?',['Умножение','Сложение'],1,'Представь, что x известен, и посчитай левую часть. Что сделаешь в самом конце?',[st('Сначала узнали бы, сколько будет {2x}, потом прибавили бы 7. Сложение последнее, его и снимаем первым. В коробку прячем {2x}.')],{0:'Умножение делают раньше сложения. Значит, последним будет другое действие.'}),
+  F('Реши {2x + 6 = 16} по шагам. Заполни клетки.',['2x = []','x = []'],[10,5],'Спрячь {2x} в коробку. Коробка и 6 вместе дают 16.',[K.sum('2x',6,16,10),K.bags(2,10,5)],5),
+  F('Реши {30 − 5x = 10} по шагам.',['5x = []','x = []'],[20,4],'Целое — это 30. Коробка {5x} и 10 — это две его части.',[K.sub(30,'5x',10,20),K.bags(5,20,4)],4),
+  F('Реши {(x + 3) · 4 = 32} по шагам.',['x + 3 = []','x = []'],[8,5],'Скобка — это коробка. Коробку умножили на 4, вышло 32.',[K.fac('x + 3',4,32,8),K.sum('x',3,8,5)],5)
+ ],
+ task:[
+  E('4x + 3 = 23',5,'Спрячь {4x} в коробку: коробка плюс 3 равно 23.',[K.sum('4x',3,23,20),K.bags(4,20,5)],{20:'20 — это сколько конфет во всех четырёх мешочках: {4x = 20}. Остался один шаг, узнай, сколько в одном.',16:'Число 20 найдено верно. Теперь его нужно разделить на 4, а не вычесть 4.'}),
+  E('5x − 8 = 27',7,'Коробка {5x} стоит первой перед минусом. Значит, она целое.',[K.min('5x',8,27,35),K.bags(5,35,7)],{35:'35 — это {5x}, все пять мешочков. Остался один шаг: сколько в одном?',19:'Похоже, 8 вычли. Но {5x} — это целое, чтобы найти его, части складывают.'}),
+  E('50 − 6x = 8',7,'От 50 отняли коробку {6x}, осталось 8. Сколько забрали?',[K.sub(50,'6x',8,42),K.bags(6,42,7)],{42:'42 — это {6x}, все шесть мешочков. Остался один шаг.',58:'Коробка — это часть от 50, она не может быть 58. Нужно вычесть, а потом разделить на 6.'}),
+  E('x : 3 + 4 = 10',18,'В коробке {x : 3}. Сначала узнай, чему равна коробка.',[K.sum('x : 3',4,10,6),K.dvd('x',3,6,18)],{6:'6 — это {x : 3}, коробка. Теперь найди сам x: его делили, он наверху.',2:'Коробка равна 6, это верно. Но x делили на 3, значит, он больше. Умножь.'}),
+  E('(x − 5) · 6 = 42',12,'Скобка — это коробка. Коробка умножить на 6 равно 42.',[K.fac('x − 5',6,42,7),K.min('x',5,7,12)],{7:'7 — это вся скобка, {x − 5}. Остался ещё один шаг.',2:'Скобка равна 7, верно. Но в {x − 5 = 7} x — целое, части складываем.'}),
+  E('(x + 8) : 4 = 5',12,'Скобку делят на 4. Значит, скобка наверху треугольника.',[K.dvd('x + 8',4,5,20),K.sum('x',8,20,12)],{20:'20 — это вся скобка, {x + 8}. Остался ещё один шаг.',28:'Скобка равна 20, верно. Но в {x + 8 = 20} x — это часть, нужно вычесть 8.'}),
+  E('72 : (x + 3) = 8',6,'72 наверху, скобка внизу.',[K.dvs(72,'x + 3',8,9),K.sum('x',3,9,6)],{9:'9 — это вся скобка, {x + 3}. Остался ещё один шаг.',12:'Скобка равна 9, верно. Но x — это часть, из 9 нужно вычесть 3.'}),
+  E('35 − x : 2 = 29',12,'Последнее действие здесь минус. В коробке {x : 2}.',[K.sub(35,'x : 2',29,6),K.dvd('x',2,6,12)],{6:'6 — это {x : 2}, половина. А нужен целый x.',3:'Коробка равна 6, верно. Но x делили на 2, значит, он больше. Умножь.'}),
+  E('90 − (x + 17) = 48',25,'Скобка — это часть от 90. Найди сначала всю скобку.',[K.sub(90,'x + 17',48,42),K.sum('x',17,42,25)],{42:'42 — это вся скобка, {x + 17}. Остался ещё один шаг.',59:'Скобка равна 42, верно. Но x — это её часть, нужно вычесть 17.'})
+ ]},
+/* ---------------------------------------------------------------- 5 */
+{id:4,t:'Подобные слагаемые',
+ lead:'Если мешочки разбросаны по всему уравнению, соберём их в одну кучку.',
+ ex:[
+ {t:'Мешочки к мешочкам',b:[
+  'У тебя 3 мешочка, у друга 2 такие же. Сколько мешочков вместе? Конечно, 5.',
+  {pic:'like32'},{eq:'3x + 2x = 5x'},
+  'Мы сложили только числа перед x: {3 + 2 = 5}. Сам x остался каким был. Три яблока и два яблока — это пять яблок. Так и с иксами.',
+  'Слагаемые, у которых одинаковая буква, называются **подобными**. Подобные — значит похожие. Их можно собирать вместе.']},
+ {t:'Просто x — это один x',b:[
+  'Если перед x нет числа, значит, мешочек один: x — это {1x}. Единицу просто не пишут.',
+  {eq:'x + 4x = 5x'},
+  'Один мешочек и ещё четыре, вместе пять. А теперь вычитание. Было 6 мешочков, один убрали:',
+  {pic:'like6m1'},
+  {warn:'{6x − x} — это не 6! Мы убрали один мешочек из шести, осталось пять мешочков: {5x}.'}]},
+ {t:'Мешочки и конфеты не смешиваем',b:[
+  'А если есть и мешочки, и отдельные конфеты? Разложим по двум кучкам.',
+  {pic:'mix'},{eq:'3x + 4 + 2x = 5x + 4'},
+  {warn:'Дальше складывать нельзя! {5x + 4} — это не {9x}. Пять мешочков и четыре конфеты не превращаются в девять мешочков.'},
+  'Проверим на числе. Пусть в мешочке 2 конфеты. Тогда {5 · 2 + 4 = 14}, а {9 · 2 = 18}. Не одно и то же.',
+  {more:'Представь, что мама просит посчитать вещи: 3 пакета с яблоками, 4 яблока отдельно и ещё 2 таких же пакета. Ты скажешь: «5 пакетов и 4 яблока». Сказать «9 пакетов» нельзя, ведь одно яблоко — это не пакет.'}]},
+ {t:'Знак ходит вместе со своим числом',b:[
+  'Перед каждым слагаемым стоит знак, и он принадлежит тому, кто стоит **справа** от него. Когда собираешь кучки, бери слагаемое вместе с его знаком.',
+  {eq:'7x + 5 − 2x = 5x + 5'},
+  {pic:'seven'},
+  'Минус стоит перед {2x}, значит, забирают мешочки, а не конфеты: {7x − 2x = 5x}. Пятёрка как была с плюсом, так и осталась.']},
+ {t:'Разбираем пример: одни мешочки',b:[
+  W('4x + 3x = 35',5,[st('Собираем мешочки в одну кучку: {4 + 3 = 7}.','4x + 3x = 7x','7x = 35'),K.bags(7,35,5)])]},
+ {t:'Разбираем пример: мешочки и числа',b:[
+  W('7x + 5 − 2x = 40',7,[st('Сначала собираем x к x: {7x − 2x = 5x}. Число 5 пока стоит отдельно.','5x + 5 = 40'),K.sum('5x',5,40,35),K.bags(5,35,7)]),
+  'Видишь? Собрали подобные, и осталось знакомое уравнение в два шага из прошлой темы.']}
+ ],
+ prep:[
+  F('Собери мешочки.',['4x + 5x = []x'],[9],'4 мешочка и ещё 5 мешочков.',[st('Складываем числа перед x: {4 + 5 = 9}.','4x + 5x = 9x')],null,{20:'Здесь умножили. А мешочки складывают: 4 и ещё 5.'}),
+  F('Собери мешочки.',['8x − x = []x'],[7],'x без числа — это один мешочек.',[st('x — это {1x}. Из восьми мешочков убрали один.','8x − x = 7x')],null,{8:'Один мешочек всё-таки убрали. Просто x — это {1x}.'}),
+  F('Собери мешочки отдельно, числа отдельно.',['3x + 6 + 4x = []x + []'],[7,6],'x собираем с x. Число 6 одно, ему не с кем складываться.',[st('Мешочки: {3x + 4x = 7x}. Число 6 остаётся как есть.','3x + 6 + 4x = 7x + 6')],null),
+  F('Реши {2x + 4x = 30} по шагам.',['[]x = 30','x = []'],[6,5],'Сначала сложи мешочки, потом узнай, сколько в одном.',[st('Собираем мешочки: {2 + 4 = 6}.','6x = 30'),K.bags(6,30,5)],5)
+ ],
+ task:[
+  E('5x + 3x = 48',6,'Сколько мешочков вместе?',[st('Собираем мешочки: {5 + 3 = 8}.','8x = 48'),K.bags(8,48,6)],{8:'8 — это число мешочков. А нужно узнать, сколько конфет в одном: {8x = 48}.'}),
+  E('x + 6x = 63',9,'x — это один мешочек: {1x}.',[st('x — это {1x}. Собираем: {1 + 6 = 7}.','7x = 63'),K.bags(7,63,9)],{}),
+  E('12x − 4x = 56',7,'Было 12 мешочков, 4 убрали.',[st('Собираем мешочки: {12 − 4 = 8}.','8x = 56'),K.bags(8,56,7)],{8:'8 — это число мешочков, которые остались. Теперь реши {8x = 56}.'}),
+  E('9x − x = 72',9,'Убрали один мешочек. Сколько их осталось?',[st('x — это {1x}. Собираем: {9 − 1 = 8}.','8x = 72'),K.bags(8,72,9)],{8:'Кажется, {9x − x} посчитали как {9x}. Но один мешочек убрали, осталось {8x}. Теперь реши {8x = 72}.'}),
+  E('2x + 5x + 3x = 120',12,'Собери сразу все три кучки мешочков.',[st('Собираем мешочки: {2 + 5 + 3 = 10}.','10x = 120'),K.bags(10,120,12)],{10:'10 — это число мешочков. Теперь реши {10x = 120}.'}),
+  E('4x + 6 + 3x = 41',5,'Мешочки отдельно, число 6 отдельно.',[st('Мешочки собираем вместе: {4x + 3x = 7x}. Число 6 остаётся.','7x + 6 = 41'),K.sum('7x',6,41,35),K.bags(7,35,5)],{35:'35 — это {7x}, все семь мешочков. Остался один шаг.'}),
+  E('8x + 9 − 5x = 30',7,'Минус стоит перед {5x}: убирают мешочки.',[st('Берём слагаемые вместе со знаками: {8x − 5x = 3x}. Число 9 остаётся с плюсом.','3x + 9 = 30'),K.sum('3x',9,30,21),K.bags(3,21,7)],{21:'21 — это {3x}, три мешочка. Остался один шаг.',13:'Похоже, 9 прибавили к 30. Но {3x} — это часть, а 30 — целое. Нужно вычесть.'}),
+  E('6x + 12 + x − 5 = 42',5,'Две кучки: {6x} и x, а ещё {+ 12} и {− 5}.',[st('Мешочки: {6x + x = 7x}. Числа: {12 − 5 = 7}.','7x + 7 = 42'),K.sum('7x',7,42,35),K.bags(7,35,5)],{35:'35 — это {7x}. Остался один шаг.'}),
+  E('11x − 7 − 3x = 57',8,'Мешочки: {11x} и {− 3x}. Число 7 вычитают.',[st('Собираем мешочки: {11x − 3x = 8x}. Число 7 остаётся со своим минусом.','8x − 7 = 57'),K.min('8x',7,57,64),K.bags(8,64,8)],{64:'64 — это {8x}. Остался один шаг.'})
+ ]},
+/* ---------------------------------------------------------------- 6 */
+{id:5,t:'Раскрываем скобки',
+ lead:'Скобки похожи на подарочную упаковку. Научимся распаковывать и ничего не терять.',
+ ex:[
+ {t:'Подарочные наборы',b:[
+  'В одном наборе мешочек x и ещё 4 конфеты: {x + 4}. Таких наборов 3. Записываем: {3(x + 4)}. Число перед скобкой говорит, сколько наборов. Знак умножения между ними не пишут.',
+  {pic:'sets'},
+  'Распакуем все три. Мешочков станет 3, а конфет {3 · 4 = 12}.',
+  {eq:'3(x + 4) = 3x + 12'},
+  'Это и называется **раскрыть скобки**: число перед скобкой умножить на каждого, кто внутри.']},
+ {t:'Почему умножаем на каждого',b:[
+  'Рисуй стрелочки от числа к каждому жильцу скобки. Две стрелочки, два умножения.',
+  {pic:'arrows'},
+  'А вот доказательство. В прямоугольнике 3 ряда. В каждом ряду кусочек x и ещё 4 клетки. Розовая часть — это {3x}, голубая — это 12 клеток.',
+  {pic:'area'},
+  {warn:'Частая ошибка: {3x + 4}. Так конфеты достались только одному набору, а два других остались без конфет!'},
+  'Проверим на числе. Пусть {x = 2}. Тогда {3 · (2 + 4) = 18}. Правильный ответ даёт {3 · 2 + 12 = 18}. А ошибочный {3 · 2 + 4 = 10}, не сошлось.']},
+ {t:'Если в скобке минус',b:[
+  '{4(x − 2)}: четыре мешочка, и из каждого достали по 2 конфеты. Сколько достали всего? {4 · 2 = 8}.',
+  {pic:'minusIn'},{eq:'4(x − 2) = 4x − 8'},
+  'Умножаем так же на каждого, а минус остаётся минусом.',
+  'Число может стоять и после скобки: {(x + 5) · 2 = 2x + 10}. Это те же два набора, просто записано иначе.']},
+ {t:'Если в наборе несколько мешочков',b:[
+  '{3(2x + 5)}: в каждом наборе 2 мешочка и 5 конфет. Наборов три.',
+  {pic:'sets2'},{eq:'3(2x + 5) = 6x + 15'},
+  'Умножаем число на число, а x дописываем: {3 · 2x = 6x}.']},
+ {t:'Разбираем пример со скобкой и плюсом',b:[
+  W('2(x + 6) = 26',7,[st('Раскрываем скобки. Число 2 умножаем на каждого: {2 · x = 2x} и {2 · 6 = 12}.','2x + 12 = 26'),K.sum('2x',12,26,14),K.bags(2,14,7)]),
+  'Это же уравнение можно решить коробкой: {x + 6 = 13}, и {x = 7}. Ответ тот же! Но раскрывать скобки уметь нужно: в следующей теме коробкой уже не обойтись.']},
+ {t:'Разбираем пример со скобкой и минусом',b:[
+  W('5(x − 3) = 20',7,[st('Число 5 умножаем на каждого: {5 · x = 5x} и {5 · 3 = 15}. Минус остаётся минусом.','5x − 15 = 20'),K.min('5x',15,20,35),K.bags(5,35,7)])]}
+ ],
+ prep:[
+  F('Раскрой скобки.',['5(x + 2) = []x + []'],[5,10],'5 наборов: в каждом мешочек и 2 конфеты.',[st('Умножаем 5 на каждого: {5 · x = 5x} и {5 · 2 = 10}.','5(x + 2) = 5x + 10')],null,{'5,2':'Двойку тоже нужно умножить на 5: конфеты лежат в каждом наборе.'}),
+  F('Раскрой скобки.',['3(x − 6) = []x − []'],[3,18],'Умножь 3 на x и 3 на 6.',[st('Умножаем 3 на каждого: {3 · x = 3x} и {3 · 6 = 18}. Минус остаётся.','3(x − 6) = 3x − 18')],null,{'3,6':'Шестёрку тоже нужно умножить на 3.'}),
+  F('Раскрой скобки.',['(x + 7) · 4 = []x + []'],[4,28],'Число стоит после скобки, но всё равно умножает каждого.',[st('Умножаем на 4 каждого: {4 · x = 4x} и {4 · 7 = 28}.','(x + 7) · 4 = 4x + 28')],null,{'4,7':'Семёрку тоже нужно умножить на 4.'}),
+  F('Реши {2(x + 3) = 20} по шагам.',['[]x + [] = 20','2x = []','x = []'],[2,6,14,7],'Сначала раскрой скобки: 2 умножь на x и на 3.',[st('Раскрываем скобки: {2 · x = 2x} и {2 · 3 = 6}.','2x + 6 = 20'),K.sum('2x',6,20,14),K.bags(2,14,7)],7)
+ ],
+ task:[
+  F('Раскрой скобки.',['6(x + 5) = []x + []'],[6,30],'Проведи две стрелочки от шестёрки.',[st('Умножаем 6 на каждого: {6 · x = 6x} и {6 · 5 = 30}.','6(x + 5) = 6x + 30')],null,{'6,5':'Пятёрку тоже нужно умножить на 6.','6,11':'Здесь 6 и 5 сложили. А нужно умножить: 6 наборов по 5 конфет.'}),
+  F('Раскрой скобки.',['4(3x − 2) = []x − []'],[12,8],'В каждом наборе по 3 мешочка, а наборов 4.',[st('Умножаем 4 на каждого: {4 · 3x = 12x} и {4 · 2 = 8}.','4(3x − 2) = 12x − 8')],null,{'12,2':'Двойку тоже нужно умножить на 4.','7,8':'Здесь 4 и 3 сложили. А нужно умножить: 4 набора по 3 мешочка.','3,8':'Мешочки тоже нужно умножить: 4 набора по 3 мешочка.'}),
+  E('3(x + 2) = 24',6,'Раскрой скобки: 3 умножь на x и на 2.',[st('Раскрываем: {3 · x = 3x} и {3 · 2 = 6}.','3x + 6 = 24'),K.sum('3x',6,24,18),K.bags(3,18,6)],{18:'18 — это {3x}, три мешочка. Остался один шаг.'}),
+  E('7(x − 4) = 21',7,'Умножь 7 на x и 7 на 4. Минус сохрани.',[st('Раскрываем: {7 · x = 7x} и {7 · 4 = 28}. Минус остаётся.','7x − 28 = 21'),K.min('7x',28,21,49),K.bags(7,49,7)],{49:'49 — это {7x}. Остался один шаг.',1:'Похоже, 28 и 21 вычли. Но {7x} стоит перед минусом, это целое. Нужно сложить.',3:'3 — это вся скобка: {x − 4 = 3}. Найди x, он здесь целое.'}),
+  E('(x + 9) · 5 = 80',7,'Число после скобки тоже умножает каждого.',[st('Умножаем на 5 каждого: {5 · x = 5x} и {5 · 9 = 45}.','5x + 45 = 80'),K.sum('5x',45,80,35),K.bags(5,35,7)],{35:'35 — это {5x}. Остался один шаг.',16:'16 — это вся скобка: {x + 9 = 16}. Остался один шаг.'}),
+  E('4(2x + 3) = 52',5,'4 набора по 2 мешочка — это {8x}.',[st('Раскрываем: {4 · 2x = 8x} и {4 · 3 = 12}.','8x + 12 = 52'),K.sum('8x',12,52,40),K.bags(8,40,5)],{40:'40 — это {8x}. Остался один шаг.',10:'10 — это {2x}, два мешочка. А нужен один.'}),
+  E('2(5x − 6) = 48',6,'Умножь 2 на {5x} и 2 на 6.',[st('Раскрываем: {2 · 5x = 10x} и {2 · 6 = 12}. Минус остаётся.','10x − 12 = 48'),K.min('10x',12,48,60),K.bags(10,60,6)],{60:'60 — это {10x}. Остался один шаг.',30:'30 — это {5x}, пять мешочков. А нужен один.'}),
+  E('3(x + 4) + 8 = 35',5,'Раскрой скобки. Потом сложи отдельные числа.',[st('Раскрываем: {3 · x = 3x} и {3 · 4 = 12}. Число 8 стоит вне скобки, его не умножаем.','3x + 12 + 8 = 35'),st('Числа складываем вместе: {12 + 8 = 20}.','3x + 20 = 35'),K.sum('3x',20,35,15),K.bags(3,15,5)],{15:'15 — это {3x}. Остался один шаг.'}),
+  E('6(x + 2) − 7 = 41',6,'После раскрытия останутся числа {+ 12} и {− 7}. Собери их.',[st('Раскрываем: {6 · x = 6x} и {6 · 2 = 12}. Число 7 стоит вне скобки, его не умножаем.','6x + 12 − 7 = 41'),st('Собираем числа: {12 − 7 = 5}.','6x + 5 = 41'),K.sum('6x',5,41,36),K.bags(6,36,6)],{36:'36 — это {6x}. Остался один шаг.',8:'8 — это вся скобка: {x + 2 = 8}. Остался один шаг.'})
+ ]},
+/* ---------------------------------------------------------------- 7 */
+{id:6,t:'Скобки и подобные вместе',
+ lead:'Всё нужное ты уже знаешь. Осталось сложить умения в правильном порядке.',
+ ex:[
+ {t:'План из трёх шагов',b:[
+  'Большое уравнение похоже на неразобранный рюкзак. Разбираем его всегда одинаково:',
+  {pic:'plan'},
+  'После второго шага от страшного уравнения остаётся обычное, в два действия. Такие ты уже решаешь.']},
+ {t:'Разбираем пример: одна скобка и ещё мешочки',b:[
+  W('3(x + 2) + 4x = 34',4,[st('**Распаковываем.** {3 · x = 3x} и {3 · 2 = 6}. Слагаемое {4x} просто переписываем.','3x + 6 + 4x = 34'),st('**Раскладываем по кучкам.** Мешочки: {3x + 4x = 7x}. Число 6 отдельно.','7x + 6 = 34'),K.sum('7x',6,34,28),K.bags(7,28,4)]),
+  'Каждый раз пиши новую строчку целиком. Так ничего не потеряется.']},
+ {t:'Разбираем пример: две скобки',b:[
+  W('2(x + 5) + 3(x + 1) = 38',5,[st('**Распаковываем** каждую скобку своим числом. Первую умножаем на 2, вторую на 3.','2x + 10 + 3x + 3 = 38'),st('**Раскладываем по кучкам.** Мешочки: {2x + 3x = 5x}. Числа: {10 + 3 = 13}.','5x + 13 = 38'),K.sum('5x',13,38,25),K.bags(5,25,5)])]},
+ {t:'Разбираем пример: подобные внутри скобки',b:[
+  'Иногда мешочки разбросаны внутри самой скобки. Тогда сначала наведём порядок в ней.',
+  W('72 : (x + 3x) = 6',3,[st('В скобке собираем мешочки: {x + 3x = 4x}.','72 : (4x) = 6'),K.dvs(72,'4x',6,12),K.bags(4,12,3)])]},
+ {t:'Минус перед скобкой',b:[
+  'В кармане 100 рублей. Ты покупаешь мороженое за 30 и сок за 20. Сколько останется?',
+  {bar:['100',[{v:30,l:'30',c:'a'},{v:20,l:'20',c:'b'},{v:50,l:'осталось 50',c:'g'}]]},
+  {eq:'100 − (30 + 20) = 100 − 30 − 20'},
+  'Заплатить нужно и за мороженое, и за сок. **Минус перед скобкой отнимает каждого, кто внутри.** Поэтому, если в скобке плюс, после раскрытия он превращается в минус.',
+  'С иксами так же. Отдаём 2 набора, в каждом мешочек и 3 конфеты. Уходят и мешочки, и конфеты:',
+  W('9x − 2(x + 3) = 29',5,[st('Два набора — это {2x + 6}. Отнимаем и {2x}, и 6.','9x − 2x − 6 = 29'),st('Собираем мешочки: {9x − 2x = 7x}.','7x − 6 = 29'),K.min('7x',6,29,35),K.bags(7,35,5)]),
+  {warn:'Частая ошибка: {9x − 2x + 6}. Это как заплатить за мороженое, а сок получить в подарок вместе со сдачей.'}]}
+ ],
+ prep:[
+  F('Раскрой скобки и собери подобные.',['2(x + 3) + x = []x + []'],[3,6],'После раскрытия получится {2x + 6 + x}.',[st('Раскрываем скобки.','2(x + 3) + x = 2x + 6 + x'),st('Собираем: {2x + x = 3x}.','2x + 6 + x = 3x + 6')],null,{'2,6':'Не забудь про x в конце. Это ещё один мешочек.','3,3':'Тройку в скобке тоже нужно умножить на 2.'}),
+  F('Реши {3(x + 1) + 2x = 28} по шагам.',['[]x + [] = 28','5x = []','x = []'],[5,3,25,5],'Раскрой скобки: {3x + 3 + 2x}. Потом собери мешочки.',[st('Раскрываем скобки.','3x + 3 + 2x = 28'),st('Собираем мешочки: {3x + 2x = 5x}.','5x + 3 = 28'),K.sum('5x',3,28,25),K.bags(5,25,5)],5),
+  F('Реши {4(x − 2) + 3x = 27} по шагам.',['[]x − [] = 27','7x = []','x = []'],[7,8,35,5],'Раскрой скобки: {4x − 8 + 3x}.',[st('Раскрываем скобки, минус остаётся.','4x − 8 + 3x = 27'),st('Собираем мешочки: {4x + 3x = 7x}.','7x − 8 = 27'),K.min('7x',8,27,35),K.bags(7,35,5)],5),
+  F('Раскрой скобки и собери подобные. Осторожно, минус перед скобкой!',['8x − 3(x + 2) = []x − []'],[5,6],'Отдают 3 набора. Уходит {3x} и ещё {3 · 2 = 6}.',[st('Три набора — это {3x + 6}. Отнимаем и {3x}, и 6.','8x − 3(x + 2) = 8x − 3x − 6'),st('Собираем: {8x − 3x = 5x}.','8x − 3x − 6 = 5x − 6')],null,{'5,2':'Двойку тоже нужно умножить на 3: в каждом наборе по 2 конфеты.'})
+ ],
+ task:[
+  E('2(x + 4) + 3x = 33',5,'Раскрой скобки, получится {2x + 8 + 3x}.',[st('Раскрываем скобки.','2x + 8 + 3x = 33'),st('Собираем мешочки: {2x + 3x = 5x}.','5x + 8 = 33'),K.sum('5x',8,33,25),K.bags(5,25,5)],{25:'25 — это {5x}. Остался один шаг.'}),
+  E('5x + 3(x + 2) = 54',6,'Скобка стоит второй, но план тот же: распакуй её.',[st('Раскрываем скобки: {3 · x = 3x} и {3 · 2 = 6}.','5x + 3x + 6 = 54'),st('Собираем мешочки: {5x + 3x = 8x}.','8x + 6 = 54'),K.sum('8x',6,54,48),K.bags(8,48,6)],{48:'48 — это {8x}. Остался один шаг.'}),
+  E('4(x − 3) + 2x = 30',7,'После раскрытия: {4x − 12 + 2x}.',[st('Раскрываем скобки, минус остаётся.','4x − 12 + 2x = 30'),st('Собираем мешочки: {4x + 2x = 6x}.','6x − 12 = 30'),K.min('6x',12,30,42),K.bags(6,42,7)],{42:'42 — это {6x}. Остался один шаг.',3:'Похоже, 12 вычли из 30. Но {6x} стоит перед минусом, это целое. Нужно сложить.'}),
+  E('3(x + 5) + 2(x + 1) = 52',7,'Каждую скобку раскрывай своим числом.',[st('Раскрываем обе скобки.','3x + 15 + 2x + 2 = 52'),st('Мешочки: {3x + 2x = 5x}. Числа: {15 + 2 = 17}.','5x + 17 = 52'),K.sum('5x',17,52,35),K.bags(5,35,7)],{35:'35 — это {5x}. Остался один шаг.'}),
+  E('6(x + 2) − 4x = 28',8,'После раскрытия: {6x + 12 − 4x}. Минус относится к {4x}.',[st('Раскрываем скобки.','6x + 12 − 4x = 28'),st('Собираем мешочки: {6x − 4x = 2x}. Число 12 остаётся с плюсом.','2x + 12 = 28'),K.sum('2x',12,28,16),K.bags(2,16,8)],{16:'16 — это {2x}. Остался один шаг.'}),
+  E('5(x + 3) + 2(x − 4) = 63',8,'Числа после раскрытия: {+ 15} и {− 8}.',[st('Раскрываем обе скобки. Во второй минус остаётся минусом.','5x + 15 + 2x − 8 = 63'),st('Мешочки: {5x + 2x = 7x}. Числа: {15 − 8 = 7}.','7x + 7 = 63'),K.sum('7x',7,63,56),K.bags(7,56,8)],{56:'56 — это {7x}. Остался один шаг.'}),
+  E('80 − (3x + 5x) = 24',7,'Собери мешочки внутри скобки.',[st('В скобке собираем мешочки: {3x + 5x = 8x}.','80 − 8x = 24'),K.sub(80,'8x',24,56),K.bags(8,56,7)],{56:'56 — это {8x}. Остался один шаг.',13:'Похоже, 80 и 24 сложили. Но {8x} — это часть от 80. Нужно вычесть.'}),
+  E('96 : (x + 5x) = 4',4,'В скобке {x + 5x}. Не забудь, что x — это {1x}.',[st('В скобке собираем мешочки: {x + 5x = 6x}.','96 : (6x) = 4'),K.dvs(96,'6x',4,24),K.bags(6,24,4)],{24:'24 — это {6x}. Остался один шаг.'}),
+  E('(7x − 3x + 4) · 2 = 56',6,'Сначала собери подобные внутри скобки.',[st('В скобке собираем мешочки: {7x − 3x = 4x}.','(4x + 4) · 2 = 56'),K.fac('4x + 4',2,56,28),K.sum('4x',4,28,24),K.bags(4,24,6)],{24:'24 — это {4x}. Остался один шаг.',28:'28 — это вся скобка. Осталось ещё два шага.'}),
+  E('10x − 2(x + 5) = 62',9,'Минус перед скобкой: отнимаем и {2x}, и {2 · 5}.',[st('Два набора — это {2x + 10}. Отнимаем каждого.','10x − 2x − 10 = 62'),st('Собираем мешочки: {10x − 2x = 8x}.','8x − 10 = 62'),K.min('8x',10,62,72),K.bags(8,72,9)],{72:'72 — это {8x}. Остался один шаг.'})
+ ]},
+/* ---------------------------------------------------------------- 8 */
+{id:8,t:'x по обе стороны',
+ lead:'Мешочки лежат сразу на двух чашах весов. Научимся честно их снимать.',
+ ex:[
+ {t:'Мешочки на обеих чашах',b:[
+  'Посмотри на уравнение {5x = 2x + 12}. Слева 5 мешочков, справа 2 мешочка и ещё 12 конфет. Весы стоят ровно, ведь между сторонами знак {=}.',
+  'Сними по мешочку с обеих чаш. А потом попробуй снять только слева и посмотри, что будет.',
+  {w:'both'},
+  'Мешочки одинаковые. Если убрать поровну слева и справа, весы останутся ровными. Если убрать только с одной стороны, равновесие сломается.',
+  'Вот главное правило: **что сделали с одной чашей, то же делаем и с другой**.']},
+ {t:'Сколько мешочков снимать',b:[
+  'Наша цель простая: пусть мешочки останутся только на одной чаше. Тогда получится обычное уравнение, а такие ты уже решаешь.',
+  'Посмотри, где мешочков **меньше**. Именно столько снимай с каждой чаши.',
+  {rows:[['7x = 3x + 20','Меньше справа, там {3x}. Снимаем по 3 мешочка с каждой чаши.'],['2x + 18 = 5x','Меньше слева, там {2x}. Снимаем по 2 мешочка с каждой чаши.']]},
+  'Мешочки могут остаться и справа. Это не страшно: {18 = 3x} и {3x = 18} значат одно и то же.',
+  {more:'Представь, что у тебя и у друга поровну конфет. У тебя 7 мешочков, у друга 3 таких же мешочка и ещё 20 конфет россыпью. Теперь у каждого забрали по 3 мешочка. Конфет опять поровну: у тебя 4 мешочка, у друга 20 конфет россыпью. Значит, в четырёх мешочках 20 конфет, а в одном 5.'}]},
+ {t:'Разбираем пример: справа и мешочки, и конфеты',b:[
+  W('7x = 3x + 20',5,[st('Меньше мешочков справа, их 3. Снимаем по 3 мешочка с каждой чаши. Слева осталось {7x − 3x = 4x}, справа только 20 конфет.','4x = 20'),K.bags(4,20,5)])]},
+ {t:'Разбираем пример: конфеты есть на обеих чашах',b:[
+  'Две полоски одинаковой длины — это левая и правая стороны уравнения. В обеих есть кусочек {2x}. Его и убираем.',
+  {pic:'twoBars'},
+  W('6x + 4 = 2x + 24',5,[st('Меньше мешочков справа, их 2. Снимаем по 2 мешочка с каждой чаши: {6x − 2x = 4x}. Конфеты не трогаем.','4x + 4 = 24'),K.sum('4x',4,24,20),K.bags(4,20,5)]),
+  {more:'Учитель может сказать так: «Перенесём {2x} в другую сторону и поменяем знак». Получится {6x − 2x + 4 = 24}. Это то же самое, что снять {2x} с обеих чаш: справа они исчезли, а слева их вычли.'}]},
+ {t:'Разбираем пример: мешочки вычитают',b:[
+  'Здесь слева 30 конфет, из которых забрали 2 мешочка: {30 − 2x = 4x}. Снимать мешочки слева нельзя, их там и так не хватает. Поэтому **вернём** 2 мешочка. И честно добавим столько же на другую чашу.',
+  {bar:['30',[{v:2,l:'2x',c:'a'},{v:4,l:'4x',c:'x'}]]},
+  W('30 − 2x = 4x',5,[st('Добавляем по 2 мешочка на каждую чашу. Слева снова целые 30, справа {4x + 2x = 6x}.','30 = 6x'),K.bags(6,30,5)]),
+  {warn:'Смотри на знак перед мешочками. Стоит плюс или нет знака: мешочки снимаем. Стоит минус: мешочки возвращаем.'}]},
+ {t:'Разбираем пример: скобки с обеих сторон',b:[
+  'План прежний: распаковать, разложить по кучкам, решить. Только между ними снимаем мешочки с обеих чаш.',
+  W('5(x + 2) = 3(x + 8)',7,[st('**Распаковываем** каждую скобку своим числом. Слева {5 · 2 = 10}, справа {3 · 8 = 24}.','5x + 10 = 3x + 24'),st('**Снимаем** по 3 мешочка с каждой чаши: {5x − 3x = 2x}.','2x + 10 = 24'),K.sum('2x',10,24,14),K.bags(2,14,7)]),
+  'Проверяй обе стороны по отдельности. Число слева и число справа должны совпасть.']}
+ ],
+ prep:[
+  C('{6x = 4x + 10}. Сколько мешочков снять с каждой чаши?',['4','6','10'],0,'Где мешочков меньше? Столько и снимай.',[st('Справа 4 мешочка, слева 6. Меньше справа, поэтому снимаем по 4. Справа мешочков не останется.','2x = 10')],{1:'Справа всего 4 мешочка, снять с неё 6 не получится.',2:'10 — это конфеты, а не мешочки. Посмотри на числа перед x.'}),
+  F('Реши {5x = 3x + 8} по шагам.',['[]x = 8','x = []'],[2,4],'Сними по 3 мешочка с каждой чаши. Сколько останется слева?',[st('Снимаем по 3 мешочка: {5x − 3x = 2x}. Справа остались только 8 конфет.','2x = 8'),K.bags(2,8,4)],4,{'8,1':'Мешочки слева и справа сложили. Но они на разных чашах, их нужно снимать: {5x − 3x}.'}),
+  F('Реши {7x + 2 = 4x + 14} по шагам.',['[]x + 2 = 14','3x = []','x = []'],[3,12,4],'Сними по 4 мешочка с каждой чаши. Конфеты пока не трогай.',[st('Снимаем по 4 мешочка: {7x − 4x = 3x}.','3x + 2 = 14'),K.sum('3x',2,14,12),K.bags(3,12,4)],4),
+  F('Реши {9x − 5 = 6x + 10} по шагам.',['[]x − 5 = 10','3x = []','x = []'],[3,15,5],'Сними по 6 мешочков. Минус 5 остаётся на месте.',[st('Снимаем по 6 мешочков: {9x − 6x = 3x}. Число 5 остаётся со своим минусом.','3x − 5 = 10'),K.min('3x',5,10,15),K.bags(3,15,5)],5),
+  F('Реши {6(x + 1) = 4x + 20} по шагам.',['6x + [] = 4x + 20','2x = []','x = []'],[6,14,7],'Раскрой скобки. Потом сними по 4 мешочка с каждой чаши.',[st('Раскрываем скобки: {6 · x = 6x} и {6 · 1 = 6}.','6x + 6 = 4x + 20'),st('Снимаем по 4 мешочка: {6x − 4x = 2x}.','2x + 6 = 20'),K.sum('2x',6,20,14),K.bags(2,14,7)],7)
+ ],
+ task:[
+  E('4x = 3x + 9',9,'Сними по 3 мешочка. Сколько мешочков останется слева?',[st('Снимаем по 3 мешочка с каждой чаши: {4x − 3x = x}. Слева остался один мешочек, справа 9 конфет.','x = 9')],{}),
+  E('6x = 2x + 32',8,'Меньше мешочков справа. Сними по 2 с каждой чаши.',[st('Снимаем по 2 мешочка: {6x − 2x = 4x}.','4x = 32'),K.bags(4,32,8)],{4:'Похоже, мешочки сложили: 6 и 2. Но они на разных чашах, поэтому снимаем: {6x − 2x = 4x}.'}),
+  E('3x + 28 = 7x',7,'Меньше мешочков слева. Сними по 3 с каждой чаши.',[st('Снимаем по 3 мешочка. Слева остались 28 конфет, справа {7x − 3x = 4x}.','28 = 4x'),K.bags(4,28,7)],{4:'Похоже, 28 разделили на 7, а про {3x} слева забыли. Сначала сними по 3 мешочка с каждой чаши.'}),
+  E('5x + 4 = 3x + 16',6,'Сначала сними мешочки, их меньше справа. Конфеты пока не трогай.',[st('Снимаем по 3 мешочка: {5x − 3x = 2x}.','2x + 4 = 16'),K.sum('2x',4,16,12),K.bags(2,12,6)],{12:'12 — это {2x}, два мешочка. Остался один шаг.',10:'Похоже, 4 прибавили к 16. Но в {2x + 4 = 16} целое — это 16. Часть находят вычитанием.'}),
+  E('2x + 30 = 5x + 6',8,'Мешочков меньше слева. Они останутся справа, и это нормально.',[st('Снимаем по 2 мешочка. Слева остались 30 конфет, справа {5x − 2x = 3x} и ещё 6.','30 = 3x + 6'),K.sum('3x',6,30,24),K.bags(3,24,8)],{24:'24 — это {3x}. Остался один шаг.',12:'Похоже, 6 прибавили к 30. Но в {30 = 3x + 6} целое — это 30. Часть находят вычитанием.'}),
+  E('9x − 7 = 4x + 28',7,'Сними по 4 мешочка. Минус 7 останется слева.',[st('Снимаем по 4 мешочка: {9x − 4x = 5x}. Число 7 остаётся со своим минусом.','5x − 7 = 28'),K.min('5x',7,28,35),K.bags(5,35,7)],{35:'35 — это {5x}. Остался один шаг.'}),
+  E('40 − 3x = 5x',5,'Слева 3 мешочка забрали. Верни их и добавь столько же справа.',[st('Добавляем по 3 мешочка на каждую чашу. Слева снова целые 40, справа {5x + 3x = 8x}.','40 = 8x'),K.bags(8,40,5)],{20:'Похоже, от {5x} отняли {3x}. Но слева перед мешочками минус, их нужно вернуть на обе чаши: {5x + 3x = 8x}.',8:'Похоже, 40 разделили на 5, а про {3x} слева забыли. Верни по 3 мешочка на обе чаши.'}),
+  E('3x + 5x + 6 = 6x + 24',9,'Сначала собери мешочки на левой чаше.',[st('Собираем мешочки слева: {3x + 5x = 8x}.','8x + 6 = 6x + 24'),st('Снимаем по 6 мешочков с каждой чаши: {8x − 6x = 2x}.','2x + 6 = 24'),K.sum('2x',6,24,18),K.bags(2,18,9)],{18:'18 — это {2x}. Остался один шаг.'}),
+  E('4(x + 3) = 2x + 26',7,'Раскрой скобки, потом сними по 2 мешочка.',[st('Раскрываем скобки: {4 · x = 4x} и {4 · 3 = 12}.','4x + 12 = 2x + 26'),st('Снимаем по 2 мешочка: {4x − 2x = 2x}.','2x + 12 = 26'),K.sum('2x',12,26,14),K.bags(2,14,7)],{14:'14 — это {2x}. Остался один шаг.'}),
+  E('7(x + 2) = 4(x + 8)',6,'Раскрой обе скобки, каждую своим числом.',[st('Раскрываем скобки. Слева {7 · 2 = 14}, справа {4 · 8 = 32}.','7x + 14 = 4x + 32'),st('Снимаем по 4 мешочка: {7x − 4x = 3x}.','3x + 14 = 32'),K.sum('3x',14,32,18),K.bags(3,18,6)],{18:'18 — это {3x}. Остался один шаг.'}),
+  E('5(x − 2) = 3(x + 4)',11,'После раскрытия слева будет {5x − 10}, справа {3x + 12}.',[st('Раскрываем скобки. Слева минус остаётся минусом.','5x − 10 = 3x + 12'),st('Снимаем по 3 мешочка: {5x − 3x = 2x}. Число 10 остаётся со своим минусом.','2x − 10 = 12'),K.min('2x',10,12,22),K.bags(2,22,11)],{22:'22 — это {2x}. Остался один шаг.',1:'Похоже, из 12 вычли 10. Но {2x} стоит перед минусом, это целое. Части складываем.'})
+ ]},
+/* ---------------------------------------------------------------- 9 */
+{id:7,t:'Репетиция контрольной',
+ lead:'Здесь всё вперемешку, как на настоящей контрольной. Способ нужно выбрать самостоятельно.',
+ ex:[
+ {t:'Как понять, с чего начать',b:[
+  'Посмотри на уравнение и задай себе вопросы по порядку:',
+  {num:['**x встречается несколько раз?** Раскрой скобки, если они мешают, и собери мешочки, которые стоят на одной стороне.','**x есть по обе стороны?** Сними поровну с обеих чаш, чтобы мешочки остались только на одной.','**x остался один?** Найди последнее действие. Остальное спрячь в коробку.','**Нарисуй треугольник.** Что целое? Что ищем? Закрой и посчитай.','**Подставь ответ.** Слева и справа одинаково? Готово!']},
+  'Последний шаг не пропускай. Он занимает полминуты и ловит почти любую ошибку.']},
+ {t:'Шесть ловушек, в которые часто попадают',b:[
+  {rows:[['8x − x = 7x','Убрали один мешочек. Осталось 7 мешочков, а не 8.'],['5x + 3','Дальше не складывается. Это не {8x}.'],['2(x + 3) = 2x + 6','Умножай на каждого, тройку тоже.'],['20 − x = 8','x — это часть. Нужно {20 − 8}, а не {20 + 8}.'],['3x = 15','Между 3 и x спрятано умножение. Нужно {15 : 3}, а не {15 − 3}.'],['5x = 2x + 12','Мешочки на разных чашах не складываем, а снимаем поровну: {3x = 12}.']]}]}
+ ],
+ prep:[
+  C('С чего начать {4(x + 1) + 3x = 32}?',['Сложить 4 и 3','Разделить 32 на 4','Раскрыть скобки'],2,'x встречается два раза. Что мешает собрать их вместе?',[st('x встречается дважды, и один из них сидит в скобке. Раскрываем скобки, чтобы собрать все x вместе.','4x + 4 + 3x = 32')],{0:'Сложить {4x} и {3x} можно только после того, как раскроешь скобки.',1:'На 4 умножают только скобку, а {3x} нет. Делить 32 на 4 рано.'}),
+  F('Реши {60 − 5x = 20} по шагам.',['5x = []','x = []'],[40,8],'{5x} — это часть от 60.',[K.sub(60,'5x',20,40),K.bags(5,40,8)],8),
+  C('С чего начать {9x = 5x + 24}?',['Сложить {9x} и {5x}','Снять по 5 мешочков с обеих чаш','Разделить 24 на 9'],1,'x стоит и слева, и справа. Где мешочков меньше?',[st('Мешочков меньше справа, их 5. Снимаем по 5 с каждой чаши: {9x − 5x = 4x}.','4x = 24')],{0:'Они стоят по разные стороны от знака равно, на разных чашах. Складывать их нельзя.',2:'Справа, кроме 24, есть ещё {5x}. Делить рано.'})
+ ],
+ task:[
+  E('x − 48 = 75',123,'Где здесь целое?',[K.min('x',48,75,123)],{27:'Здесь вычли. Но x стоит перед минусом, это целое. Части складываем.',113:'Проверь сложение: {75 + 48}. Пять и восемь дают 13, один десяток переходит дальше.'}),
+  E('17x = 102',6,'Между 17 и x спрятано умножение.',[K.bags(17,102,6)],{85:'Здесь вычли 17. Но {17x} — это умножение, нужно делить.'}),
+  E('63 − 7x = 28',5,'Спрячь {7x} в коробку. Это часть от 63.',[K.sub(63,'7x',28,35),K.bags(7,35,5)],{35:'35 — это {7x}. Остался один шаг.',13:'Похоже, 63 и 28 сложили. Но {7x} — это часть от 63, нужно вычесть.'}),
+  E('84 : (x + 5) = 7',7,'Скобка — это коробка. 84 наверху треугольника.',[K.dvs(84,'x + 5',7,12),K.sum('x',5,12,7)],{12:'12 — это вся скобка. Остался один шаг.',17:'Скобка равна 12, верно. Но x — это её часть, нужно вычесть 5.'}),
+  E('14x − 6x + 9 = 65',7,'Сначала собери мешочки.',[st('Собираем мешочки: {14x − 6x = 8x}. Число 9 остаётся.','8x + 9 = 65'),K.sum('8x',9,65,56),K.bags(8,56,7)],{56:'56 — это {8x}. Остался один шаг.'}),
+  E('4(x + 6) = 60',9,'Можно раскрыть скобки, можно спрятать скобку в коробку.',[st('Раскрываем скобки: {4 · x = 4x} и {4 · 6 = 24}.','4x + 24 = 60'),K.sum('4x',24,60,36),K.bags(4,36,9)],{36:'36 — это {4x}. Остался один шаг.',15:'15 — это вся скобка: {x + 6 = 15}. Остался один шаг.'}),
+  E('7(x + 2) − 3x = 50',9,'Распакуй, разложи по кучкам, реши.',[st('Раскрываем скобки: {7 · x = 7x} и {7 · 2 = 14}.','7x + 14 − 3x = 50'),st('Собираем мешочки: {7x − 3x = 4x}. Число 14 остаётся с плюсом.','4x + 14 = 50'),K.sum('4x',14,50,36),K.bags(4,36,9)],{36:'36 — это {4x}. Остался один шаг.'}),
+  E('3(2x + 1) + 4(x + 3) = 75',6,'Две скобки, у каждой своё число. {3 · 2x = 6x}.',[st('Раскрываем обе скобки.','6x + 3 + 4x + 12 = 75'),st('Мешочки: {6x + 4x = 10x}. Числа: {3 + 12 = 15}.','10x + 15 = 75'),K.sum('10x',15,75,60),K.bags(10,60,6)],{60:'60 — это {10x}. Остался один шаг.'}),
+  E('50 − 4x = 6x',5,'Слева перед мешочками минус. Их нужно вернуть на обе чаши.',[st('Добавляем по 4 мешочка на каждую чашу. Слева снова целые 50, справа {6x + 4x = 10x}.','50 = 10x'),K.bags(10,50,5)],{25:'Похоже, от {6x} отняли {4x}. Но слева перед мешочками минус, их нужно вернуть на обе чаши: {6x + 4x = 10x}.'}),
+  E('8x + 5 = 3x + 40',7,'Сними поровну мешочков с обеих чаш. Где их меньше?',[st('Меньше мешочков справа, их 3. Снимаем по 3: {8x − 3x = 5x}.','5x + 5 = 40'),K.sum('5x',5,40,35),K.bags(5,35,7)],{35:'35 — это {5x}. Остался один шаг.',9:'Похоже, 5 прибавили к 40. Но в {5x + 5 = 40} целое — это 40. Часть находят вычитанием.'}),
+  E('6(x + 1) = 4(x + 4)',5,'Распакуй обе скобки, потом сними мешочки с обеих чаш.',[st('Раскрываем скобки. Слева {6 · 1 = 6}, справа {4 · 4 = 16}.','6x + 6 = 4x + 16'),st('Снимаем по 4 мешочка: {6x − 4x = 2x}.','2x + 6 = 16'),K.sum('2x',6,16,10),K.bags(2,10,5)],{10:'10 — это {2x}. Остался один шаг.',11:'Похоже, 6 прибавили к 16. Но в {2x + 6 = 16} целое — это 16. Часть находят вычитанием.'})
+ ]}
+];
+
+/* ===== Страница ===== */
+var KEY='uravneniya-5-klass-v1';
+var S={ex:{},t:{}};
+(function(){try{var r=JSON.parse(localStorage.getItem(KEY));if(r&&r.ex&&r.t)S=r;}catch(e){}})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function esc(s){return (''+s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+/* {3x + 5} превращаем в красивую запись */
+function math(s){
+  var plain=s.replace(/\[[wabk]:([^\]]*)\]/g,'$1');
+  var h=esc(s).replace(/\[([wabk]):([^\]]*)\]/g,'<span class="$1">$2</span>');
+  h=h.replace(/x/g,'<i>x</i>');
+  if(plain.length>24)h=h.replace(/ = /g,'</span> = <span class="m">');
+  return plain.length>24?'<span class="m long"><span class="m">'+h+'</span></span>':'<span class="m">'+h+'</span>';
+}
+function fmt(s){return s.split(/(\{[^{}]*\})/).map(function(p){
+  return p.charAt(0)==='{'?math(p.slice(1,-1)):esc(p).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^А-Яа-яёЁa-zA-Z"=\/<])x(?![А-Яа-яёЁa-zA-Z])/g,'$1<span class="m"><i>x</i></span>');
+}).join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');}
+function plural(n,a,b,c){var d=n%10,h=n%100;return d===1&&h!==11?a:(d>=2&&d<=4&&(h<12||h>14)?b:c);}
+
+/* ----- разбор по шагам ----- */
+function chainHtml(t){return t.split(' = ').map(math).join(' = ');}
+function why(v){return v.why==='min'?'придётся из '+v.a+' вычесть '+v.b+', а столько там нет':v.why==='div'?'придётся '+v.a+' разделить на '+v.b+', а нацело не делится':'делить на 0 нельзя';}
+/* x по обе стороны: считаем каждую сторону отдельно */
+function bothText(eq,v){
+  var s=sides(eq),r=[s.l,s.r].map(function(p){try{return chain(p,v);}catch(x){if(!x.why)throw x;return {err:why(x)};}});
+  return {l:r[0].value,r:r[1].value,ok:!r[0].err&&!r[1].err,
+   html:'Слева: '+(r[0].err||chainHtml(r[0].text))+'. Справа: '+(r[1].err||chainHtml(r[1].text))+'.'};
+}
+function proof(eq,a){
+  if(twoSides(eq))return '<p class="proof"><b>Проверка.</b> Ставим '+a+' на место '+math('x')+' с обеих сторон. '+bothText(eq,a).html+' Поровну, сошлось!</p>';
+  var s=xSide(eq),c=chain(s.e,a);
+  return '<p class="proof"><b>Проверка.</b> Ставим '+a+' на место '+math('x')+': '+c.text.split(' = ').map(math).join(' = ')+'. Должно быть '+s.c+'. Сошлось!</p>';
+}
+function stepsHtml(steps){
+  return steps.map(function(z,i){
+    return '<div class="step"><div class="num">'+(i+1)+'</div><div><p>'+fmt(z.t)+'</p><div class="in">'+
+      ((z.l&&z.l.length)?'<div>'+z.l.map(function(l){return '<div class="ln">'+math(l)+'</div>';}).join('')+'</div>':'')+
+      (z.tri?tri.apply(null,z.tri.concat(true)):'')+'</div>'+
+      (z.sch?'<p class="sch">В школе говорят: '+z.sch+'</p>':'')+'</div></div>';
+  }).join('');
+}
+function block(b){
+  if(typeof b==='string')return '<p>'+fmt(b)+'</p>';
+  if(b.w===1)return '<div class="eq">'+math(b.eq)+'</div>'+stepsHtml(b.s)+proof(b.eq,b.a);
+  if(b.w)return '<div class="wid" data-w="'+b.w+'"'+(b.a?" data-a='"+JSON.stringify(b.a)+"'":'')+'></div>';
+  if(b.pic)return P[b.pic]();
+  if(b.bar)return bar(b.bar[0],b.bar[1]);
+  if(b.eq)return '<div class="eq">'+math(b.eq)+'</div>';
+  if(b.warn)return '<p class="warn">'+fmt(b.warn)+'</p>';
+  if(b.list)return '<ul>'+b.list.map(function(z){return '<li>'+fmt(z)+'</li>';}).join('')+'</ul>';
+  if(b.num)return '<ol>'+b.num.map(function(z){return '<li>'+fmt(z)+'</li>';}).join('')+'</ol>';
+  if(b.rows)return '<div class="rows">'+b.rows.map(function(r){return '<div>'+math(r[0])+'<em>'+fmt(r[1])+'</em></div>';}).join('')+'</div>';
+  if(b.more)return '<details class="more"><summary>Объясни другими словами</summary><p>'+fmt(b.more)+'</p></details>';
+  return '';
+}
+
+/* ----- карточка примера ----- */
+var ALL={};
+function fieldHtml(e,id){
+  if(e.k==='x')return '<div class="eq">'+math(e.eq)+'</div><div class="ans"><label class="lbl m" for="'+id+'-0"><i>x</i> =</label><input type="text" class="big" id="'+id+'-0" inputmode="numeric" autocomplete="off"><button type="button" class="check" data-act="check">Проверить</button></div>';
+  if(e.k==='num')return '<p class="q">'+fmt(e.q)+'</p><div class="ans"><label class="lbl" for="'+id+'-0">Ответ:</label><input type="text" class="big" id="'+id+'-0" inputmode="numeric" autocomplete="off"><button type="button" class="check" data-act="check">Проверить</button></div>';
+  if(e.k==='ch')return '<p class="q" id="'+id+'-q">'+fmt(e.q)+'</p><div class="opts" role="radiogroup" aria-labelledby="'+id+'-q">'+e.o.map(function(o,i){return '<label><input type="radio" name="'+id+'" value="'+i+'"><span>'+fmt(o)+'</span></label>';}).join('')+'</div><div class="ans"><button type="button" class="check" data-act="check">Проверить</button></div>';
+  var j=0;
+  return '<p class="q">'+fmt(e.q)+'</p><div class="fills">'+e.rows.map(function(r){
+    return '<div class="frow">'+r.split('[]').map(function(p,i,arr){
+      var t=p.trim()?'<span class="m">'+esc(p).replace(/x/g,'<i>x</i>')+'</span>':'';
+      return t+(i<arr.length-1?'<input type="text" class="cell" id="'+id+'-'+j+'" inputmode="numeric" autocomplete="off" aria-label="Клетка '+(++j)+'">':'');
+    }).join('')+'</div>';}).join('')+'</div><div class="ans"><button type="button" class="check" data-act="check">Проверить</button></div>';
+}
+function cardHtml(e,id,n,kind){
+  ALL[id]=e;
+  return '<div class="card task" id="'+id+'" data-kind="'+kind+'"><div class="n"><span>'+(kind==='p'?'Пробный пример ':'Задание ')+n+'</span><b class="st"></b></div>'+
+   fieldHtml(e,id)+'<div class="msg" role="status" hidden></div>'+
+   '<div class="help"><button type="button" class="ghost" data-act="hint" aria-expanded="false" aria-controls="'+id+'-h">Подсказка</button><button type="button" class="ghost" data-act="sol" aria-expanded="false" aria-controls="'+id+'-s">Объяснение и решение</button></div>'+
+   '<div class="panel hint" id="'+id+'-h" hidden><p>'+fmt(e.h)+'</p></div>'+
+   '<div class="panel" id="'+id+'-s" hidden></div></div>';
+}
+function solHtml(e){
+  var h='<h4>Решаем по шагам</h4>';
+  if(e.k==='x')h+='<div class="eq">'+math(e.eq)+'</div>';
+  h+=stepsHtml(e.s);
+  if(e.k==='x')h+=proof(e.eq,e.a);
+  else if(e.k==='num')h+='<p class="proof"><b>Ответ: '+e.a+'</b></p>';
+  else if(e.k==='ch')h+='<p class="proof"><b>Ответ:</b> '+fmt(e.o[e.a])+'</p>';
+  else if(e.root!=null)h+=proof(e.q.match(/\{([^{}]*=[^{}]*)\}/)[1],e.root);
+  return h+'<p>Теперь закрой решение, возьми чистый лист и реши этот пример без подсказок.</p>';
+}
+
+/* ----- чтение ответа ----- */
+function readNum(s,wantX){
+  s=s.toLowerCase().replace(/х/g,'x').replace(/\s+/g,'').replace(/[.,;]+$/,'').replace(/^ответ:?/,'');
+  if(s==='')return {empty:1};
+  var m=s.match(/^x=(\d+)$/)||s.match(/^(\d+)=x$/)||s.match(/^(\d+)$/)||(wantX?s.match(/^(\d+)x$/):null);
+  return m?{v:+m[1]}:{odd:1};
+}
+function inputs(id){return [].slice.call($(id).querySelectorAll('input[type=text]'));}
+/* соглашение: перед x в клетке можно написать и «5», и «5x» */
+function beforeX(e,i){return e.k==='fill'&&/^x/.test(e.rows.join('\n').split('[]')[i+1]);}
+function state(id){return S.t[id]||(S.t[id]={});}
+function setMsg(id,cls,html){var m=$(id).querySelector('.msg');m.className='msg '+cls;m.innerHTML=html;m.hidden=!html;}
+
+var PRAISE=['Верно!','Правильно!','Точно!','Отлично!','Так и есть!'];
+function goodText(id){
+  var e=ALL[id],h='<p><b class="v">'+PRAISE[id.length*7%5===0?0:(+id.replace(/\D/g,''))%5]+'</b></p>';
+  if(e.k==='x'&&twoSides(e.eq))h+='<p>Подставим '+e.a+' с обеих сторон. '+bothText(e.eq,e.a).html+' Поровну!</p>';
+  else if(e.k==='x'){var s=xSide(e.eq);h+='<p>Подставим: '+chain(s.e,e.a).text.split(' = ').map(math).join(' = ')+'. Сошлось.</p>';}
+  if(e.k==='fill'&&e.root!=null)h+='<p>Корень уравнения: '+math('x = '+e.root)+'.</p>';
+  return h;
+}
+function badText(e,v){
+  var h='<p><b class="v">Пока не сходится.</b></p>',t=e.tr[v];
+  if(e.k==='x'&&twoSides(e.eq)){
+    var q=bothText(e.eq,v);
+    h+='<p>Подставим '+v+' на место '+math('x')+' с обеих сторон. '+q.html+(q.ok?' Чаши не равны, поэтому ':' Значит, ')+v+' не подходит.</p>';
+  }else if(e.k==='x'){
+    var s=xSide(e.eq);
+    try{
+      var c=chain(s.e,v);
+      h+='<p>Подставим '+v+' на место '+math('x')+': '+c.text.split(' = ').map(math).join(' = ')+'. А должно быть '+s.c+', поэтому '+v+' не подходит.</p>';
+    }catch(x){
+      h+='<p>Подставим '+v+' на место '+math('x')+'. '+(x.why==='min'?'Придётся из '+x.a+' вычесть '+x.b+', а столько там нет.':x.why==='div'?'Придётся '+x.a+' разделить на '+x.b+', а нацело не делится.':'Делить на 0 нельзя.')+' Значит, '+v+' не подходит.</p>';
+    }
+  }
+  if(t)h+='<p>'+fmt(t)+'</p>';
+  else h+='<p>'+(e.k==='x'?'Пройди решение ещё раз по строчкам. ':'')+'Если не видно, где ошибка, нажми «Подсказка».</p>';
+  return h;
+}
+/* возвращает true, false или null (ответа ещё нет) */
+function check(id,quiet){
+  var e=ALL[id],st=state(id),ok=false;
+  if(st.ok)return true;
+  if(e.k==='ch'){
+    var r=$(id).querySelector('input:checked');
+    if(!r){if(!quiet)setMsg(id,'note','<p>Сначала выбери один из ответов.</p>');return null;}
+    ok=+r.value===e.a;
+    [].forEach.call($(id).querySelectorAll('.opts label'),function(l){l.classList.remove('wrong');});
+    if(!ok){r.closest('label').classList.add('wrong');setMsg(id,'bad','<p><b class="v">Не совсем.</b></p><p>'+fmt(e.tr[r.value]||'Попробуй другой ответ.')+'</p>');}
+  }else{
+    var ins=inputs(id),want=e.k==='fill'?e.a:[e.a],vals=[],empty=0,odd=0;
+    ins.forEach(function(n,i){var q=readNum(n.value,beforeX(e,i));vals.push(q.v);if(q.empty)empty++;if(q.odd)odd++;});
+    if(empty===ins.length){if(!quiet){setMsg(id,'note','<p>Сначала впиши ответ. Не знаешь, как начать? Нажми «Подсказка».</p>');ins[0].focus();}return null;}
+    if(odd){if(!quiet)setMsg(id,'note','<p>Здесь нужно одно число, например 7. Можно написать и так: x = 7.</p>');return null;}
+    if(empty){if(!quiet)setMsg(id,'note','<p>Осталась пустая клетка. Заполни все.</p>');return null;}
+    ok=vals.every(function(v,i){return v===want[i];});
+    ins.forEach(function(n,i){n.classList.toggle('wrong',vals[i]!==want[i]);});
+    if(!ok){
+      if(e.k==='fill'){
+        var t=e.tr[vals.join(',')],bad=vals.filter(function(v,i){return v!==want[i];}).length;
+        setMsg(id,'bad','<p><b class="v">Почти.</b></p><p>'+(t?fmt(t):(bad===1?'Красная клетка':'Красные клетки')+': посчитай ещё раз.'+(bad>1&&e.rows.length>1?' Начни с самой верхней.':''))+'</p>');
+      }else setMsg(id,'bad',badText(e,vals[0]));
+    }
+  }
+  st.n=(st.n||0)+1;
+  if(ok){
+    st.ok=1;st.v=answerOf(id);
+    showSolved(id);refresh();
+  }
+  save();
+  return ok;
+}
+function answerOf(id){
+  var e=ALL[id];
+  if(e.k==='ch')return [$(id).querySelector('input:checked').value];
+  return inputs(id).map(function(n){return n.value;});
+}
+function showSolved(id){
+  var e=ALL[id],c=$(id),st=state(id);
+  c.classList.add('solved');c.querySelector('.st').textContent='✓ решено';
+  if(e.k==='ch'){[].forEach.call(c.querySelectorAll('.opts input'),function(r){r.disabled=true;r.checked=+r.value===e.a;var l=r.closest('label');l.classList.remove('wrong','sel');l.classList.toggle('right',r.checked);});}
+  else inputs(id).forEach(function(n,i){if(st.v)n.value=st.v[i];n.readOnly=true;n.classList.remove('wrong');n.classList.add('right');});
+  c.querySelector('.check').hidden=true;
+  setMsg(id,'good',goodText(id)+'<button type="button" class="quiet" data-act="again">Решить ещё раз</button>');
+}
+function again(id){
+  var c=$(id),e=ALL[id];
+  S.t[id]={};save();
+  c.classList.remove('solved');c.querySelector('.st').textContent='';
+  if(e.k==='ch')[].forEach.call(c.querySelectorAll('.opts input'),function(r){r.disabled=false;r.checked=false;r.closest('label').classList.remove('right','sel','wrong');});
+  else inputs(id).forEach(function(n){n.value='';n.readOnly=false;n.classList.remove('right','wrong');});
+  c.querySelector('.check').hidden=false;setMsg(id,'','');
+  toggle(id,'hint',false);toggle(id,'sol',false);
+  $('out').innerHTML='';
+  refresh();
+}
+function toggle(id,what,on){
+  var p=$(id+(what==='hint'?'-h':'-s')),b=$(id).querySelector('[data-act='+what+']');
+  if(on===undefined)on=p.hidden;
+  if(on&&what==='sol'&&!p.innerHTML)p.innerHTML=solHtml(ALL[id]);
+  p.hidden=!on;b.setAttribute('aria-expanded',on);
+  b.textContent=what==='hint'?(on?'Скрыть подсказку':'Подсказка'):(on?'Скрыть решение':'Объяснение и решение');
+  if(on){var st=state(id);if(!st.ok){st[what]=1;save();}}
+}
+
+/* ----- сборка страницы ----- */
+var LOCK='<svg viewBox="0 0 64 72" width="100%" aria-hidden="true"><path d="M16,34 V22 a16,16 0 0 1 32,0 V34" fill="none" stroke="#54608a" stroke-width="7"/><rect x="6" y="32" width="52" height="36" rx="8" fill="#ffd27a" stroke="#54608a" stroke-width="3"/><circle cx="32" cy="47" r="5" fill="#54608a"/><path d="M32,48 V58" stroke="#54608a" stroke-width="5" stroke-linecap="round"/></svg>';
+function build(){
+  $('topics').innerHTML=TOPICS.map(function(T,pos){
+    var i=T.id; /* постоянный номер темы: по нему хранится прогресс */
+    return '<section class="topic" id="t'+i+'"><header class="thead"><div class="no">Тема '+(pos+1)+' из '+TOPICS.length+'</div><h2>'+fmt(T.t)+'</h2><p class="lead">'+fmt(T.lead)+'</p></header>'+
+    T.ex.map(function(x,j){return '<article class="card ex" id="e'+i+'-'+j+'"><h3>'+fmt(x.t)+'</h3>'+x.b.map(block).join('')+'<button type="button" class="ok-btn" data-act="got" aria-pressed="false">Понятно</button></article>';}).join('')+
+    '<h3 class="sec">Пробные примеры</h3><p class="secp">Реши их, и откроются задания темы. Попыток сколько угодно.</p>'+
+    T.prep.map(function(e,j){return cardHtml(e,'p'+i+'-'+j,j+1,'p');}).join('')+
+    '<h3 class="sec">Задания</h3><p class="secp">'+T.task.length+' '+plural(T.task.length,'задание','задания','заданий')+', от простого к сложному.</p>'+
+    '<div class="lock" id="l'+i+'">'+LOCK+'<div><h3>Задания пока закрыты</h3><p class="todo"></p><button type="button" class="ghost" data-act="goto" data-i="'+i+'">Показать, что осталось</button></div></div>'+
+    '<div class="tasks" id="k'+i+'" hidden><p class="opened">Задания открыты. Вперёд!</p>'+T.task.map(function(e,j){return cardHtml(e,'q'+i+'-'+j,j+1,'q');}).join('')+'</div></section>';
+  }).join('');
+}
+function missing(i){
+  var T=TOPICS.filter(function(z){return z.id===i;})[0],a=[],b=[];
+  T.ex.forEach(function(x,j){if(!S.ex['e'+i+'-'+j])a.push('e'+i+'-'+j);});
+  T.prep.forEach(function(x,j){var s=S.t['p'+i+'-'+j];if(!s||!s.ok)b.push('p'+i+'-'+j);});
+  return {ex:a,prep:b};
+}
+/* задания остаются открытыми, даже если пробный пример решают повторно */
+function refresh(){
+  var done=0,all=0;
+  TOPICS.forEach(function(T){
+    var i=T.id,m=missing(i);
+    if(!m.ex.length&&!m.prep.length&&!(S.open||{})[i]){S.open=S.open||{};S.open[i]=1;save();}
+    var open=!!(S.open||{})[i];
+    $('l'+i).hidden=open;$('k'+i).hidden=!open;
+    var parts=[];
+    if(m.ex.length)parts.push('нажать «Понятно» ещё под '+m.ex.length+' '+plural(m.ex.length,'объяснением','объяснениями','объяснениями'));
+    if(m.prep.length)parts.push('решить '+m.prep.length+' '+plural(m.prep.length,'пробный пример','пробных примера','пробных примеров'));
+    $('l'+i).querySelector('.todo').textContent='Осталось '+parts.join(' и ')+'.';
+    T.task.forEach(function(e,j){all++;var s=S.t['q'+i+'-'+j];if(s&&s.ok)done++;});
+  });
+  $('bar').style.width=(100*done/all)+'%';
+  $('num').textContent='Решено '+done+' из '+all;
+}
+function restore(){
+  Object.keys(S.ex).forEach(function(k){if($(k))got(k);});
+  Object.keys(S.t).forEach(function(k){if($(k)&&S.t[k].ok)showSolved(k);});
+}
+function got(k){var b=$(k).querySelector('.ok-btn');b.classList.add('done');b.textContent='✓ Понятно';b.setAttribute('aria-pressed','true');}
+
+/* ----- общий результат ----- */
+function links(ids,i){return ids.map(function(id){return '<a href="#'+id+'">№ '+(+id.split('-')[1]+1)+'</a>';}).join(' ');}
+function result(){
+  var total=0,ok=0,self=0,html='',weak=[];
+  TOPICS.forEach(function(T,pos){
+    var i=T.id,g=0,left=[],wrong=[],peek=[],open=!!(S.open||{})[i];
+    T.task.forEach(function(e,j){
+      var id='q'+i+'-'+j,r=open?check(id,true):null,s=S.t[id]||{};
+      total++;
+      if(r){g++;if(s.sol)peek.push(id);else self++;}
+      else if(r===false)wrong.push(id);else left.push(id);
+    });
+    ok+=g;if(g<T.task.length||peek.length)weak.push(i);
+    html+='<div class="res"><div class="r1"><div>'+(pos+1)+'. '+fmt(T.t)+'</div><span>'+g+' из '+T.task.length+'</span></div><span class="track"><i style="width:'+100*g/T.task.length+'%"></i></span>'+
+     (!open?'<p>Задания этой темы ещё закрыты. <a href="#t'+i+'">Перейти к теме</a></p>':
+      (wrong.length?'<p>Ответ не сошёлся: '+links(wrong)+'</p>':'')+(left.length?'<p>Ещё не решено: '+links(left)+'</p>':'')+(peek.length?'<p>Решено после просмотра решения, стоит повторить: '+links(peek)+'</p>':''))+'</div>';
+  });
+  refresh();
+  var p=Math.round(100*ok/total),say=ok===total?(self===total?'Решены все задания, и ни одного с открытым решением. К контрольной всё готово!':'Решены все задания! Повтори те, где пришлось смотреть решение, и к контрольной всё готово.'):
+   p>=80?'Почти всё готово. Осталось дорешать задания из списка.':p>=50?'Больше половины уже есть. Возвращайся к темам, где меньше всего решено.':ok>0?'Начало положено. Иди по темам сверху вниз и не торопись.':'Пока нет решённых заданий. Начни с первой темы, она самая простая.';
+  $('out').innerHTML='<p class="score">Решено '+ok+' из '+total+' ('+p+'%)</p><p>'+say+'</p><p>Без просмотра решения: '+self+'.</p>'+html;
+}
+
+/* ----- живые картинки ----- */
+function widgets(){
+  [].forEach.call(document.querySelectorAll('[data-w=scale]'),function(n){
+    var v=1;
+    function draw(){
+      var d=v+3-8,t=Math.max(-1,Math.min(1,d/4));
+      n.innerHTML=scalePic(bag(-42,-1,.95,''+v)+candies(3,8,-10,3,24,20,.8),candies(8,-41,-34,4,27,22,.9),t,'Весы: слева мешочек с '+v+' конфетами и ещё 3, справа 8')+
+       '<p class="out">'+math(v+' + 3 = '+(v+3))+'<small>'+(d===0?'Ровно 8! Весы встали, это корень.':d<0?'Меньше 8. Левая чаша легче.':'Больше 8. Левая чаша тяжелее.')+'</small></p>'+
+       '<div class="btns"><button type="button" class="ghost" data-d="-1" aria-label="Убрать конфету из мешочка"'+(v<1?' disabled':'')+'>−</button><span class="cnt">в мешочке '+v+'</span><button type="button" class="ghost" data-d="1" aria-label="Добавить конфету в мешочек"'+(v>9?' disabled':'')+'>+</button></div>';
+    }
+    n.addEventListener('click',function(ev){var b=ev.target.closest('[data-d]');if(b&&!b.disabled){var d=b.getAttribute('data-d');v=Math.max(0,Math.min(10,v+ +d));draw();var f=n.querySelector('[data-d="'+d+'"]');if(!f.disabled)f.focus({preventScroll:true});}});
+    draw();
+  });
+  [].forEach.call(document.querySelectorAll('[data-w=both]'),function(n){
+    var k=0,broken=false;
+    function bags(c,x0){
+      var o='',low=Math.min(3,c),i;
+      if(x0!==undefined){for(i=0;i<c;i++)o+=bag(x0+i*36,-1,.55);return o;}
+      for(i=0;i<low;i++)o+=bag((i-(low-1)/2)*38,-1,.55);
+      for(i=0;i<c-low;i++)o+=bag((i-(c-low-1)/2)*38,-33,.55);
+      return o;
+    }
+    function draw(){
+      var l=5-k-(broken?1:0),r=2-k;
+      var left=math(l+'x'),right=math((r>1?r+'x + ':r===1?'x + ':'')+'12'),note;
+      if(broken)note='Сняли только слева, и левая чаша стала легче. Равновесия нет, так делать нельзя.';
+      else note=k===0?'Весы стоят ровно. Снимай!':k===1?'Весы ровные. Сними ещё по одному.':'Справа мешочков не осталось. В трёх мешочках 12 конфет, значит, в одном 4.';
+      n.innerHTML=scalePic(bags(l),bags(r,r===2?-52:-36)+candies(12,r===2?16:r?6:-21,-53,3,20,15,.64),broken?-1:0,'Весы: слева мешочков '+l+', справа мешочков '+r+' и 12 конфет')+
+       '<p class="out" role="status">'+left+(broken?' и ':' = ')+right+'<small>'+note+'</small></p><div class="btns">'+
+       '<button type="button" class="ghost" data-b="both"'+(broken||k===2?' disabled':'')+'>Снять по мешочку с обеих чаш</button>'+
+       '<button type="button" class="ghost" data-b="left"'+(broken?' disabled':'')+'>Снять только слева</button>'+
+       '<button type="button" class="ghost" data-b="back"'+(!broken&&!k?' disabled':'')+'>Вернуть всё</button></div>';
+    }
+    n.addEventListener('click',function(ev){
+      var b=ev.target.closest('[data-b]');if(!b||b.disabled)return;
+      var a=b.getAttribute('data-b');
+      if(a==='both')k++;else if(a==='left')broken=true;else{k=0;broken=false;}
+      draw();
+      var f=n.querySelector('[data-b='+a+']');if(f.disabled)f=n.querySelector('button:not([disabled])');f.focus({preventScroll:true});
+    });
+    draw();
+  });
+  [].forEach.call(document.querySelectorAll('[data-w=tri]'),function(n){
+    var a=JSON.parse(n.getAttribute('data-a')),w=a[0],l=a[1],r=a[2],op=a[3],f='';
+    var add=op==='+',V={w:w,a:l,b:r};
+    function draw(){
+      var out='Что закроем?<small>Нажми на часть треугольника или на кнопку.</small>';
+      if(f==='w')out=math(l+' '+op+' '+r+' = '+w)+'<small>Остались два нижних числа, они рядом. '+(add?'Складываем.':'Умножаем.')+'</small>';
+      if(f==='a')out=math(w+' '+(add?'−':':')+' '+r+' = '+l)+'<small>Осталось верхнее число и одно нижнее. '+(add?'Вычитаем.':'Делим.')+'</small>';
+      if(f==='b')out=math(w+' '+(add?'−':':')+' '+l+' = '+r)+'<small>Осталось верхнее число и одно нижнее. '+(add?'Вычитаем.':'Делим.')+'</small>';
+      n.innerHTML=tri(f==='w'?'?':w,f==='a'?'?':l,f==='b'?'?':r,op,f)+'<p class="out" role="status">'+out+'</p><div class="btns">'+
+       ['w','a','b'].map(function(k){return '<button type="button" class="ghost" data-c="'+k+'" aria-pressed="'+(f===k)+'">Закрыть '+V[k]+'</button>';}).join('')+'</div>';
+    }
+    n.addEventListener('click',function(ev){var b=ev.target.closest('[data-c]');if(b){var k=b.getAttribute('data-c'),kb=b.tagName==='BUTTON';f=k;draw();if(kb)n.querySelector('button[data-c="'+k+'"]').focus({preventScroll:true});}});
+    draw();
+  });
+}
+
+/* ----- события ----- */
+function cardId(n){var c=n.closest('.task');return c&&c.id;}
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest('[data-act]');if(!b)return;
+  var act=b.getAttribute('data-act'),id=cardId(b);
+  if(act==='check')check(id);
+  if(act==='hint'||act==='sol')toggle(id,act);
+  if(act==='again'){again(id);}
+  if(act==='got'){var k=b.closest('.ex').id;S.ex[k]=1;save();got(k);refresh();}
+  if(act==='goto'){var m=missing(+b.getAttribute('data-i')),t=$((m.ex.concat(m.prep))[0]);if(t)t.scrollIntoView();}
+  if(act==='result')result();
+  if(act==='reset'){$('sure').hidden=false;b.hidden=true;}
+  if(act==='no'){$('sure').hidden=true;$('reset').hidden=false;}
+  if(act==='yes'){S={ex:{},t:{}};save();build();widgets();refresh();$('out').innerHTML='';$('sure').hidden=true;$('reset').hidden=false;window.scrollTo(0,0);}
+});
+document.addEventListener('keydown',function(ev){
+  if(ev.key==='Enter'&&ev.target.matches&&ev.target.matches('.task input')){ev.preventDefault();check(cardId(ev.target));}
+});
+document.addEventListener('change',function(ev){
+  if(ev.target.matches('.opts input'))[].forEach.call(ev.target.closest('.opts').querySelectorAll('label'),function(l){l.classList.toggle('sel',l.contains(ev.target));l.classList.remove('wrong');});
+});
+document.addEventListener('input',function(ev){if(ev.target.matches('.task input[type=text]'))ev.target.classList.remove('wrong');});
+build();widgets();restore();refresh();
+
+})();
+</script>
+</body>
+</html>
