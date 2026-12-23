@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тренажёр по алгебре со скобками</title>
+<meta name="claude:search" content="Интерактивный тренажёр по алгебре на русском: подобные слагаемые, раскрытие скобок, вынесение общего множителя за скобки. Ученик читает разборы с картинками про пакеты, коробки и конфеты, решает подготовительные примеры и открывает задания от простых к сложным. У каждого примера есть проверка, подсказка и подробное решение, в конце общий результат.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Rubik:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15132a);--ink:light-dark(#1b1838,#f3f0ff);--mut:light-dark(#5a5675,#b5b0d0);--sun:light-dark(#ffd02e,#4a3c06);--soft:light-dark(#fff7dc,#1f1c3a);--line:light-dark(#d8d1bd,#423d69);--x:light-dark(#1f4fe0,#8fb0ff);--n:light-dark(#c9134f,#ff8fb3);--y:light-dark(#0a7562,#5fd6bd);--btn:light-dark(#1f4fe0,#8fb0ff);--onb:light-dark(#fff,#15132a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Rubik,system-ui,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(30px,4.4vw,46px)}h3{font-size:clamp(22px,2.6vw,28px)}
+p{margin:0 0 12px;max-width:68ch}ul,ol{margin:0 0 12px;padding-left:1.3em;max-width:66ch}li{margin-bottom:6px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.sun{background:var(--sun)}.soft{background:var(--soft)}
+.m{font-family:Rubik,system-ui,sans-serif;font-weight:500;display:inline-block;max-width:100%}.m i{font-style:italic;padding-right:.03em}
+.c1{color:var(--x)}.c2{color:var(--n)}.c3{color:var(--y)}
+button{font:600 16px/1.2 "Golos Text",system-ui,sans-serif;min-height:44px;padding:10px 18px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:inherit;cursor:pointer}
+button.go{background:var(--btn);border-color:var(--btn);color:var(--onb)}button:disabled{cursor:default;opacity:.55}
+:focus-visible{outline:3px solid var(--n);outline-offset:2px}
+svg.s{width:44px;height:44px;flex:none}.pic{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bag{border:3px solid var(--ink);border-radius:6px 6px 16px 16px;background:var(--bg);padding:14px 10px 10px;position:relative;display:flex;flex-wrap:wrap;gap:4px;margin-top:20px;align-items:center;justify-content:center}
+.bag::before{content:"";position:absolute;left:50%;top:-20px;width:34px;height:18px;margin-left:-17px;border:3px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="bx"><path d="M4 14 22 6l18 8-18 8z" fill="#7fa0ff"/><path d="M4 14v20l18 8V22z" fill="#1f4fe0"/><path d="M40 14v20l-18 8V22z" fill="#153aae"/><path d="M12 10.500 30 18.500v6l3-1.300v-6L15 9.200z" fill="#ffd02e"/><text x="13" y="33" font-family="Rubik,sans-serif" font-weight="700" font-size="15" fill="#fff" text-anchor="middle">x</text></g>
+<g id="by"><path d="M4 14 22 6l18 8-18 8z" fill="#7fe0cb"/><path d="M4 14v20l18 8V22z" fill="#0a7f6b"/><path d="M40 14v20l-18 8V22z" fill="#075a4c"/><text x="13" y="33" font-family="Rubik,sans-serif" font-weight="700" font-size="15" fill="#fff" text-anchor="middle">y</text></g>
+<g id="cd"><path d="M12 22 3 14v16zM32 22l9-8v16z" fill="#ff8fb3"/><circle cx="22" cy="22" r="11" fill="#d81b5b"/><path d="M14 17a10 10 0 0 1 8-5" stroke="#fff" stroke-width="2.500" fill="none" stroke-linecap="round" opacity=".8"/></g>
+<g id="BX"><path d="M4 14 22 6l18 8v20l-18 8-18-8zM4 14l18 8 18-8M22 22v20" fill="none" stroke="var(--x)" stroke-width="2" stroke-dasharray="4 3"/></g>
+<g id="CD"><path d="M12 22 3 14v16zM32 22l9-8v16z" fill="none" stroke="var(--n)" stroke-width="2" stroke-dasharray="3 3"/><circle cx="22" cy="22" r="11" fill="none" stroke="var(--n)" stroke-width="2" stroke-dasharray="4 3"/></g>
+</defs></svg>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
+.stage{background:var(--bg);border-radius:24px;padding:20px}
+#pile{min-height:230px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;align-content:center}
+#pile .bag{width:min(148px,44%)}#pile .bag svg.s{width:36px;height:36px}
+.heap{border-bottom:4px solid var(--ink);padding-bottom:6px;display:flex;flex-wrap:wrap;gap:4px;max-width:46%;justify-content:center}
+#eq{font-size:clamp(22px,3.4vw,34px);text-align:center;margin:8px auto 2px;min-height:1.6em}
+#cap{text-align:center;margin:0 auto 14px;color:var(--mut)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:860px){.hero,.ex{grid-template-columns:minmax(0,1fr)!important}}
+</style>
+<header class="band sun"><div class="in hero">
+<div><h1>Подобные слагаемые и скобки</h1>
+<p style="margin-top:18px">Все три темы объясняются на одном примере: пакеты с покупками. В пакете лежат коробки (в каждой <span class="m c1">x</span> конфет, сколько именно, мы не знаем) и отдельные конфеты.</p>
+<p>Нажимай на кнопки под картинкой: пакеты можно распаковать, разложить по кучкам и собрать обратно. Это три темы тренажёра.</p>
+<p><b>Как заниматься.</b> Прочитай разбор и нажми «Понятно». Реши подготовительные примеры. После этого откроются задания темы. Число попыток не ограничено.</p></div>
+<div class="stage"><div id="pile"></div><p id="eq"></p><p id="cap" aria-live="polite"></p>
+<div class="ctl" id="modes"><button data-v="0">В пакетах</button><button data-v="1">Распаковать</button><button data-v="2">По кучкам</button></div>
+<div class="ctl" style="margin-top:10px;align-items:center"><button id="less" aria-label="Меньше пакетов">−</button><span id="cnt"></span><button id="more" aria-label="Больше пакетов">+</button></div></div>
+</div></header>
+
+<section class="band"><div class="in">
+<h3>Как записывать ответы</h3>
+<ul style="margin-top:12px"><li>Пиши обычными знаками: <span class="m">7x-3</span>, <span class="m">3(x+2)</span>. Пробелы и порядок слагаемых не важны.</li>
+<li>Квадрат: нажми кнопку «²» рядом с полем или напиши <span class="m">x^2</span>.</li>
+<li>Русские буквы х, у, а, с тренажёр понимает как латинские. Дробь пиши через запятую: 2,5.</li></ul>
+</div></section>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:end}.top p{margin:10px 0 0}
+.score{font:700 20px Rubik,sans-serif}
+.ex{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px clamp(20px,4vw,56px);padding:32px 0;border-top:2px solid var(--line);align-items:center}
+.ex:first-child{border-top:0;padding-top:0}.ex h3{margin-bottom:14px}.ex .full{grid-column:1/-1}
+figure{margin:0;background:var(--bg);border-radius:20px;padding:20px;border:2px solid var(--line)}figure svg:not(.s){width:100%;height:auto;display:block}
+figcaption{margin-top:12px;font-size:15px;color:var(--mut)}figure p{margin:10px 0}
+.warn{border:2px dashed var(--n);border-radius:14px;padding:12px 16px;margin-top:6px}
+.st{list-style:none;padding:0;counter-reset:a;max-width:none}.st li{counter-increment:a;padding-left:42px;position:relative;margin-bottom:14px}.st li::before{content:counter(a);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 15px/28px Rubik,sans-serif;text-align:center}
+.big{font-size:clamp(20px,2.6vw,26px)}
+table{border-collapse:collapse;width:100%}td,th{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mut);font-weight:500}
+.cut{display:flex;flex-wrap:wrap;gap:10px}.cut span.k{border:2px dashed currentColor;border-radius:10px;padding:8px 14px;font-size:22px}
+.und.done{background:var(--y);border-color:var(--y);color:var(--onb);opacity:1}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px;margin-top:20px;align-items:start}
+.t{border:2px solid var(--line);border-radius:20px;padding:18px;background:var(--bg);scroll-margin-top:20px}.t.ok{border-color:var(--y)}
+.t h4{font-size:15px;font-weight:500;color:var(--mut);display:flex;justify-content:space-between;gap:8px}.t.ok h4 b{color:var(--y)}
+.q{font-size:clamp(23px,3vw,29px);margin:10px 0 14px}
+.t form{display:flex;flex-wrap:wrap;gap:8px}.t input{flex:1 1 150px;min-height:48px;font:500 19px Rubik,sans-serif;padding:8px 14px;border-radius:12px;border:2px solid var(--mut);background:var(--bg);color:var(--ink)}
+.help{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.help button{border-color:var(--line);font-size:15px;padding:8px 14px}
+.msg{margin:12px 0 0}.msg.good{color:var(--y);font-weight:600}.msg.bad{color:var(--n)}
+.note{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:12px}.note>:last-child{margin-bottom:0}.note .pic{margin:8px 0}.note .pic svg.s{width:36px;height:36px}
+.lock{border:3px solid var(--ink);border-radius:20px;padding:20px;display:flex;gap:18px;align-items:center;margin-top:20px}.lock svg{width:52px;flex:none}.lock p{margin:0}
+.tasks[inert]{opacity:.38;filter:grayscale(1)}.lvl{margin-top:34px}
+</style>
+
+<main>
+<!-- ТЕМА 1 -->
+<section data-topic="1">
+<div class="band sun"><div class="in top"><div><h2>Подобные слагаемые</h2><p>Учимся складывать только то, что можно сложить: коробки с коробками, конфеты с конфетами.</p></div><div class="score" id="sc1"></div></div></div>
+<div class="band soft"><div class="in exs">
+
+<article class="ex" id="e1a"><div><h3>Режем выражение на кусочки</h3>
+<p>Сначала раздели выражение на слагаемые. Режем <b>перед каждым знаком</b> плюс или минус.</p>
+<p><b>Главное правило:</b> знак слева принадлежит слагаемому и ездит вместе с ним. Представь вагон со сцепкой спереди: куда вагон, туда и сцепка.</p>
+<p>В каждом кусочке есть <b>коэффициент</b> (число, отвечает на вопрос «сколько?») и <b>буквенная часть</b> (отвечает на вопрос «чего?»).</p></div>
+<figure><p class="big">`5x + 3 - 2x + y`</p><div class="cut"><span class="k">`{1 5x}`</span><span class="k">`{2 +3}`</span><span class="k">`{1 -2x}`</span><span class="k">`{3 +y}`</span></div>
+<table style="margin-top:14px"><tr><th>Слагаемое</th><th>Сколько?</th><th>Чего?</th></tr><tr><td>`5x`</td><td>`5`</td><td>`x`</td></tr><tr><td>`-2x`</td><td>`-2`</td><td>`x`</td></tr><tr><td>`y`</td><td>`1`, её не пишут</td><td>`y`</td></tr><tr><td>`-x`</td><td>`-1`</td><td>`x`</td></tr><tr><td>`3`</td><td>`3`</td><td>просто число</td></tr></table></figure></article>
+
+<article class="ex" id="e1b"><div><h3>Какие слагаемые подобны</h3>
+<p>Подобные слагаемые это слагаемые с <b>одинаковой буквенной частью</b>. Числа перед буквами могут быть любыми.</p>
+<p>Три коробки и две конфеты нельзя назвать «пять коробок». Поэтому `3x + 2` так и остаётся `3x + 2`. Это уже готовый ответ, а не недоделанный пример.</p>
+<p>С `x` и `x^2` то же самое. Если `x` это длина ленты в метрах, то `x^2` это площадь квадрата. Метры с квадратными метрами не складывают.</p>
+<div class="warn">Частая ошибка: `3x + 2 ≠ 5x`. Проверь при `x = 10`: слева 32, справа 50.</div></div>
+<figure><div class="pic" data-p="3b 2c"></div><p class="big">`{1 3x} {2 + 2}` складывать нечего</p><div class="pic" data-p="3b 2b"></div><p class="big">`{1 3x + 2x = 5x}`</p>
+<table><tr><th>Пара</th><th>Подобны?</th></tr><tr><td>`4a` и `-7a`</td><td>да, обе с `a`</td></tr><tr><td>`5` и `-12`</td><td>да, оба просто числа</td></tr><tr><td>`2ab` и `3ba`</td><td>да, `ab = ba`</td></tr><tr><td>`4a` и `4b`</td><td>нет, буквы разные</td></tr><tr><td>`x^2` и `x`</td><td>нет, степени разные</td></tr></table></figure></article>
+
+<article class="ex" id="e1c"><div><h3>Складываем числа, буква остаётся</h3>
+<p>Разберём `3x + 2 + 2x + 4`. Представь, что высыпал покупки на стол.</p>
+<ol class="st"><li>Отметь одинаковое одним цветом: `{1 3x} {2 +2} {1 +2x} {2 +4}`.</li><li>Поставь подобные рядом: `{1 3x + 2x} {2 + 2 + 4}`.</li><li>Сложи числа в каждой кучке: `{1 5x} {2 + 6}`.</li></ol>
+<p>Буква не меняется, как не меняется слово «коробка»: 3 коробки и 2 коробки это 5 коробок. Не «коробок в квадрате».</p></div>
+<figure><p>На столе вперемешку:</p><div class="pic" data-p="3b 2c 2b 4c"></div><p>Разложили по кучкам:</p><div class="pic" data-p="5b"></div><div class="pic" data-p="6c" style="margin-top:6px"></div><p class="big">`{1 5x} {2 + 6}`</p></figure></article>
+
+<article class="ex" id="e1d"><div><h3>Когда появляется минус</h3>
+<p>Минус удобно понимать как <b>долг</b>. Возьмём `2x - 5x`: у тебя 2 коробки, а отдать нужно 5. Две отдал, три ещё должен: `2x - 5x = -3x`.</p>
+<p>То же самое на числовой прямой: стоим на 2, шагаем на 5 влево и попадаем в −3.</p>
+<ul><li>`-3x - 4x = -7x`: два долга складываются, долг вырос.</li><li>`-3x + 4x = x`: долг отдали, одна коробка осталась.</li><li>`5x - x = 4x`: `x` это `1x`, убрали одну коробку.</li><li>`3x - 3x = 0`: взаимно уничтожились.</li></ul>
+<div class="warn">Частая ошибка: `5x - x ≠ 5`. От пяти коробок отняли одну коробку, а не слово «коробка».</div></div>
+<figure><p>Есть 2 коробки, пунктиром показан долг:</p><div class="pic" data-p="2b"></div><div class="pic" data-p="5B" style="margin:6px 0"></div><p class="big">`2x - 5x = -3x`</p><div data-line="2 -5"></div></figure></article>
+
+<article class="ex" id="e1e"><div><h3>Полный пример от начала до конца</h3>
+<p>Упростим `7a - 4b - 3a + 9 + b - 12`.</p>
+<ol class="st"><li>Раскрасим, забирая знак слева: `{1 7a} {3 - 4b} {1 - 3a} {2 + 9} {3 + b} {2 - 12}`.</li><li>Соберём кучки: `{1 7a - 3a} {3 - 4b + b} {2 + 9 - 12}`.</li><li>Посчитаем каждую: `7 - 3 = 4`, `-4 + 1 = -3`, `9 - 12 = -3`.</li><li>Запишем: `{1 4a} {3 - 3b} {2 - 3}`.</li></ol></div>
+<figure><h4>Как проверить себя</h4><p>Подставь вместо букв любые небольшие числа в начало и в ответ. Должно совпасть.</p><p>Пусть `a = 2`, `b = 1`.</p><p>Начало: `14 - 4 - 6 + 9 + 1 - 12 = 2`</p><p>Ответ: `8 - 3 - 3 = 2`</p><p class="c3"><b>Совпало, значит, скорее всего, всё верно.</b></p></figure></article>
+</div></div>
+<div class="band"><div class="in"><h3>Подготовительные примеры</h3><p style="margin-top:10px">Реши их все и отметь каждый разбор кнопкой «Понятно», тогда откроются задания.</p><div class="list" id="p1"></div><div id="l1"></div><div class="tasks" id="k1"></div></div></div>
+</section>
+
+<!-- ТЕМА 2 -->
+<section data-topic="2">
+<div class="band sun"><div class="in top"><div><h2>Раскрытие скобок</h2><p>Распаковываем пакеты: достаём всё содержимое каждого пакета.</p></div><div class="score" id="sc2"></div></div></div>
+<div class="band soft"><div class="in exs">
+
+<article class="ex" id="e2a"><div><h3>Число перед скобкой это число пакетов</h3>
+<p>`3(x + 2)` значит: три одинаковых пакета, в каждом одна коробка и две конфеты. Между числом и скобкой спрятано умножение.</p>
+<p>Распакуем все три. Коробок стало `3 · x = 3x`, конфет `3 · 2 = 6`.</p>
+<p class="big">`3(x + 2) = {1 3x} {2 + 6}`</p>
+<div class="warn">Частая ошибка: `3(x + 2) ≠ 3x + 2`. Так получится, если из двух пакетов конфеты забыли достать.</div></div>
+<figure><div class="pic" style="gap:12px"><div class="bag" data-p="1b 2c"></div><div class="bag" data-p="1b 2c"></div><div class="bag" data-p="1b 2c"></div></div><p>Достали всё:</p><div class="pic" data-p="3b"></div><div class="pic" data-p="6c" style="margin-top:6px"></div></figure></article>
+
+<article class="ex" id="e2b"><div><h3>Правило фонтанчика</h3>
+<p>Множитель перед скобкой умножается на <b>каждое</b> слагаемое внутри. Рисуй дуги: сколько слагаемых в скобке, столько должно быть дуг.</p>
+<p>Представь учителя, который входит в класс и здоровается за руку с каждым, а не только с первым учеником.</p>
+<p>Пример с тремя слагаемыми: `2(x + 3y - 4) = 2x + 6y - 8`. Три слагаемых было, три и осталось.</p></div>
+<figure><svg viewBox="0 0 340 130" role="img" aria-label="Дуги от числа 4 к каждому слагаемому в скобке"><g fill="none" stroke-width="3.500" stroke-linecap="round"><path d="M52 66C70 22 118 22 134 62" stroke="var(--x)"/><path d="m125 54 9 9 5-12" stroke="var(--x)"/><path d="M48 66C80-14 212-14 234 62" stroke="var(--n)"/><path d="m224 55 10 8 3-13" stroke="var(--n)"/></g><g font-family="Rubik,sans-serif" font-weight="500" font-size="40" fill="var(--ink)"><text x="34" y="108">4</text><text x="66" y="108">(</text><text x="98" y="108" fill="var(--x)">2x</text><text x="168" y="108">+</text><text x="222" y="108" fill="var(--n)">5</text><text x="256" y="108">)</text></g></svg><p class="big">`4(2x + 5) = {1 8x} {2 + 20}`</p>
+<svg viewBox="0 0 340 124" role="img" aria-label="Прямоугольник высотой 4 разделён на части 2x и 5"><rect x="40" y="26" width="170" height="90" fill="#1f4fe0"/><rect x="210" y="26" width="110" height="90" fill="#d81b5b"/><g font-family="Rubik,sans-serif" font-weight="500" font-size="19" text-anchor="middle"><text x="125" y="18" fill="var(--x)">2x</text><text x="265" y="18" fill="var(--n)">5</text><text x="22" y="77" fill="var(--ink)">4</text><g fill="#fff"><text x="125" y="78">4 · 2x = 8x</text><text x="265" y="78">4 · 5 = 20</text></g></g></svg><figcaption>Площадь всего прямоугольника равна сумме площадей двух частей.</figcaption></figure></article>
+
+<article class="ex" id="e2c"><div><h3>Минус перед скобкой меняет все знаки</h3>
+<p>У тебя 100 рублей. Ты потратил 30 и 20: `100 - (30 + 20) = 100 - 30 - 20`. Вычесть надо <b>обе</b> покупки.</p>
+<p>Теперь вещь стоит 30, но со скидкой 5: `100 - (30 - 5) = 100 - 30 + 5`. Скидка вернулась в кошелёк, поэтому плюс.</p>
+<p>Значит, минус перед скобкой это умножение на `-1`: каждый знак внутри становится противоположным. А плюс перед скобкой ничего не меняет, скобки просто убираем.</p></div>
+<figure><p class="big">`-(x - 4) = {1 -x} {2 + 4}`</p><p class="big">`-(a + 7) = {1 -a} {2 - 7}`</p><p class="big">`+(x - 4) = {1 x} {2 - 4}`</p><figcaption>Перед первым слагаемым в скобке знака не видно, значит, там плюс. Он тоже меняется на минус.</figcaption></figure></article>
+
+<article class="ex" id="e2d"><div><h3>Отрицательный множитель</h3>
+<p>Раскроем `-2(x - 5)`. Берём множитель вместе с его минусом, то есть `-2`, и умножаем дважды.</p>
+<ol class="st"><li>`-2 · x = -2x`</li><li>`-2 · (-5) = +10`</li><li>Записываем: `-2(x - 5) = {1 -2x} {2 + 10}`</li></ol>
+<p>Почему минус на минус даёт плюс? Если у тебя <b>забрали</b> два <b>долга</b> по 5 рублей, ты стал богаче на 10.</p></div>
+<figure><table><tr><th>Знаки</th><th>Результат</th><th>Пример</th></tr><tr><td>плюс на плюс</td><td><b>плюс</b></td><td>`2 · 5 = 10`</td></tr><tr><td>минус на минус</td><td><b>плюс</b></td><td>`-2 · (-5) = 10`</td></tr><tr><td>плюс на минус</td><td><b>минус</b></td><td>`2 · (-5) = -10`</td></tr><tr><td>минус на плюс</td><td><b>минус</b></td><td>`-2 · 5 = -10`</td></tr></table><figcaption>Одинаковые знаки дают плюс, разные дают минус.</figcaption></figure></article>
+
+<article class="ex" id="e2e"><div><h3>Перед скобкой стоит буква</h3>
+<p>Правило то же: умножаем на каждое. Нужно только аккуратно перемножить: <b>числа с числами, буквы с буквами</b>.</p>
+<ul><li>`x · x = x^2`, как площадь квадрата со стороной `x`.</li><li>`2a · 3a`: числа `2 · 3 = 6`, буквы `a · a = a^2`. Вместе `6a^2`.</li><li>`2a · 4b`: числа `8`, буквы `ab`. Вместе `8ab`.</li></ul>
+<div class="warn">Не путай: `x + x = 2x`, это две коробки. А `x · x = x^2`, это квадрат.</div></div>
+<figure><p class="big">`x(x + 3) = {1 x^2} {2 + 3x}`</p><svg viewBox="0 0 320 150" role="img" aria-label="Квадрат x на x и прямоугольник x на 3"><rect x="40" y="28" width="112" height="112" fill="#1f4fe0"/><rect x="152" y="28" width="120" height="112" fill="#d81b5b"/><g font-family="Rubik,sans-serif" font-weight="500" font-size="20" text-anchor="middle"><text x="96" y="19" fill="var(--x)">x</text><text x="212" y="19" fill="var(--n)">3</text><text x="24" y="90" fill="var(--ink)">x</text><g fill="#fff"><text x="96" y="91">x²</text><text x="212" y="91">3x</text></g></g></svg><p class="big">`2a(3a - 4b) = {1 6a^2} {3 - 8ab}`</p></figure></article>
+
+<article class="ex" id="e2f"><div><h3>Раскрыли и сложили подобные</h3>
+<p>Упростим `5(2x - 3) - 2(x - 4)`. Сначала раскрываем скобки, потом складываем подобные.</p>
+<ol class="st"><li>Первая скобка, множитель `5`: `10x - 15`.</li><li>Вторая скобка, множитель `-2` вместе с минусом: `-2x + 8`.</li><li>Пишем подряд: `{1 10x} {2 - 15} {1 - 2x} {2 + 8}`.</li><li>Складываем подобные: `{1 8x} {2 - 7}`.</li></ol></div>
+<figure><h4>Проверка числом</h4><p>Пусть `x = 1`.</p><p>Начало: `5 · (-1) - 2 · (-3) = -5 + 6 = 1`</p><p>Ответ: `8 - 7 = 1`</p><p class="c3"><b>Совпало.</b></p><div class="warn">Чаще всего теряют последний знак: `-2 · (-4)` это `+8`, а не `-8`.</div></figure></article>
+</div></div>
+<div class="band"><div class="in"><h3>Подготовительные примеры</h3><p style="margin-top:10px">Реши их все и отметь каждый разбор кнопкой «Понятно», тогда откроются задания.</p><div class="list" id="p2"></div><div id="l2"></div><div class="tasks" id="k2"></div></div></div>
+</section>
+
+<!-- ТЕМА 3 -->
+<section data-topic="3">
+<div class="band sun"><div class="in top"><div><h2>Вынесение за скобки</h2><p>Собираем покупки обратно в одинаковые пакеты.</p></div><div class="score" id="sc3"></div></div></div>
+<div class="band soft"><div class="in exs">
+
+<article class="ex" id="e3a"><div><h3>Это раскрытие скобок наоборот</h3>
+<p>На столе 3 коробки и 6 конфет: `3x + 6`. Разложим их по одинаковым пакетам. Получится 3 пакета, в каждом коробка и две конфеты.</p>
+<p class="big">`3x + 6 = 3(x + 2)`</p>
+<p>Число пакетов `3` называется <b>общим множителем</b>. Он стоит перед скобкой, а в скобке лежит содержимое одного пакета.</p>
+<p><b>Проверка:</b> раскрой скобки в ответе. Должно получиться исходное выражение.</p></div>
+<figure><div class="pic" data-p="3b 6c"></div><p>Собрали три одинаковых пакета:</p><div class="pic" style="gap:12px"><div class="bag" data-p="1b 2c"></div><div class="bag" data-p="1b 2c"></div><div class="bag" data-p="1b 2c"></div></div></figure></article>
+
+<article class="ex" id="e3b"><div><h3>Ищем самое большое общее число</h3>
+<p>Возьмём `12x + 18`. Спроси себя: на какое <b>самое большое</b> число делятся и 12, и 18?</p>
+<ol class="st"><li>Выпиши делители. Самый большой общий: `6`.</li><li>Пиши `6` и открывай скобку.</li><li>Раздели на `6` каждое слагаемое: `12x : 6 = 2x`, `18 : 6 = 3`.</li><li>Ответ: `6(2x + 3)`.</li></ol>
+<div class="warn">Если вынести только 2, получится `2(6x + 9)`. Это верно, но не до конца: 6 и 9 ещё делятся на 3.</div></div>
+<figure><p>Делители 12:</p><p class="big">1, 2, 3, 4, <b class="c2">6</b>, 12</p><p>Делители 18:</p><p class="big">1, 2, 3, <b class="c2">6</b>, 9, 18</p><p class="big">`12x + 18 = {2 6}(2x + 3)`</p><figcaption>Проверка: `6 · 2x = 12x`, `6 · 3 = 18`. Всё вернулось.</figcaption></figure></article>
+
+<article class="ex" id="e3c"><div><h3>Общая буква тоже выносится</h3>
+<p>Разложи каждое слагаемое на самые мелкие множители и найди то, что есть <b>в каждом</b>.</p>
+<p>`x^2 + 5x` это `x · x + 5 · x`. Общий `x`, его и выносим: `x(x + 5)`.</p>
+<p>Если буква в разных степенях, выносим <b>меньшую</b> степень: в `a^3 + a^2` в каждом слагаемом есть `a^2`, поэтому `a^2(a + 1)`.</p>
+<p>Если буква есть только в одном слагаемом, выносить её нельзя.</p></div>
+<figure><p class="big">`6x^2 + 9x`</p><p>`6x^2 = 2 · {2 3} · {1 x} · x`</p><p>`9x = 3 · {2 3} · {1 x}`</p><p>Общее в обеих строчках: `{2 3} · {1 x} = 3x`</p><p>Осталось в первой `2x`, во второй `3`.</p><p class="big">`6x^2 + 9x = 3x(2x + 3)`</p></figure></article>
+
+<article class="ex" id="e3d"><div><h3>Не потеряй единицу</h3>
+<p>`5x + 5`. Выносим 5. Первое слагаемое: `5x : 5 = x`. Второе: `5 : 5 = 1`. Не ноль, а <b>один</b>.</p>
+<p class="big">`5x + 5 = 5(x + 1)`</p>
+<p>Пять коробок и пять конфет, пять пакетов: в каждом коробка и <b>одна</b> конфета. Пустого места в пакете нет.</p>
+<p>С буквой так же: `a^2 - a = a(a - 1)`, ведь `a : a = 1`.</p>
+<div class="warn">Правило: сколько слагаемых было, столько должно быть и в скобке. Было два, значит, и в скобке два.</div></div>
+<figure><div class="pic" data-p="5b"></div><div class="pic" data-p="5c" style="margin:6px 0"></div><div class="pic" style="gap:10px"><div class="bag" data-p="1b 1c"></div><div class="bag" data-p="1b 1c"></div><div class="bag" data-p="1b 1c"></div><div class="bag" data-p="1b 1c"></div><div class="bag" data-p="1b 1c"></div></div></figure></article>
+
+<article class="ex" id="e3e"><div><h3>Выносим минус</h3>
+<p>Если первое слагаемое с минусом, удобно вынести его вместе с числом. Тогда <b>все знаки в скобке меняются</b>, ведь мы делим на отрицательное число.</p>
+<ol class="st"><li>`-4x - 8`: общий множитель `-4`.</li><li>`-4x : (-4) = x`</li><li>`-8 : (-4) = +2`</li><li>`-4x - 8 = -4(x + 2)`</li></ol></div>
+<figure><p class="big">`-4x - 8 = -4(x + 2)`</p><p class="big">`-2a + 10 = -2(a - 5)`</p><figcaption>Проверка второго: `-2 · a = -2a`, `-2 · (-5) = +10`. Вернулось начало.</figcaption></figure></article>
+
+<article class="ex" id="e3f"><div><h3>Общей бывает целая скобка</h3>
+<p>`a(x + 2) + 3(x + 2)`. В обоих слагаемых стоит одна и та же скобка `(x + 2)`. Представь, что это запечатанная посылка: внутрь не смотрим.</p>
+<p>У нас `a` посылок и ещё `3` посылки. Всего `a + 3` посылки.</p>
+<p class="big">`a{1 (x + 2)} + 3{1 (x + 2)} = {1 (x + 2)}(a + 3)`</p>
+<p>Если перед скобкой только знак, там спрятана единица: `-(x + 2)` это `-1 · (x + 2)`.</p></div>
+<figure><h4 style="margin-bottom:12px">План для любого примера</h4><ol class="st"><li>Число: самый большой общий делитель.</li><li>Буквы: те, что есть в каждом слагаемом, в меньшей степени.</li><li>Раздели каждое слагаемое на то, что вынес.</li><li>Раскрой скобки в уме и сравни с началом.</li></ol><p>По плану: `8a^2b - 12ab`. Число `4`, буквы `ab`. Остаётся `2a` и `3`.</p><p class="big">`4ab(2a - 3)`</p></figure></article>
+</div></div>
+<div class="band"><div class="in"><h3>Подготовительные примеры</h3><p style="margin-top:10px">Реши их все и отметь каждый разбор кнопкой «Понятно», тогда откроются задания.</p><div class="list" id="p3"></div><div id="l3"></div><div class="tasks" id="k3"></div></div></div>
+</section>
+</main>
+
+<style>
+#res{margin-top:24px}.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;margin-bottom:20px}.bar{grid-column:1/-1;height:18px;border-radius:9px;background:var(--bg);overflow:hidden}.bar div{height:100%;background:var(--btn)}
+.miss{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}.tot{font:700 clamp(40px,8vw,76px)/1 Rubik,sans-serif;margin:0 0 10px}
+</style>
+<section class="band sun"><div class="in"><h2>Общий результат</h2><p style="margin-top:12px">Кнопка проверит все заполненные ответы сразу, посчитает итог и покажет, к чему стоит вернуться.</p>
+<div class="ctl" style="justify-content:flex-start"><button class="go" id="total">Проверить общий результат</button><button id="reset">Начать заново</button></div><div id="res" aria-live="polite"></div></div></section>
+
+<script>
+/*CORE*/
+// Строка примера: [условие, ответ, подсказка, шаги решения через |, доп. параметры]
+const PREP={1:[
+['3x+4x','7x','Сколько всего коробок, если было 3 и добавили 4?','[[3b 4b]]Обе части с буквой `x`, значит, они подобны.|Складываем числа: `3 + 4 = 7`. Буква остаётся: `7x`.'],
+['9a-5a','4a','Было девять, убрали пять. Буква не меняется.','Обе части с буквой `a`, они подобны.|Считаем числа: `9 - 5 = 4`. Получаем `4a`.'],
+['6x+2+x','7x+2','Перед одиноким `x` стоит невидимая единица. А число 2 подобно только числам.','[[6b 2c 1b]]Одинаковое одним цветом: `{1 6x} {2 + 2} {1 + x}`.|`x` это `1x`, поэтому `6x + 1x = 7x`.|Двойке не с чем складываться, она остаётся: `7x + 2`.'],
+['2y-6y','-4y','Есть 2, а отдать надо 6. Какой останется долг?','Обе части с `y`. Считаем `2 - 6`.|Стоим на 2 и шагаем на 6 влево: [[line 2 -6]]|`2 - 6 = -4`, значит, `-4y`.'],
+['5x+3-2x+4','3x+7','Собери отдельно слагаемые с `x` и отдельно числа. Знак бери вместе со слагаемым.','Раскрасим: `{1 5x} {2 + 3} {1 - 2x} {2 + 4}`.|Коробки: `{1 5x - 2x = 3x}`.|Конфеты: `{2 3 + 4 = 7}`.|Вместе: `3x + 7`.']],
+2:[
+['2(x+5)','2x+10','Два пакета, в каждом коробка и 5 конфет. Сколько всего коробок и сколько конфет?','[[2b 10c]]Множитель 2 идёт к каждому слагаемому.|`2 · x = 2x`, `2 · 5 = 10`.|Складываем: `2x + 10`.',{tr:[['2x+5','Двойка умножилась только на `x`. Конфеты из второго пакета тоже надо достать.']]}],
+['4(a-3)','4a-12','Умножь 4 на `a`, потом 4 на `-3`.','`4 · a = 4a`.|`4 · (-3) = -12`: плюс на минус даёт минус.|Ответ `4a - 12`.',{tr:[['4a-3','Множитель 4 нужно умножить и на второе слагаемое тоже.']]}],
+['-(x+7)','-x-7','Минус перед скобкой меняет каждый знак внутри.','Внутри `+x` и `+7`.|Меняем оба знака: `-x` и `-7`.|Ответ `-x - 7`.',{tr:[['-x+7','Поменялся только первый знак. Минус действует на всю скобку.']]}],
+['-3(y-2)','-3y+6','Множитель здесь `-3`, вместе с минусом. Что даёт минус на минус?','`-3 · y = -3y`.|`-3 · (-2) = +6`: минус на минус даёт плюс.|Ответ `-3y + 6`.',{tr:[['-3y-6','Проверь второе умножение: `-3 · (-2)`. Одинаковые знаки дают плюс.']]}],
+['x(x+4)','x^2+4x','`x · x` это `x^2`. А сколько будет `x · 4`?','`x · x = x^2`.|`x · 4 = 4x`.|`x^2` и `4x` не подобны, поэтому ответ `x^2 + 4x`.'],
+['8-(a-2)','10-a','Сначала раскрой скобку и поменяй в ней оба знака, потом сложи числа.','Минус меняет знаки: `-(a - 2) = -a + 2`.|Пишем всё: `{2 8} {1 - a} {2 + 2}`.|Складываем числа: `8 + 2 = 10`. Ответ `10 - a`.',{tr:[['6-a','Внутри скобки `-2`. После минуса перед скобкой он станет `+2`.']]}]],
+3:[
+['2x+6','2(x+3)','Две коробки и шесть конфет. Сколько получится одинаковых пакетов?','[[2b 6c]]И 2, и 6 делятся на 2. Выносим 2.|`2x : 2 = x`, `6 : 2 = 3`.|Ответ `2(x + 3)`. Проверим: `2 · x + 2 · 3 = 2x + 6`.'],
+['5a-5','5(a-1)','`5 : 5` это не ноль. Что останется на втором месте в скобке?','Общий множитель 5.|`5a : 5 = a`, `5 : 5 = 1`.|Ответ `5(a - 1)`. Единицу терять нельзя.'],
+['10x+15','5(2x+3)','На какое самое большое число делятся и 10, и 15?','Делители 10: 1, 2, 5, 10. Делители 15: 1, 3, 5, 15. Самый большой общий: 5.|`10x : 5 = 2x`, `15 : 5 = 3`.|Ответ `5(2x + 3)`.'],
+['x^2+3x','x(x+3)','Запиши `x^2` как `x · x`. Какая буква есть в обоих слагаемых?','`x^2 = x · x`, `3x = 3 · x`. Общий множитель `x`.|Убираем по одному `x`: в первом остаётся `x`, во втором `3`.|Ответ `x(x + 3)`.'],
+['6a^2-4a','2a(3a-2)','Вынеси сразу и число, и букву.','Число: 6 и 4 делятся на 2. Буква: `a` есть в обоих. Выносим `2a`.|`6a^2 : 2a = 3a`, `4a : 2a = 2`.|Ответ `2a(3a - 2)`.'],
+['b(y+1)+4(y+1)','(y+1)(b+4)','Скобка `(y + 1)` это запечатанная посылка. Сколько всего посылок?','Скобка `(y + 1)` есть в обоих слагаемых, она общая.|От первого слагаемого остаётся `b`, от второго `4`.|Ответ `(y + 1)(b + 4)`.',{k:2}]]};
+const TASK={1:[
+['8x+5x','13x','Сложи числа, букву оставь.','Обе части с `x`, они подобны.|`8 + 5 = 13`, значит, `13x`.'],
+['12a-7a','5a','Было 12, убрали 7.','Обе части с `a`.|`12 - 7 = 5`, значит, `5a`.'],
+['y+6y','7y','Просто `y` это сколько?','`y` это `1y`.|`1 + 6 = 7`, значит, `7y`.',{tr:[['6y','Одинокий `y` потерялся. Перед ним невидимая единица.']]}],
+['10b-b','9b','`b` это `1b`.','`b` это `1b`.|`10 - 1 = 9`, значит, `9b`.',{tr:[['10','Мы отнимаем одну `b`, а не букву из записи.']]}],
+['4x+7+3x','7x+7','Число 7 без буквы. С `x` его складывать нельзя.','[[4b 7c 3b]]Раскрасим: `{1 4x} {2 + 7} {1 + 3x}`.|Коробки: `4x + 3x = 7x`. Конфет как было 7, так и осталось.|Ответ `7x + 7`. Это не `14x`: коробки и конфеты разные.',{tr:[['14x','Семь коробок и семь конфет сложились вместе, а они не подобны.']]}],
+['9a+5-4a+3','5a+8','Две кучки: слагаемые с `a` и числа.','Раскрасим: `{1 9a} {2 + 5} {1 - 4a} {2 + 3}`.|С буквой: `{1 9a - 4a = 5a}`.|Числа: `{2 5 + 3 = 8}`.|Ответ `5a + 8`.'],
+['3x-8x','-5x','Стоим на 3, идём на 8 влево.','Обе части с `x`. Считаем `3 - 8`: [[line 3 -8]]|`3 - 8 = -5`, значит, `-5x`.',{tr:[['5x','Число найдено верно, но отнимаем больше, чем было. Каким будет знак?']]}],
+['-6y-5y','-11y','Был долг 6, взяли в долг ещё 5.','Два долга складываются: `-6 - 5 = -11`.|Значит, `-11y`.|Правило «минус на минус даёт плюс» здесь ни при чём: оно только для умножения.',{tr:[['11y','«Минус на минус даёт плюс» работает для умножения. А тут два долга складываются.'],['-y','Долг 6 и ещё долг 5. Долг стал больше, а не меньше.']]}],
+['5a+3b+2a+4b','7a+7b','`a` складывай только с `a`, `b` только с `b`.','Раскрасим: `{1 5a} {3 + 3b} {1 + 2a} {3 + 4b}`.|`{1 5a + 2a = 7a}`, `{3 3b + 4b = 7b}`.|Ответ `7a + 7b`. Дальше не складываем: буквы разные.',{tr:[['14ab','`7a` и `7b` не подобны, остановись раньше.']]}],
+['8x-3y-5x+7y','3x+4y','Забирай знак слева вместе со слагаемым: `-3y` и `+7y`.','Раскрасим: `{1 8x} {3 - 3y} {1 - 5x} {3 + 7y}`.|`{1 8x - 5x = 3x}`.|`{3 -3y + 7y = 4y}`: долг 3 вернули из семи, осталось 4.|Ответ `3x + 4y`.'],
+['4-9m+6+2m','10-7m','Числа: 4 и 6. С буквой: `-9m` и `+2m`.','Раскрасим: `{2 4} {1 - 9m} {2 + 6} {1 + 2m}`.|Числа: `4 + 6 = 10`.|С буквой: `-9 + 2 = -7`, то есть `-7m`.|Ответ `10 - 7m`.'],
+['x^2+5x+3x^2-2x','4x^2+3x','`x^2` и `x` это разные вещи. Нужны две кучки.','Раскрасим: `{1 x^2} {2 + 5x} {1 + 3x^2} {2 - 2x}`.|Квадраты: `x^2` это `1x^2`, поэтому `{1 1x^2 + 3x^2 = 4x^2}`.|С простым `x`: `{2 5x - 2x = 3x}`.|Ответ `4x^2 + 3x`.'],
+['2.5a-4b-1.5a+b','a-3b','`2.5 - 1.5` даёт единицу, а её перед буквой не пишут.','Раскрасим: `{1 2.5a} {3 - 4b} {1 - 1.5a} {3 + b}`.|`{1 2.5a - 1.5a = 1a = a}`.|`{3 -4b + 1b = -3b}`.|Ответ `a - 3b`.'],
+['6ab-5a+2ba+8a-3','8ab+3a-3','`ba` и `ab` это одно и то же.','От перестановки множителей ничего не меняется: `2ba = 2ab`.|Раскрасим: `{1 6ab} {3 - 5a} {1 + 2ab} {3 + 8a} {2 - 3}`.|`{1 6ab + 2ab = 8ab}`, `{3 -5a + 8a = 3a}`.|Ответ `8ab + 3a - 3`.'],
+['-7x+4y-9+3x-6y+10','-4x-2y+1','Три кучки: с `x`, с `y` и числа. Зачёркивай то, что уже взял.','Раскрасим: `{1 -7x} {3 + 4y} {2 - 9} {1 + 3x} {3 - 6y} {2 + 10}`.|`{1 -7x + 3x = -4x}`.|`{3 4y - 6y = -2y}`.|`{2 -9 + 10 = 1}`.|Ответ `-4x - 2y + 1`.']],
+2:[
+['5(x+3)','5x+15','Пять пакетов, в каждом коробка и 3 конфеты.','`5 · x = 5x`.|`5 · 3 = 15`.|Ответ `5x + 15`.',{tr:[['5x+3','Конфеты достали только из одного пакета. Умножь 5 и на 3.']]}],
+['7(a-2)','7a-14','Проведи две дуги: к `a` и к `-2`.','`7 · a = 7a`.|`7 · (-2) = -14`.|Ответ `7a - 14`.',{tr:[['7a-2','Семёрку надо умножить и на второе слагаемое.']]}],
+['3(2x+4)','6x+12','`3 · 2x`: три раза по две коробки.','`3 · 2x = 6x`: перемножили числа, буква осталась.|`3 · 4 = 12`.|Ответ `6x + 12`.',{tr:[['5x+7','Числа сложились, а нужно умножать.'],['6x+4','Второе слагаемое тоже умножается на 3.']]}],
+['6(3-2b)','18-12b','Порядок не важен: сначала `6 · 3`, потом `6 · (-2b)`.','`6 · 3 = 18`.|`6 · (-2b) = -12b`.|Ответ `18 - 12b`. Складывать нельзя, слагаемые не подобны.',{tr:[['6b','18 и `12b` не подобны, вычитать их друг из друга нельзя.']]}],
+['-(4+y)','-4-y','Поменяй знак у каждого слагаемого.','Внутри `+4` и `+y`.|Минус перед скобкой меняет оба: `-4` и `-y`.|Ответ `-4 - y`.',{tr:[['-4+y','Второй знак остался прежним. Минус действует на всю скобку.']]}],
+['-(a-9)','-a+9','Что станет с `-9`, если поменять его знак?','Внутри `+a` и `-9`.|Меняем оба знака: `-a` и `+9`.|Ответ `-a + 9`. Можно записать и так: `9 - a`.',{tr:[['-a-9','Перед 9 уже стоял минус. Поменяй и его.']]}],
+['-4(x+6)','-4x-24','Множитель `-4`. Минус на плюс даёт минус.','`-4 · x = -4x`.|`-4 · 6 = -24`.|Ответ `-4x - 24`.',{tr:[['-4x+24','Проверь знак: `-4 · 6`. Разные знаки дают минус.']]}],
+['-5(2y-3)','-10y+15','Второе умножение: минус пять на минус три.','`-5 · 2y = -10y`.|`-5 · (-3) = +15`: одинаковые знаки дают плюс.|Ответ `-10y + 15`.',{tr:[['-10y-15','Проверь второе умножение: минус на минус.']]}],
+['2(x+3y-4)','2x+6y-8','Три слагаемых в скобке, значит, три дуги.','`2 · x = 2x`.|`2 · 3y = 6y`.|`2 · (-4) = -8`.|Ответ `2x + 6y - 8`.'],
+['a(a-5)','a^2-5a','`a · a` это `a^2`, а не `2a`.','`a · a = a^2`.|`a · (-5) = -5a`: число пишут перед буквой.|Ответ `a^2 - 5a`.',{tr:[['2a-5a','`a · a` это `a^2`. А `2a` это `a + a`.']]}],
+['3x(2x+y)','6x^2+3xy','Числа умножай с числами, буквы с буквами.','`3x · 2x`: числа `3 · 2 = 6`, буквы `x · x = x^2`. Вместе `6x^2`.|`3x · y = 3xy`.|Ответ `6x^2 + 3xy`.'],
+['4(x+2)+3x','7x+8','Сначала раскрой скобку, потом сложи подобные.','Раскрываем: `4x + 8`.|Дописываем остаток: `{1 4x} {2 + 8} {1 + 3x}`.|Складываем: `4x + 3x = 7x`. Ответ `7x + 8`.'],
+['10-(3x-4)','14-3x','Перед скобкой минус: `3x` станет с минусом, а `-4`?','Меняем знаки в скобке: `-3x + 4`.|Пишем всё: `{2 10} {1 - 3x} {2 + 4}`.|Числа: `10 + 4 = 14`. Ответ `14 - 3x`.',{tr:[['6-3x','В скобке `-4`. После минуса перед скобкой он превращается в `+4`.']]}],
+['3(a+4)+2(a-5)','5a+2','Раскрой каждую скобку отдельно и запиши подряд.','Первая скобка: `3a + 12`.|Вторая: `2a - 10`.|Вместе: `{1 3a} {2 + 12} {1 + 2a} {2 - 10}`.|Складываем: `5a + 2`.'],
+['4(2x-1)-3(x+2)','5x-10','У второй скобки множитель `-3`, вместе с минусом.','Первая скобка: `4 · 2x = 8x`, `4 · (-1) = -4`. Получили `8x - 4`.|Вторая: `-3 · x = -3x`, `-3 · 2 = -6`. Получили `-3x - 6`.|Вместе: `{1 8x} {2 - 4} {1 - 3x} {2 - 6}`.|Складываем: `5x - 10`.',{tr:[['5x+2','Проверь вторую скобку: `-3 · 2 = -6`, а не `+6`.']]}],
+['2x(x-3)-(x^2-5x)','x^2-x','Перед второй скобкой минус: поменяй в ней оба знака.','Первая скобка: `2x · x = 2x^2`, `2x · (-3) = -6x`.|Вторая: `-(x^2 - 5x) = -x^2 + 5x`.|Вместе: `{1 2x^2} {2 - 6x} {1 - x^2} {2 + 5x}`.|Квадраты: `{1 2x^2 - x^2 = x^2}`. С `x`: `{2 -6x + 5x = -x}`.|Ответ `x^2 - x`.']],
+3:[
+['3x+12','3(x+4)','Сколько одинаковых пакетов выйдет из 3 коробок и 12 конфет?','[[3b 12c]]3 и 12 делятся на 3.|`3x : 3 = x`, `12 : 3 = 4`.|Ответ `3(x + 4)`.'],
+['4a-20','4(a-5)','20 делится на 4?','Общий множитель 4.|`4a : 4 = a`, `20 : 4 = 5`.|Ответ `4(a - 5)`. Знак в скобке остаётся минусом.'],
+['8x+8','8(x+1)','В скобке должно остаться два слагаемых.','Общий множитель 8.|`8x : 8 = x`, `8 : 8 = 1`.|Ответ `8(x + 1)`.',{tr:[['8x','Потерялась единица: `8 : 8 = 1`.']]}],
+['9y-6','3(3y-2)','9 на 6 не делится. Но есть число, на которое делятся оба.','Делители 9: 1, 3, 9. Делители 6: 1, 2, 3, 6. Общий самый большой: 3.|`9y : 3 = 3y`, `6 : 3 = 2`.|Ответ `3(3y - 2)`.'],
+['14a+21b','7(2a+3b)','Буквы разные, выносится только число.','14 и 21 есть в таблице умножения на 7: `2 · 7` и `3 · 7`.|`14a : 7 = 2a`, `21b : 7 = 3b`.|Ответ `7(2a + 3b)`. Букву не выносим: общей нет.'],
+['24x-36','12(2x-3)','Не останавливайся на 2 или 6. Есть число побольше.','Делители 24: 1, 2, 3, 4, 6, 8, 12, 24. На 12 делится и 36.|`24x : 12 = 2x`, `36 : 12 = 3`.|Ответ `12(2x - 3)`. Если вынести сначала 6, получится `6(4x - 6)`, и там ещё можно вынести 2.'],
+['x^2+7x','x(x+7)','`x^2 = x · x`.','Расписываем: `x · x + 7 · x`. Общий множитель `x`.|Остаётся `x` и `7`.|Ответ `x(x + 7)`.'],
+['y^2-y','y(y-1)','`y : y` это сколько?','Расписываем: `y · y - 1 · y`. Общий множитель `y`.|Остаётся `y` и `1`.|Ответ `y(y - 1)`.'],
+['5a^2+10a','5a(a+2)','Общее есть и у чисел, и у букв.','Число: 5. Буква: `a`. Выносим `5a`.|`5a^2 : 5a = a`, `10a : 5a = 2`.|Ответ `5a(a + 2)`.'],
+['6ab-9b','3b(2a-3)','Буква `a` есть только в одном слагаемом. А `b`?','Число: 6 и 9 делятся на 3. Буква: `b` есть в обоих. Выносим `3b`.|`6ab : 3b = 2a`, `9b : 3b = 3`.|Ответ `3b(2a - 3)`.'],
+['-3x-15','-3(x+5)','Вынеси `-3`. Знаки внутри скобки поменяются.','Общий множитель `-3`.|`-3x : (-3) = x`, `-15 : (-3) = +5`.|Ответ `-3(x + 5)`.',{tr:[['-3(x-5)','Проверь: `-3 · (-5) = +15`, а в условии `-15`.']]}],
+['4x+8y-12','4(x+2y-3)','Три слагаемых было, три должно остаться в скобке.','4, 8 и 12 делятся на 4.|`4x : 4 = x`, `8y : 4 = 2y`, `12 : 4 = 3`.|Ответ `4(x + 2y - 3)`.'],
+['12x^2y+18xy','6xy(2x+3)','Число 6. Какие буквы есть в обоих слагаемых?','Число: самый большой общий делитель 12 и 18 это 6.|Буквы: `x^2y = x · x · y` и `xy = x · y`. Общее `xy`.|`12x^2y : 6xy = 2x`, `18xy : 6xy = 3`.|Ответ `6xy(2x + 3)`.'],
+['x^3-4x^2+2x','x(x^2-4x+2)','В последнем слагаемом только один `x`, поэтому больше одного не вынести.','Меньшая степень `x` первая, выносим `x`.|`x^3 : x = x^2`, `4x^2 : x = 4x`, `2x : x = 2`.|Ответ `x(x^2 - 4x + 2)`.'],
+['37*14-37*4','370','Общий множитель 37. Что останется в скобке?','Столбиком считать не нужно, выносим 37: `37 · (14 - 4)`.|В скобке `14 - 4 = 10`.|`37 · 10 = 370`.',{num:1}],
+['x(a-3)+5(a-3)','(a-3)(x+5)','Общая посылка это `(a - 3)`.','Скобка `(a - 3)` есть в обоих слагаемых.|От первого остаётся `x`, от второго `+5`.|Ответ `(a - 3)(x + 5)`.',{k:2}],
+['2y(b+1)-(b+1)','(b+1)(2y-1)','Перед второй скобкой спрятана единица.','`-(b + 1)` это `-1 · (b + 1)`.|Общая скобка `(b + 1)`. Остаётся `2y` и `-1`.|Ответ `(b + 1)(2y - 1)`.',{k:2}]]};
+const LEVELS={1:[0,6,11],2:[0,5,11],3:[0,6,11]},LN=['Простые','Средние','Сложнее'];
+const DO={1:'Приведи подобные слагаемые',2:'Раскрой скобки и упрости',3:'Вынеси общий множитель за скобки'};
+
+// ---------- разбор выражений ----------
+const RU={'х':'x','ч':'x','у':'y','н':'y','а':'a','ф':'a','в':'b','и':'b','б':'b','с':'c','м':'m','ь':'m'};
+const norm=s=>s.toLowerCase().replace(/[а-я]/g,c=>RU[c]||c).replace(/²/g,'^2').replace(/³/g,'^3').replace(/[−–—]/g,'-').replace(/[·×∙•]/g,'*').replace(/[\[{]/g,'(').replace(/[\]}]/g,')').replace(/(\d)\s*,\s*(\d)/g,'$1.$2').replace(/\s+/g,'');
+function parse(src){
+  const s=norm(src);let i=0;const bad=m=>{throw Error(m)};
+  if(!s)bad('Сначала впиши ответ в поле.');
+  const w=s.match(/[^0-9a-z.^*+\-()]/);if(w)bad('Не понимаю знак «'+w[0]+'». Используй числа, буквы, скобки, плюс и минус.');
+  function pow(){if(s[i]!=='^')return 1;i++;const r=/^\d+/.exec(s.slice(i));if(!r)bad('После знака ^ нужна степень, например x^2.');if(+r[0]>9)bad('Слишком большая степень.');i+=r[0].length;return +r[0]}
+  function sum(){const T=[];let g=1;if(s[i]==='-'){g=-1;i++}else if(s[i]==='+')i++;T.push(term(g));while(s[i]==='+'||s[i]==='-'){g=s[i++]==='-'?-1:1;T.push(term(g))}return T}
+  function term(g){const f=[];for(;;){const c=s[i];
+    if(c==='('){i++;const e=sum();if(s[i]!==')')bad('Не хватает закрывающей скобки.');i++;f.push({t:'g',e,p:pow()})}
+    else if(/[\d.]/.test(c||'')){const q=f[f.length-1];if(q&&q.t==='v'&&s[i-1]!=='*')bad('Число стоит сразу после буквы. Если это квадрат, пиши x², если умножение, пиши 2x.');const r=/^\d+(\.\d+)?/.exec(s.slice(i));if(!r)bad('Проверь запись числа.');i+=r[0].length;f.push({t:'n',v:(+r[0])**pow()})}
+    else if(/[a-z]/.test(c||'')){i++;f.push({t:'v',v:c,p:pow()})}
+    else bad(c===undefined?'Запись обрывается, допиши ответ.':'Проверь запись: рядом с «'+c+'» чего-то не хватает.');
+    if(s[i]==='*'){i++;continue}if(s[i]&&/[\d.a-z(]/.test(s[i]))continue;return{s:g,f}}}
+  const r=sum();if(i<s.length)bad(s[i]===')'?'Лишняя закрывающая скобка.':'Проверь запись ответа.');return r}
+const rd=v=>Math.round(v*1e6)/1e6;
+function mul(p,q){const r={};for(const a in p)for(const b in q){const k=(a+b).split('').sort().join('');r[k]=rd((r[k]||0)+p[a]*q[b])}return clean(r)}
+function clean(p){for(const k in p)if(!p[k])delete p[k];return p}
+function fp(f){if(f.t==='n')return f.v?{'':f.v}:{};let b=f.t==='v'?{[f.v]:1}:poly(f.e),r={'':1};for(let j=0;j<f.p;j++)r=mul(r,b);return r}
+function poly(T){const r={};for(const t of T){let m={'':t.s};for(const f of t.f)m=mul(m,fp(f));for(const k in m)r[k]=rd((r[k]||0)+m[k])}return clean(r)}
+const same=(p,q)=>{const a=Object.keys(p);return a.length===Object.keys(q).length&&a.every(k=>p[k]===q[k])};
+const kstr=k=>k.replace(/(.)\1+/g,(m,c)=>c+'^'+m.length);
+const pstr=p=>{const K=Object.keys(p).sort((a,b)=>b.length-a.length||(a<b?-1:1));return K.length?K.map((k,i)=>{const c=p[k],a=Math.abs(c);return(c<0?'-':i?'+':'')+(a===1&&k?'':a)+kstr(k)}).join(''):'0'};
+const kname=k=>k?'слагаемое с `'+kstr(k)+'`':'число без буквы';
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function content(p){const K=Object.keys(p);if(K.some(k=>!Number.isInteger(p[k])))return'frac';const g=K.map(k=>Math.abs(p[k])).reduce(gcd);const l=[...new Set(K[0])].some(c=>K.every(k=>k.includes(c)));return g>1||l?'more':''}
+function factors(T){// множители-многочлены в записи-произведении
+  const o=[];for(const f of T[0].f)if(f.t==='g'){if(f.e.length===1){for(let j=0;j<f.p;j++)o.push(...factors(f.e))}else{const p=poly(f.e);if(Object.keys(p).length>1)for(let j=0;j<f.p;j++)o.push(p)}}return o}
+function check(topic,row,text){
+  const o=row[4]||{},T0=text.includes('=')?text.split('=').pop():text;let A;
+  try{A=parse(T0)}catch(e){return{soft:1,msg:e.message}}
+  const u=poly(A),w=poly(parse(row[1]));
+  if(!same(u,w)){
+    for(const[t,m]of o.tr||[])if(same(u,poly(parse(t))))return{msg:m};
+    if(o.num)return{msg:'Пока не то. Вынеси 37 за скобку и сначала посчитай, что в скобке.'};
+    if(topic===3)return{msg:'Раскроем скобки в твоём ответе: выйдет `'+pstr(u)+'`. А должно получиться `'+pstr(w)+'`. Сравни их и найди, где разошлось.'};
+    const W=Object.keys(w),good=W.filter(k=>u[k]===w[k]),sg=W.filter(k=>u[k]===-w[k]),no=W.filter(k=>u[k]!==w[k]&&u[k]!==-w[k]),ex=Object.keys(u).filter(k=>!(k in w));
+    const L=[];if(good.length)L.push('Верно: '+good.map(kname).join(', ')+'.');
+    if(sg.length)L.push('Проверь знак: '+sg.map(kname).join(', ')+'.');
+    if(no.length)L.push('Пересчитай: '+no.map(kname).join(', ')+'.');
+    if(ex.length)L.push('Лишнее: '+ex.map(kname).join(', ')+'.');
+    return{msg:'Пока не совсем. '+L.join(' ')}}
+  if(o.num)return A.length===1&&A[0].f.length===1&&A[0].f[0].t==='n'?{ok:1}:{msg:'Верно, осталось досчитать до одного числа.'};
+  if(topic<3){
+    if(A.some(t=>t.f.some(f=>f.t==='g')))return{msg:'Значение верное, но остались скобки. Раскрой их до конца.'};
+    if(A.length>Math.max(1,Object.keys(w).length))return{msg:'Значение верное, но остались подобные слагаемые. Сложи их.'};
+    if(A.some(t=>t.f.filter(f=>f.t==='n').length>1||new Set(t.f.filter(f=>f.t==='v').map(f=>f.v)).size<t.f.filter(f=>f.t==='v').length))return{msg:'Верно, осталось выполнить умножение внутри слагаемого.'};
+    return{ok:1}}
+  if(A.length>1)return{msg:'Выражение равно исходному, но это пока сумма. Нужно произведение: множитель и скобка.'};
+  const F=factors(A);
+  if(F.some(p=>content(p)==='frac'))return{msg:'В скобке появились дроби: вынесено слишком большое число. Возьми поменьше.'};
+  if(F.some(p=>content(p)==='more'))return{msg:'Верно, но не до конца. У слагаемых в скобке ещё есть общий множитель, вынеси и его.'};
+  if(F.length<(o.k||1))return{msg:'Верно, но общий множитель ещё не вынесен.'};
+  return{ok:1}}
+const value=(p,v)=>rd(Object.entries(p).reduce((s,[k,c])=>s+[...k].reduce((m,l)=>m*v[l],c),0));
+/*END*/
+{
+const $=i=>document.getElementById(i),KEY='algebra-bags-v1';
+// ---------- показ математики ----------
+function math(s){
+  s=s.replace(/\{([123]) ?([^}]*)\}/g,(m,n,b)=>String.fromCharCode(0xe000+ +n)+b.trim()+'\ue00f');
+  s=s.replace(/\s*([\ue001-\ue003]?)\s*/g,'$1').replace(/\^2/g,'²').replace(/\^3/g,'³').replace(/(\d)\.(\d)/g,'$1,$2');
+  s=s.replace(/([0-9a-z)²³])([\ue000-\ue00f]*)([+\-=≠:])/g,'$1$2 $3 ').replace(/[*·]/g,' · ').replace(/-/g,'−').replace(/− (?=[(]?$)/,'−');
+  return'<span class="m">'+s.replace(/[a-z]/g,'<i>$&</i>').replace(/[\ue001-\ue003]/g,c=>'<span class="c'+(c.charCodeAt(0)-0xe000)+'">').replace(/\ue00f/g,'</span>')+'</span>'}
+const ID={b:'bx',c:'cd',y:'by',B:'BX',C:'CD'},one=c=>'<svg class="s" viewBox="0 0 44 44" aria-hidden="true"><use href="#'+ID[c]+'"/></svg>';
+const pics=s=>s.split(' ').map(t=>one(t.slice(-1)).repeat(parseInt(t))).join('');
+function line(a,d){const b=a+d,lo=Math.min(a,b,0)-1,hi=Math.max(a,b,0)+1,X=v=>24+(v-lo)*(312/(hi-lo));let g='';for(let v=lo;v<=hi;v++)g+='<path d="M'+X(v)+' 58v10" stroke="var(--ink)" stroke-width="2"/><text x="'+X(v)+'" y="88" text-anchor="middle" font-size="15" font-weight="'+(v===a||v===b?700:400)+'" fill="'+(v===b?'var(--n)':'var(--ink)')+'">'+String(v).replace('-','−')+'</text>';
+  return'<svg viewBox="0 0 360 96" style="max-width:420px;width:100%;display:block" role="img" aria-label="Числовая прямая: от '+a+' на '+Math.abs(d)+' влево до '+b+'"><path d="M10 63h340" stroke="var(--ink)" stroke-width="2"/>'+g+'<path d="M'+X(a)+' 56Q'+(X(a)+X(b))/2+' -10 '+(X(b)+3)+' 50" fill="none" stroke="var(--n)" stroke-width="3"/><circle cx="'+X(b)+'" cy="63" r="6" fill="var(--n)"/><circle cx="'+X(a)+'" cy="63" r="6" fill="var(--x)"/><text x="'+(X(a)+X(b))/2+'" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="var(--n)">'+Math.abs(d)+' влево</text></svg>'}
+const rich=s=>s.replace(/`([^`]*)`/g,(m,a)=>math(a)).replace(/\[\[line (-?\d+) (-?\d+)\]\]/g,(m,a,d)=>line(+a,+d)).replace(/\[\[([^\]]*)\]\]/g,(m,a)=>'<span class="pic">'+pics(a)+'</span>');
+
+document.querySelectorAll('.exs').forEach(e=>{e.innerHTML=rich(e.innerHTML)});
+document.querySelectorAll('[data-p]').forEach(e=>{e.innerHTML=pics(e.dataset.p)});
+document.querySelectorAll('[data-line]').forEach(e=>{e.innerHTML=line(...e.dataset.line.split(' ').map(Number))});
+document.querySelectorAll('.ex').forEach(e=>e.insertAdjacentHTML('beforeend','<div class="full"><button class="und go" data-u="'+e.id+'">Понятно</button></div>'));
+
+// ---------- карточки ----------
+const ALL={},ids=(kind,t)=>(kind==='p'?PREP:TASK)[t].map((_,i)=>kind+t+'-'+(i+1));
+const LOCK='<svg viewBox="0 0 48 56" aria-hidden="true"><path d="M12 26V17a12 12 0 0 1 24 0v9" fill="none" stroke="var(--ink)" stroke-width="5"/><rect x="4" y="24" width="40" height="30" rx="7" fill="var(--sun)" stroke="var(--ink)" stroke-width="3"/><circle cx="24" cy="37" r="4" fill="var(--ink)"/><path d="M24 38v8" stroke="var(--ink)" stroke-width="4"/></svg>';
+function card(kind,t,row,i){const id=kind+t+'-'+(i+1),o=row[4]||{};ALL[id]={t,row,kind,n:i+1};
+  return'<article class="t" id="'+id+'"><h4><span>'+(kind==='p'?'Подготовка ':'Задание ')+(i+1)+'. '+(o.num?'Вычисли удобным способом':DO[t])+'</span><b></b></h4><p class="q">'+math(row[0])+'</p><form><input id="i-'+id+'" aria-label="Ответ" placeholder="Твой ответ" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">'+(row[1].includes('^')?'<button type="button" data-a="sq" aria-label="Вставить квадрат" style="font-size:26px;padding:4px 16px">²</button>':'')+'<button class="go">Проверить</button></form><div class="help"><button data-a="hint" aria-expanded="false">Подсказка</button><button data-a="sol" aria-expanded="false">Объяснение и решение</button></div><p class="msg" role="status" hidden></p><div class="note h" hidden></div><div class="note r" hidden></div></article>'}
+for(const t of[1,2,3]){
+  $('p'+t).innerHTML=PREP[t].map((r,i)=>card('p',t,r,i)).join('');
+  $('k'+t).innerHTML=LEVELS[t].map((a,j)=>'<h3 class="lvl">'+LN[j]+'</h3><div class="list">'+TASK[t].slice(a,LEVELS[t][j+1]).map((r,i)=>card('t',t,r,a+i)).join('')+'</div>').join('')}
+function solution(row){const p=poly(parse(row[0])),L=[...new Set(Object.keys(p).join('')+row[0].replace(/[^a-z]/g,''))].sort(),v={};L.forEach((l,i)=>v[l]=i+2);
+  const chk=L.length?'<p><b>Проверка числом.</b> Возьмём '+L.map(l=>math(l+'='+v[l])).join(', ')+'. Исходное выражение равно '+math(''+value(p,v))+', и ответ '+math(row[1])+' тоже равен '+math(''+value(poly(parse(row[1])),v))+'.</p>':'';
+  return'<ol class="st">'+row[3].split('|').map(s=>'<li>'+rich(s)+'</li>').join('')+'</ol><p class="big"><b>Ответ:</b> '+math(row[1])+'</p>'+chk+'<p>Теперь закрой решение и запиши ответ сам, по памяти.</p>'}
+
+// ---------- состояние ----------
+let S={u:{},ok:{},v:{},sol:{},open:{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const isOpen=t=>[...document.querySelectorAll('[data-topic="'+t+'"] .ex')].every(e=>S.u[e.id])&&ids('p',t).every(i=>S.ok[i]);
+const cnt=(a,o)=>a.filter(i=>o[i]).length;
+function say(id,m,c){const e=$(id).querySelector('.msg');e.hidden=!m;e.className='msg '+(c||'');e.innerHTML=m?rich(m.replace(/[<>&]/g,'')):''}
+function paint(id){const e=$(id),ok=!!S.ok[id];e.classList.toggle('ok',ok);e.querySelector('h4 b').textContent=ok?'решено':'';
+  for(const[k,c,h]of[['hint','.h',()=>rich(ALL[id].row[2])],['sol','.r',()=>solution(ALL[id].row)]]){const on=!!S.open[id+k],n=e.querySelector(c);if(on&&!n.innerHTML)n.innerHTML=h();n.hidden=!on;const b=e.querySelector('[data-a='+k+']');b.setAttribute('aria-expanded',on);b.textContent=(k==='hint'?(on?'Скрыть подсказку':'Подсказка'):(on?'Скрыть решение':'Объяснение и решение'))}}
+function status(){for(const t of[1,2,3]){const ex=[...document.querySelectorAll('[data-topic="'+t+'"] .ex')].map(e=>e.id),P=ids('p',t),K=ids('t',t),op=isOpen(t);
+  $('k'+t).inert=!op;$('sc'+t).textContent='Решено заданий: '+cnt(K,S.ok)+' из '+K.length;
+  $('l'+t).innerHTML='<div class="lock" role="status">'+(op?'<p><b>Задания открыты.</b> Всего их '+K.length+', от простых к сложным.</p>':LOCK+'<p><b>Задания темы пока закрыты.</b><br>Разборов отмечено «Понятно»: '+cnt(ex,S.u)+' из '+ex.length+'.<br>Подготовительных примеров решено: '+cnt(P,S.ok)+' из '+P.length+'.</p>')+'</div>'}
+  document.querySelectorAll('.und').forEach(b=>{const d=!!S.u[b.dataset.u];b.classList.toggle('done',d);b.disabled=d;b.textContent=d?'Понятно, отмечено':'Понятно'})}
+function run(id){const{t,row}=ALL[id],r=check(t,row,$('i-'+id).value);
+  if(r.ok){S.ok[id]=1;say(id,'Верно. Ответ: `'+row[1]+'`','good')}else{delete S.ok[id];say(id,r.msg,r.soft?'':'bad')}
+  paint(id);status();save();return r}
+document.querySelector('main').addEventListener('submit',e=>{e.preventDefault();run(e.target.closest('.t').id)});
+document.querySelector('main').addEventListener('input',e=>{const id=e.target.id.slice(2);S.v[id]=e.target.value;if(S.ok[id]){delete S.ok[id];paint(id);status()}say(id,'');save()});
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.u){S.u[b.dataset.u]=1;status();save();return}
+  const a=b.dataset.a;if(!a)return;const id=b.closest('.t').id;
+  if(a==='sq'){const f=$('i-'+id),p=f.selectionStart??f.value.length;f.setRangeText('²',p,f.selectionEnd??p,'end');f.focus();f.dispatchEvent(new Event('input',{bubbles:true}));return}
+  S.open[id+a]=!S.open[id+a];if(a==='sol'&&!S.ok[id])S.sol[id]=1;paint(id);save()});
+
+// ---------- итог ----------
+const NAME={1:'Подобные слагаемые',2:'Раскрытие скобок',3:'Вынесение за скобки'};
+$('total').onclick=()=>{let h='',all=0,ok=0,self=0;
+  for(const id in ALL)if((ALL[id].kind==='p'||isOpen(ALL[id].t))&&($('i-'+id).value.trim()))run(id);
+  for(const t of[1,2,3]){const K=ids('t',t),n=cnt(K,S.ok),s=K.filter(i=>S.ok[i]&&!S.sol[i]).length,miss=K.filter(i=>!S.ok[i]),op=isOpen(t);all+=K.length;ok+=n;self+=s;
+    const adv=!op?'Тема ещё закрыта: отметь разборы и реши подготовительные примеры.':n===K.length?(s<K.length*.7?'Всё решено, но часто с решением перед глазами. Через день-два прорешай тему заново.':'Тема освоена.'):'Осталось решить:';
+    h+='<div class="row"><b>'+NAME[t]+'</b><span>'+n+' из '+K.length+'</span><div class="bar"><div style="width:'+100*n/K.length+'%"></div></div><span style="grid-column:1/-1">'+adv+'</span></div>'+(op&&miss.length?'<div class="miss">'+miss.map(i=>'<button data-go="'+i+'">Задание '+ALL[i].n+'</button>').join('')+'</div>':'')}
+  $('res').innerHTML='<p class="tot">'+ok+' из '+all+'</p><p>'+'Без открытого решения: '+self+'.</p>'+h};
+$('res').onclick=e=>{const g=e.target.dataset.go;if(g){$(g).scrollIntoView({block:'center'});$('i-'+g).focus({preventScroll:true})}};
+let arm=0;$('reset').onclick=()=>{const b=$('reset');if(!arm){arm=1;b.textContent='Точно стереть все ответы?';setTimeout(()=>{arm=0;b.textContent='Начать заново'},4000);return}arm=0;b.textContent='Начать заново';S={u:{},ok:{},v:{},sol:{},open:{}};save();$('res').innerHTML='';fill();scrollTo(0,0)};
+
+// ---------- пакеты на первом экране ----------
+let n=3,mode=0;
+function hero(){const u=pics('2b 3c');
+  $('pile').innerHTML=mode===0?('<div class="bag">'+u+'</div>').repeat(n):mode===1?('<div class="pic" style="justify-content:center">'+u+'</div>').repeat(n):'<div class="heap">'+pics(2*n+'b')+'</div><div class="heap">'+pics(3*n+'c')+'</div>';
+  $('eq').innerHTML=math(mode===0?(n>1?n:'')+'({1 2x}{2 +3})':mode===1?Array(n).fill('{1 2x}{2 +3}').join('+'):'{1 '+2*n+'x}{2 +'+3*n+'}');
+  $('cap').textContent=['Собрать обратно в пакеты: вынести за скобки','Достать всё из пакетов: раскрыть скобки','Коробки к коробкам, конфеты к конфетам: подобные слагаемые'][mode];
+  $('cnt').textContent='Пакетов: '+n;$('less').disabled=n<2;$('more').disabled=n>3;
+  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===mode))}
+$('modes').onclick=e=>{if(e.target.dataset.v){mode=+e.target.dataset.v;hero()}};
+$('less').onclick=()=>{n--;hero()};$('more').onclick=()=>{n++;hero()};hero();
+
+function fill(){for(const id in ALL){$('i-'+id).value=S.v[id]||'';say(id,'');paint(id)}status()}
+function start(d){if(!d||!d.u)try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){d=null}if(d&&d.u)S=Object.assign(S,d);fill()}
+fill();const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+</body>
+</html>
